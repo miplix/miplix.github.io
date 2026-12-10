@@ -1,0 +1,22 @@
+// Личная страница. Тройки [ru, en, ka]. «Кекс VPN» и «Ритмо» — выдуманные бренды, так и подписаны.
+export default {
+  title: ['miplix — сайты и моушн-ролики', 'miplix — websites and motion videos', 'miplix — საიტები და მოუშენ-ვიდეოები'],
+  headline: [['Делаю сайты', 'и ролики,', 'которые живут'], ['I make websites', 'and videos', 'that feel alive'], ['ვქმნი საიტებსა', 'და ვიდეოებს,', 'რომლებიც ცოცხლობს']],
+  contact: ['Написать в Telegram', 'Message me on Telegram', 'მომწერეთ Telegram-ში'],
+  sites: { title: ['Сайты', 'Websites', 'საიტები'], items: [
+    { url: 'make-me-lashes/', img: 'media/site-mml.webp', phone: 'media/site-mml-m.webp', name: 'Make Me Lashes',
+      text: ['Демо для студии ресниц в Батуми. Сайт моргает, а густоту ресниц крутишь ползунком.', 'Demo for a lash studio in Batumi. The site blinks, and a slider sets the lash volume.', 'დემო ბათუმის წამწამების სტუდიისთვის. საიტი თვალს ახამხამებს, წამწამების სისქეს კი სლაიდერით ირჩევთ.'],
+      go: ['Открыть сайт', 'Open the site', 'საიტის გახსნა'] },
+  ] },
+  motion: { title: ['Моушн', 'Motion', 'მოუშენი'], reel: ['Шоурил, 42 секунды', 'Showreel, 42 seconds', 'შოურილი, 42 წამი'], items: [
+    ['b5-yupland-pro', ['YupLand Heroes, промо игры', 'YupLand Heroes, game promo', 'YupLand Heroes, თამაშის პრომო']],
+    ['b3-ritmo', ['«Ритмо», выдуманный бренд', 'Ritmo, a made-up brand', '„რიტმო“, გამოგონილი ბრენდი']],
+    ['b4-keks-pro', ['«Кекс VPN» в 3D, выдуманный бренд', 'Keks VPN in 3D, a made-up brand', '„კექს VPN“ 3D-ში, გამოგონილი ბრენდი']],
+    ['b1-yupland', ['YupLand Heroes, баннер', 'YupLand Heroes, banner', 'YupLand Heroes, ბანერი']],
+    ['b2-keks-vpn', ['«Кекс VPN», выдуманный бренд', 'Keks VPN, a made-up brand', '„კექს VPN“, გამოგონილი ბრენდი']],
+  ] },
+  stories: { title: ['Мультики', 'Animated stories', 'ანიმაციური ისტორიები'],
+    text: ['Мифы и истории с озвучкой. Первый ролик набрал 10 925 просмотров на YouTube за три дня.', 'Voiced myths and stories. The first one reached 10,925 YouTube views in three days.', 'გახმოვანებული მითები და ისტორიები. პირველმა ვიდეომ YouTube-ზე სამ დღეში 10 925 ნახვა დააგროვა.'],
+    items: [['f4eLUC4VXd0', 's1', 'За что девять миров ненавидят белку?'], ['qfXSdzTfAjA', 's2', 'Почему у коня Одина восемь ног?'], ['7FUp8DfXZpk', 's3', 'Хлеб, от которого забываешь'], ['NVXBj3UV4lc', 's4', 'Зачем Тор надел фату?'], ['tljC_74LXO8', 's5', 'Тысячу лет в доспехах ждут одного сигнала']] },
+  end: { title: ['Нужен сайт или ролик?', 'Need a website or a video?', 'საიტი ან ვიდეო გჭირდებათ?'] },
+}

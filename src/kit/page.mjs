@@ -1,0 +1,98 @@
+// Разметка страницы. Любой текст — тройка [ru, en, ka] через t().
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+const icon = {
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.200 0-.300 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.800.900-1 1.900-.500 3.200a10.600 10.600 0 0 0 4.100 4.300c1.500.7 2.200.8 2.900.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.200-.200-.500-.300Z"/></svg>',
+  left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+  right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+}
+
+export function page(s, a) {
+  const T = []
+  const add = (x) => { const k = JSON.stringify(x); let i = T.findIndex((y) => JSON.stringify(y) === k); if (i < 0) i = T.push(x) - 1; return i }
+  const t = (x) => `<span data-t="${add(x)}">${esc(x[0])}</span>`
+  const aria = (x) => `data-ta="${add(x)}" aria-label="${esc(x[0])}"`
+  const items = {}
+  const names = Object.fromEntries(s.masters.map((m) => [m.id, m.name]))
+  const wa = (cls, x) => `<a class="btn ${cls}" data-wa href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon.wa}${t(x)}</a>`
+  const ext = 'target="_blank" rel="noopener"'
+
+  const hero = `
+<header class="top"><a href="#top"><img src="img/logo.webp" width="676" height="305" alt="${esc(s.name)}"></a>
+<div class="langs" role="group" aria-label="Language">${[['ru', 'RU'], ['en', 'EN'], ['ka', 'ქართ']].map(([c, n]) => `<button data-lang="${c}" lang="${c}" aria-pressed="false">${n}</button>`).join('')}</div></header>
+<main id="top"><section class="hero"><div>
+<h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
+<p class="lead">${t(s.lead)}</p>
+<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}<a class="btn btn-line" href="${s.booking}" ${ext}>${t(['Онлайн-запись', 'Book online', 'ონლაინ ჩაწერა'])}</a></div></div>
+<button class="eye" ${aria(['Моргнуть и показать следующую работу', 'Blink and show the next look', 'დახამხამება და შემდეგი ნამუშევარი'])}><canvas></canvas><span class="eye-cap"></span><span class="eye-dots">${s.looks.map(() => '<i></i>').join('')}</span></button></section>`
+
+  const volume = `
+<section class="volume paper"><canvas aria-hidden="true"></canvas><div class="vol-body"><div class="rise"><h2>${t(['Выберите объём', 'Choose your volume', 'აირჩიეთ მოცულობა'])}</h2>
+<p class="vol-note">${t(['Двигайте ползунок. Это схема: сколько ресничек в одном пучке.', 'Move the slider. It is a diagram: how many lashes go into one fan.', 'გადაადგილეთ სლაიდერი. ეს სქემაა: რამდენი წამწამია ერთ კონაში.'])}</p></div>
+<div class="vol-out rise" style="--i:1"><span class="vol-name"></span><span class="vol-gel"></span><span class="vol-min"></span></div>
+<div class="vol-range"><input type="range" min="0" max="${s.prices.volume.length - 1}" step="1" value="1" ${aria(['Объём ресниц', 'Lash volume', 'წამწამების მოცულობა'])}>
+<div class="ends">${t(['Классика', 'Classic', 'კლასიკა'])}${t(['Мега-объём', 'Mega volume', 'მეგამოცულობა'])}</div></div>
+<button class="btn vol-pick" aria-pressed="false"></button></div></section>`
+
+  const price = `
+<section class="price paper"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>
+<div class="groups">${s.prices.groups.map((g, gi) => `<div class="rise" style="--i:${gi}"><h3>${t(g.name)}</h3><ul>${g.items.map(([gel, from, min, name], i) => {
+    const id = `g${gi}-${i}`; items[id] = { gel, from, name }
+    const p = from ? [`от ${gel} ₾`, `from ${gel} ₾`, `${gel} ₾-დან`] : [`${gel} ₾`, `${gel} ₾`, `${gel} ₾`]
+    const h = Math.floor(min / 60), m = min % 60
+    const d = [['ч', 'мин'], ['h', 'min'], ['სთ', 'წთ']].map((u) => [h && `${h} ${u[0]}`, m && `${m} ${u[1]}`].filter(Boolean).join(' '))
+    return `<li><button class="row" data-item="${id}" aria-pressed="false"><i></i>${t(name)}<b>${t(p)}</b><small>${t(d)}</small></button></li>`
+  }).join('')}</ul></div>`).join('')}</div><p class="refill rise">${t(s.prices.refill)}</p></section>`
+
+  const tiles = []
+  const order = Object.entries(s.works), max = Math.max(...order.map(([, w]) => w.length))
+  for (let i = 0; i < max; i++) for (const [m, w] of order) if (w[i] !== undefined) tiles.push([m, w[i]])
+  const works = `
+<section class="works" id="works"><div class="head"><h2 class="rise">${t(['Работы мастеров', 'Work by our artists', 'ოსტატების ნამუშევრები'])}</h2>
+<div class="chips"><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${s.masters.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
+<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${i % 9 === 0 ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m])}><img src="img/w${n}${i % 9 === 0 ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
+<div class="moves"><button class="round" data-move="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" data-move="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></section>
+<dialog class="zoom"><img alt=""><p></p><div><button class="round" data-step="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" ${aria(['Закрыть', 'Close', 'დახურვა'])}>${icon.x}</button><button class="round" data-step="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></dialog>`
+
+  const team = `
+<section class="masters" style="padding-top:0"><h2 class="rise">${t(['К кому записаться', 'Meet the artists', 'ჩვენი ოსტატები'])}</h2><div class="team">${s.masters.map((m, i) => `<article class="rise" style="--i:${i}"><figure class="lid" style="--i:${i}"><img src="img/${m.img}.webp" loading="lazy" alt=""></figure>
+<h3>${t(m.name)}</h3><p>${t(m.role)}</p><p class="exp">${t(m.exp)}</p><p>${t(m.text)}</p><a href="#works" data-works="${m.id}">${t(['Смотреть работы', 'See the work', 'ნამუშევრები'])}</a></article>`).join('')}</div></section>`
+
+  const date = (d) => ['ru-RU', 'en-GB', 'ka-GE'].map((l) => new Intl.DateTimeFormat(l, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d)))
+  const voices = `
+<section class="paper"><div class="head"><h2 class="rise">${t(['Отзывы', 'Reviews', 'შეფასებები'])}</h2><div class="score rise"><b>${s.rating.value}</b><a href="${s.rating.url}" ${ext}>${t([`${s.rating.votes} оценок и ${s.rating.reviews} отзывов на DIKIDI`, `${s.rating.votes} ratings and ${s.rating.reviews} reviews on DIKIDI`, `${s.rating.votes} შეფასება და ${s.rating.reviews} გამოხმაურება DIKIDI-ზე`])}</a></div></div>
+<ul class="voices">${s.reviews.map((r, i) => `<li class="rise" style="--i:${i % 3}"><blockquote>${t(r.text)}</blockquote><footer>${t(r.who)}, ${t(date(r.date))}<br>${t(['Мастер', 'Artist', 'ოსტატი'])}: ${t(names[r.by])}<span class="trans"><br>${t(['', 'Translated from Russian', 'ნათარგმნია რუსულიდან'])}</span></footer></li>`).join('')}</ul></section>`
+
+  const st = s.studio
+  const studio = `
+<section class="studio"><blockquote class="rise">${t(st.quote.map((q, i) => [`«${q}»`, `“${q}”`, `„${q}“`][i]))}</blockquote>
+<div class="rooms">${st.photos.map((p, i) => `<figure class="lid" style="--i:${i}"><img src="img/${p}.webp" loading="lazy" alt=""></figure>`).join('')}</div>
+<ul class="facts">${st.facts.map((f, i) => `<li class="rise" style="--i:${i}">${t(f)}</li>`).join('')}</ul></section>`
+
+  const { lat, lng } = s.geo, dx = 0.006, dy = 0.003
+  const contact = `
+<section class="contact"><div><h2 class="rise">${t(['Записаться', 'Book a visit', 'ჩაწერა'])}</h2><dl>
+<div><dt>${t(['Адрес', 'Address', 'მისამართი'])}</dt><dd><a href="${s.maps}" ${ext}>${t(s.address)}</a></dd></div>
+<div><dt>${t(['Каждый день', 'Every day', 'ყოველდღე'])}</dt><dd>${s.hours.from}:00 – ${s.hours.to}:00<br><span class="now"></span></dd></div>
+<div><dt>${t(['Телефон и WhatsApp', 'Phone and WhatsApp', 'ტელეფონი და WhatsApp'])}</dt><dd><a href="tel:+${s.whatsapp}">${s.phone}</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext}>${s.instagramName}</a></dd></div></dl>
+<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}<a class="btn btn-line" href="${s.booking}" ${ext}>${t(['Онлайн-запись', 'Book online', 'ონლაინ ჩაწერა'])}</a></div></div>
+<div class="map"><iframe loading="lazy" ${aria(['Карта', 'Map', 'რუკა'])} src="https://www.openstreetmap.org/export/embed.html?bbox=${lng - dx}%2C${lat - dy}%2C${lng + dx}%2C${lat + dy}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></div></section></main>`
+
+  const foot = `
+<footer class="demo"><p><span class="tag">${t(['Демо', 'Demo', 'დემო'])}</span><b>${t([`Сайт сделал ${a.name}.`, `Website by ${a.name}.`, `საიტი შექმნა ${a.name}-მა.`])}</b> ${t(['Это пример, а не официальный сайт студии. Тексты, цены и фото взяты из её открытых профилей в DIKIDI и Instagram.', 'This is a sample, not the studio’s official website. Texts, prices and photos come from its public DIKIDI and Instagram profiles.', 'ეს ნიმუშია და არა სტუდიის ოფიციალური საიტი. ტექსტები, ფასები და ფოტოები აღებულია მისი საჯარო პროფილებიდან DIKIDI-სა და Instagram-ზე.'])}</p>
+<div><a class="btn btn-line" href="${a.page}">${t(['Мои работы', 'My work', 'ჩემი ნამუშევრები'])}</a><a class="btn btn-line" href="${a.telegram}" ${ext}>Telegram</a></div></footer>
+<div class="bar"><button class="bar-clear" ${aria(['Очистить выбор', 'Clear selection', 'არჩევანის გასუფთავება'])}>${icon.x}</button><span class="bar-sum"></span>${wa('btn-main', ['Записаться', 'Book now', 'ჩაწერა'])}</div>`
+
+  const data = { whatsapp: s.whatsapp, looks: s.looks, masters: names, theme: s.theme, levels: s.prices.volume, items, hours: s.hours }
+  const c = s.theme
+  return `<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(s.title[0])}</title><meta name="description" content="${esc(s.lead[0])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
+<meta property="og:title" content="${esc(s.title[0])}"><meta property="og:description" content="${esc(s.lead[0])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
+<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
+<style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
+<script>document.documentElement.classList.add('js')</script></head><body>${hero}${volume}${price}${works}${team}${voices}${studio}${contact}${foot}
+<script>window.TITLE=${JSON.stringify(s.title)};window.T=${JSON.stringify(T)};window.SITE=${JSON.stringify(data)}</script>
+<script type="module" src="js/main.js"></script></body></html>`
+}
