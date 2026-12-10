@@ -1,5 +1,5 @@
 // Буквы толстеют рядом с курсором, ролики крутятся только на экране.
-import { initLang, onLang, t } from './i18n.js'
+import { initLang, lang, onLang, t } from './i18n.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const h1 = document.querySelector('h1')
@@ -23,7 +23,7 @@ function fitTitle() {
   h1.style.fontSize = '100px'
   const widest = Math.max(...[...h1.children].map((w) => [...w.children].reduce((a, c) => a + c.offsetWidth, 0)))
   const ka = document.documentElement.lang === 'ka'
-  h1.style.fontSize = Math.min(h1.clientWidth / widest * 92, (innerHeight - 260) / (ka ? 3.5 : 3)) + 'px'
+  h1.style.fontSize = Math.min(h1.clientWidth / widest * 92, (innerHeight - 380) / (ka ? 3.5 : 3)) + 'px'
 }
 function measure() {
   fitTitle()
@@ -49,6 +49,17 @@ const vis = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersec
   if (isIntersecting && !still) v.play().catch(() => {}); else v.pause()
 }), { threshold: 0.35 })
 document.querySelectorAll('video[loop]').forEach((v) => vis.observe(v))
+// ролик игры снят на русском и английском: грузинской странице — английский
+const promo = document.querySelector('[data-by-lang]'), sound = document.querySelector('.sound')
+onLang(() => {
+  const f = promo.dataset.byLang + (lang() === 'ru' ? 'ru' : 'en')
+  promo.poster = f + '.webp'; promo.src = f + '.mp4'
+  if (!still) promo.play().catch(() => {})
+})
+sound.addEventListener('click', () => {
+  promo.muted = !promo.muted; sound.setAttribute('aria-pressed', !promo.muted)
+  if (!promo.muted) { promo.currentTime = 0; promo.play() }
+})
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.05 })
 document.querySelectorAll('.in-view').forEach((e) => io.observe(e))
 const reel = document.querySelector('.reel'), film = reel.querySelector('video')

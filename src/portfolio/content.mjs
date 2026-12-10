@@ -1,8 +1,10 @@
 // Личная страница. Тройки [ru, en, ka]. «Кекс VPN» и «Ритмо» — выдуманные бренды, так и подписаны.
 export default {
-  title: ['miplix — сайты и моушн-ролики', 'miplix — websites and motion videos', 'miplix — საიტები და მოუშენ-ვიდეოები'],
-  headline: [['Делаю сайты', 'и ролики,', 'которые живут'], ['I make websites', 'and videos', 'that feel alive'], ['ვქმნი საიტებსა', 'და ვიდეოებს,', 'რომლებიც ცოცხლობს']],
+  title: ['YupLand Team — сайты и моушн-ролики', 'YupLand Team — websites and motion videos', 'YupLand Team — საიტები და მოუშენ-ვიდეოები'],
+  headline: [['Делаем сайты', 'и ролики,', 'которые живут'], ['We make websites', 'and videos', 'that feel alive'], ['ვქმნით საიტებსა', 'და ვიდეოებს,', 'რომლებიც ცოცხლობს']],
+  lead: ['Мы команда YupLand, авторы игры YupLand Heroes. Я miplix, представляю команду. Пишите мне напрямую.', 'We are the YupLand team, makers of the game YupLand Heroes. I am miplix, the team’s representative. Message me directly.', 'ჩვენ ვართ გუნდი YupLand, თამაშ YupLand Heroes-ის ავტორები. მე ვარ miplix, გუნდის წარმომადგენელი. მომწერეთ პირდაპირ.'],
   contact: ['Написать в Telegram', 'Message me on Telegram', 'მომწერეთ Telegram-ში'],
+  promo: { text: ['YupLand Heroes, скидка 30 % на первую подписку', 'YupLand Heroes, 30% off the first subscription', 'YupLand Heroes, 30%-იანი ფასდაკლება პირველ გამოწერაზე'], sound: ['Звук', 'Sound', 'ხმა'] },
   sites: { title: ['Сайты', 'Websites', 'საიტები'], items: [
     { url: 'make-me-lashes/', img: 'media/site-mml.webp', phone: 'media/site-mml-m.webp', name: 'Make Me Lashes',
       text: ['Демо для студии ресниц в Батуми. Сайт моргает, а густоту ресниц крутишь ползунком.', 'Demo for a lash studio in Batumi. The site blinks, and a slider sets the lash volume.', 'დემო ბათუმის წამწამების სტუდიისთვის. საიტი თვალს ახამხამებს, წამწამების სისქეს კი სლაიდერით ირჩევთ.'],
