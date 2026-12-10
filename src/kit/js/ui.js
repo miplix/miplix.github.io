@@ -10,6 +10,12 @@ export function initReveal() {
 
 export function initWorks(masters) {
   const strip = document.querySelector('.strip'), tiles = [...strip.querySelectorAll('.tile')]
+  // лента подъехала к экрану: грузим все фото разом, чтобы при быстром листании не было пустых мест
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return
+    near.disconnect(); strip.querySelectorAll('img').forEach((m) => { m.loading = 'eager' })
+  }, { rootMargin: '600px' })
+  near.observe(strip)
   const chips = [...document.querySelectorAll('[data-by]')], box = document.querySelector('.zoom')
   const pic = box.querySelector('img'), who = box.querySelector('p')
   let at = 0

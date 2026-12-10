@@ -47,10 +47,13 @@ export function page(s, a) {
   const tiles = []
   const order = Object.entries(s.works), max = Math.max(...order.map(([, w]) => w.length))
   for (let i = 0; i < max; i++) for (const [m, w] of order) if (w[i] !== undefined) tiles.push([m, w[i]])
+  // крупный каждый девятый, а при нечётном числе мелких и последний: лента кончается ровно
+  const odd = (tiles.length - Math.ceil(tiles.length / 9)) % 2
+  const big = (i) => i % 9 === 0 || (odd && i === tiles.length - 1)
   const works = `
 <section class="works" id="works"><div class="head"><h2 class="rise">${t(['Работы мастеров', 'Work by our artists', 'ოსტატების ნამუშევრები'])}</h2>
 <div class="chips"><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${s.masters.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
-<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${i % 9 === 0 ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m])}><img src="img/w${n}${i % 9 === 0 ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
+<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m])}><img src="img/w${n}${big(i) ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
 <div class="moves"><button class="round" data-move="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" data-move="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></section>
 <dialog class="zoom"><img alt=""><p></p><div><button class="round" data-step="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" ${aria(['Закрыть', 'Close', 'დახურვა'])}>${icon.x}</button><button class="round" data-step="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></dialog>`
 
