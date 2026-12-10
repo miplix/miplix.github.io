@@ -5,7 +5,7 @@ import { t, onLang } from './i18n.js'
 export function initHero({ looks, masters, theme }) {
   const box = document.querySelector('.eye'), canvas = box.querySelector('canvas')
   const cap = box.querySelector('.eye-cap'), dots = [...box.querySelectorAll('.eye-dots i')]
-  const imgs = looks.map((l, i) => { const m = new Image(); if (i === 0) m.fetchPriority = 'high'; m.src = `img/${l.img}.webp`; return m })
+  const imgs = looks.map((l, i) => { const m = new Image(); if (i === 0) m.fetchPriority = 'high'; m.src = `img/${l.img}.webp`; m.onerror = () => { m.onerror = null; setTimeout(() => { m.src = `img/${l.img}.webp?2` }, 1500) }; return m })
   const gust = wind(document.querySelector('.hero'))
   const N = 58
   let cur = 0, open = 0, grow = 0, phase = 'grow', t0 = 0, next = null
@@ -15,7 +15,9 @@ export function initHero({ looks, masters, theme }) {
     dots.forEach((d, i) => d.classList.toggle('on', i === cur))
   }
   const go = (p, now) => { phase = p; t0 = now }
-  const blink = (to) => { if (phase === 'wait') { next = to ?? (cur + 1) % looks.length; phase = 'close'; t0 = performance.now() } }
+  // фото, которое не загрузилось, пропускаем
+  const after = (i) => { for (let k = 1; k < looks.length; k++) { const j = (i + k) % looks.length; if (!imgs[j].complete || imgs[j].naturalWidth) return j } return i }
+  const blink = () => { if (phase === 'wait') { next = after(cur); phase = 'close'; t0 = performance.now() } }
 
   function step(now) {
     const dt = now - t0
@@ -24,7 +26,7 @@ export function initHero({ looks, masters, theme }) {
     if (phase === 'wait' && dt > 4200) blink()
     if (phase === 'close') {
       open = 1 - clamp(dt / 170, 0, 1)
-      if (dt > 200 && imgs[next].complete) { cur = next; caption(); go('open', now) }
+      if (dt > 200 && imgs[next].complete) { if (!imgs[next].naturalWidth) next = after(next); cur = next; caption(); go('open', now) }
     }
   }
 
@@ -69,7 +71,7 @@ export function initHero({ looks, masters, theme }) {
     c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, qy, x1, y1)
     c.strokeStyle = theme.accentDeep; c.lineWidth = Math.max(1.5, a * 0.006); c.stroke()
   }
-  box.addEventListener('click', () => { if (still) { cur = (cur + 1) % looks.length; caption(); requestAnimationFrame(draw) } else blink() })
+  box.addEventListener('click', () => { if (still) { cur = after(cur); caption(); requestAnimationFrame(draw) } else blink() })
   onLang(caption)
   imgs.forEach((m) => m.addEventListener('load', () => still && requestAnimationFrame(draw)))
   loop(canvas, draw)
