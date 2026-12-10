@@ -25,7 +25,7 @@ font-weight:500;text-decoration:none;transition:transform .35s var(--out),backgr
 /* движение: подъём строк и «веко» у фотографий */
 .js .rise{opacity:0;transform:translateY(28px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
 .js .rise.in{opacity:1;transform:none}
-.js .lid img{clip-path:ellipse(75% 0% at 50% 50%);transform:scale(1.12);transition:clip-path 1s var(--out),transform 1.4s var(--out);transition-delay:calc(var(--i,0)*70ms)}
-.js .lid.in img{clip-path:ellipse(75% 75% at 50% 50%);transform:none}
+.js .lid img{clip-path:inset(0 0 100% 0);transform:scale(1.08);transition:clip-path 1s var(--out),transform 1.4s var(--out);transition-delay:calc(var(--i,0)*70ms)}
+.js .lid.in img{clip-path:inset(0);transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}.js .lid img{clip-path:none;transform:none}}

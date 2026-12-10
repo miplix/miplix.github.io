@@ -7,7 +7,7 @@ export default {
   promo: { text: ['YupLand Heroes, скидка 30 % на первую подписку', 'YupLand Heroes, 30% off the first subscription', 'YupLand Heroes, 30%-იანი ფასდაკლება პირველ გამოწერაზე'], sound: ['Звук', 'Sound', 'ხმა'] },
   sites: { title: ['Сайты', 'Websites', 'საიტები'], items: [
     { url: 'make-me-lashes/', img: 'media/site-mml.webp', phone: 'media/site-mml-m.webp', name: 'Make Me Lashes',
-      text: ['Демо для студии ресниц в Батуми. Сайт моргает, а густоту ресниц крутишь ползунком.', 'Demo for a lash studio in Batumi. The site blinks, and a slider sets the lash volume.', 'დემო ბათუმის წამწამების სტუდიისთვის. საიტი თვალს ახამხამებს, წამწამების სისქეს კი სლაიდერით ირჩევთ.'],
+      text: ['Демо для студии ресниц в Батуми. Цены, работы мастеров и запись в WhatsApp на трёх языках.', 'Demo for a lash studio in Batumi. Prices, artists’ work and WhatsApp booking in three languages.', 'დემო ბათუმის წამწამების სტუდიისთვის. ფასები, ოსტატების ნამუშევრები და WhatsApp-ით ჩაწერა სამ ენაზე.'],
       go: ['Открыть сайт', 'Open the site', 'საიტის გახსნა'] },
   ] },
   motion: { title: ['Моушн', 'Motion', 'მოუშენი'], reel: ['Шоурил, 42 секунды', 'Showreel, 42 seconds', 'შოურილი, 42 წამი'], items: [

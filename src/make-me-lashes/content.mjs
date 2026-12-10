@@ -20,13 +20,15 @@ export default {
   headline: [['За', 'огненным', 'взглядом'], ['Come for', 'a fiery', 'gaze'], ['მოდი', 'ცეცხლოვანი', 'მზერისთვის']],
   lead: ['Наращивание и ламинирование ресниц, оформление бровей. Старый Батуми, Зубалашвили, 10.', 'Eyelash extensions, lash lamination and brows. Old Batumi, 10 Zubalashvili St.', 'წამწამების დაგრძელება და ლამინირება, წარბების გაფორმება. ძველი ბათუმი, ზუბალაშვილის 10.'],
   // crop: x, y центра и ширина кадра в долях исходного фото
+  // at — какая часть фото видна в высоком кадре
   looks: [
-    { img: 'w7', by: 'dasha', cx: 0.44, cy: 0.50, w: 0.86 },
-    { img: 'w3', by: 'dasha', cx: 0.52, cy: 0.40, w: 0.62 },
-    { img: 'w14', by: 'dina', cx: 0.49, cy: 0.52, w: 0.74 },
-    { img: 'w0', by: 'dasha', cx: 0.54, cy: 0.55, w: 0.84 },
-    { img: 'w2', by: 'dasha', cx: 0.52, cy: 0.58, w: 0.68 },
+    { img: 'w7', by: 'dasha', at: '38% 50%' },
+    { img: 'w5', by: 'dasha', at: '50% 40%' },
+    { img: 'w16', by: 'dina', at: '40% 50%' },
+    { img: 'w12', by: 'marina', at: '50% 50%' },
+    { img: 'w14', by: 'dina', at: '45% 50%' },
   ],
+  closeup: { img: 'w0', by: 'dasha', at: '50% 55%' },
   prices,
   masters: [
     { id: 'marina', img: 'm-marina', name: ['Марина', 'Marina', 'მარინა'], role: ['Ресницы и брови', 'Lashes and brows', 'წამწამები და წარბები'], exp: ['Опыт 10 лет', '10 years of experience', '10 წლის გამოცდილება'], votes: 4,

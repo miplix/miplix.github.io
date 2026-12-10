@@ -1,29 +1,33 @@
 .top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--pad)}
 .top img{width:clamp(130px,15vw,190px);height:auto;mix-blend-mode:lighten}
-.langs{display:flex;gap:.15rem}
+.langs{display:flex;gap:.15rem;padding:0 .6rem;border-radius:99px;background:var(--bg)}
 .langs button{min-width:2.75rem;min-height:2.75rem;font-size:.95rem;color:var(--mute);position:relative;transition:color .3s}
 .langs button::after{content:'';position:absolute;left:25%;right:25%;bottom:.4rem;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .4s var(--out)}
 .langs button[aria-pressed=true]{color:var(--ink)}.langs button[aria-pressed=true]::after{transform:none}
-.hero{position:relative;min-height:100svh;padding-top:5rem;padding-bottom:3rem;display:grid;align-items:center;
-grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,3rem);padding-right:clamp(1rem,2vw,2rem)}
+.hero{position:relative;height:100svh;min-height:600px;padding-block:0;padding-right:0;display:grid;align-items:center;
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 .hero h1{font-size:clamp(3.2rem,7.2vw,7.4rem);line-height:.98;letter-spacing:-.025em}
 :lang(ka) .hero h1{font-size:clamp(2.35rem,4.6vw,4.8rem);line-height:1.16}
 .hero h1 span{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.24em}
 .hero h1 b{display:inline-block;font-weight:300}
 .hero h1 .fire{color:var(--accent);font-style:italic;padding-right:.08em}
-.js .hero h1 b{animation:up 1s var(--out) both;animation-delay:calc(1.15s + var(--i)*110ms)}
-.js .hero .lead,.js .hero .acts{animation:fade .9s var(--out) both;animation-delay:1.6s}.js .hero .acts{animation-delay:1.75s}
+.js .hero h1 b{animation:up 1s var(--out) both;animation-delay:calc(.35s + var(--i)*110ms)}
+.js .hero .lead,.js .hero .acts{animation:fade .9s var(--out) both;animation-delay:.8s}.js .hero .acts{animation-delay:.95s}
 @keyframes up{from{transform:translateY(110%)}}@keyframes fade{from{opacity:0;transform:translateY(16px)}}
 .lead{max-width:34ch;margin-top:1.5rem;color:var(--mute);font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.eye{position:relative;display:block;width:100%;aspect-ratio:1/.8;max-height:86svh;text-align:center}
-.eye canvas{width:100%;height:100%}
-.eye-cap{position:absolute;left:0;right:0;bottom:4%;color:var(--mute);font-size:.95rem}
-.eye-dots{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.4rem;justify-content:center}
-.eye-dots i{width:1.1rem;height:2px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .4s,width .5s var(--out)}
-.eye-dots i.on{background:var(--accent);width:2.2rem}
+.looks{position:relative;align-self:stretch;overflow:hidden;background:#1a1512}
+.shot{position:absolute;inset:0;visibility:hidden}.shot.under{visibility:visible}.shot.on{visibility:visible;z-index:1;animation:wipe 1.3s var(--out) both}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.on img,.shot.under img{animation:drift 9s cubic-bezier(.2,.6,.3,1) both}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@keyframes drift{from{transform:scale(1.12)}}
+.looks-cap{position:absolute;z-index:2;left:1.5rem;bottom:1.5rem;padding:.35rem .9rem;border-radius:99px;background:var(--bg);color:var(--ink);font-size:.95rem}
+.looks-dots{position:absolute;z-index:2;right:1.1rem;bottom:1rem;display:flex}
+.looks-dots button{width:2.2rem;height:2.75rem;display:grid;place-items:center}
+.looks-dots button::after{content:'';width:.6rem;height:.6rem;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.5px var(--ink);transition:background .4s}
+.looks-dots button[aria-current=true]::after{background:var(--accent)}
 @media (max-width:860px){
-.hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:1.25rem;padding:4.75rem var(--pad) 2.5rem}
-.eye{order:-1;width:calc(100% + 2*var(--pad) - 1rem);margin:0 calc(.5rem - var(--pad));aspect-ratio:1/.82}
+.top{position:static;padding-block:.7rem}.langs{padding:0}.looks-dots button{width:1.6rem}.looks-cap{left:var(--pad)}
+.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:1.75rem;padding:0 0 2.75rem}
+.looks{order:-1;height:50svh;min-height:320px}.hero>div:first-child{padding-inline:var(--pad)}.hero{height:auto}
 .hero h1{font-size:clamp(2.9rem,15vw,5rem)}.lead{margin-top:1rem}.acts{margin-top:1.4rem}.acts .btn{flex:1 1 auto}}
-@media (max-height:700px) and (max-width:860px){.eye{aspect-ratio:1/.7}}

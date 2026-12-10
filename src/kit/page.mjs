@@ -24,15 +24,17 @@ export function page(s, a) {
 <h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
 <p class="lead">${t(s.lead)}</p>
 <div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}<a class="btn btn-line" href="${s.booking}" ${ext}>${t(['Онлайн-запись', 'Book online', 'ონლაინ ჩაწერა'])}</a></div></div>
-<button class="eye" ${aria(['Моргнуть и показать следующую работу', 'Blink and show the next look', 'დახამხამება და შემდეგი ნამუშევარი'])}><canvas></canvas><span class="eye-cap"></span><span class="eye-dots">${s.looks.map(() => '<i></i>').join('')}</span></button></section>`
+<div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
+<p class="looks-cap"></p><div class="looks-dots">${s.looks.map((l, i) => `<button ${aria([`Работа ${i + 1}`, `Look ${i + 1}`, `ნამუშევარი ${i + 1}`])}></button>`).join('')}</div></div></section>`
 
   const volume = `
-<section class="volume paper"><canvas aria-hidden="true"></canvas><div class="vol-body"><div class="rise"><h2>${t(['Выберите объём', 'Choose your volume', 'აირჩიეთ მოცულობა'])}</h2>
-<p class="vol-note">${t(['Двигайте ползунок. Это схема: сколько ресничек в одном пучке.', 'Move the slider. It is a diagram: how many lashes go into one fan.', 'გადაადგილეთ სლაიდერი. ეს სქემაა: რამდენი წამწამია ერთ კონაში.'])}</p></div>
+<section class="volume paper"><figure class="vol-photo lid"><img src="img/${s.closeup.img}.webp" loading="lazy" alt="" style="object-position:${s.closeup.at}"></figure>
+<div class="vol-body"><h2 class="rise">${t(['Выберите объём', 'Choose your volume', 'აირჩიეთ მოცულობა'])}</h2>
 <div class="vol-out rise" style="--i:1"><span class="vol-name"></span><span class="vol-gel"></span><span class="vol-min"></span></div>
 <div class="vol-range"><input type="range" min="0" max="${s.prices.volume.length - 1}" step="1" value="1" ${aria(['Объём ресниц', 'Lash volume', 'წამწამების მოცულობა'])}>
 <div class="ends">${t(['Классика', 'Classic', 'კლასიკა'])}${t(['Мега-объём', 'Mega volume', 'მეგამოცულობა'])}</div></div>
-<button class="btn vol-pick" aria-pressed="false"></button></div></section>`
+<button class="btn vol-pick" aria-pressed="false"></button>
+<p class="vol-note">${t(['На фото работа мастера', 'Photo: work by', 'ფოტოზე ოსტატის ნამუშევარი'])}: ${t(names[s.closeup.by])}</p></div></section>`
 
   const price = `
 <section class="price paper"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>
