@@ -1,6 +1,6 @@
 // Порядок запуска: язык, живой луг, ролики на экране, появление блоков.
-import { initLang, onLang, t } from './i18n.js?v=378658ca'
-import { initField } from './field.js?v=378658ca'
+import { initLang, onLang, t } from './i18n.js?v=343d1d69'
+import { initField } from './field.js?v=343d1d69'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 initLang()
@@ -12,6 +12,7 @@ onLang(() => {
   const w = t(window.WORDS)
   title.setAttribute('aria-label', t(window.MAKE) + ' ' + w.join(', ')); made.textContent = w[0]
   field?.relang()
+  document.querySelectorAll('[data-wa]').forEach((a) => { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(t(window.HELLO)) })
 })
 // нет WebGL — слова просто сменяются текстом
 let n = 0
@@ -25,4 +26,4 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll('.in-view').forEach((e) => io.observe(e))
 const reel = document.querySelector('.reel'), film = reel.querySelector('video')
 reel.querySelector('.play').addEventListener('click', () => { reel.classList.add('on'); film.controls = true; film.play() })
-import('./alive.js?v=378658ca'); import('./promo.js?v=378658ca')
+import('./alive.js?v=343d1d69'); import('./promo.js?v=343d1d69')

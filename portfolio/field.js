@@ -1,6 +1,6 @@
 // Живой луг: тысячи травинок складываются в слово, расступаются и красятся под указателем.
-import { createTrail } from './trail.js?v=378658ca'
-import { program, texture } from './gl.js?v=378658ca'
+import { createTrail } from './trail.js?v=343d1d69'
+import { program, texture } from './gl.js?v=343d1d69'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const HOLD = 3400, GROW = 1.5 // слово стоит, потом перерастает в следующее
@@ -52,6 +52,7 @@ export function initField(box, wordsOf) {
   gl.clearColor(0.059, 0.082, 0.157, 1)
 
   let count = 0, W = 1, H = 1, cur = 0, since = 0, k = 0, on = false, then = 0, raf = 0, time = 0
+  const hot = [...TINT[2]] // цвет следа перетекает сам по себе, без скачка при смене слова
   const pen = document.createElement('canvas'), c = pen.getContext('2d', { willReadFrequently: true })
 
   function mask(slot, i) {
@@ -88,12 +89,14 @@ export function initField(box, wordsOf) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[0])
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, trail.cols, trail.rows, gl.RGBA, gl.UNSIGNED_BYTE, trail.data)
     gl.uniform1f(u.u_t, time); gl.uniform1f(u.u_k, k)
-    gl.uniform3fv(u.u_ca, TINT[cur % 4]); gl.uniform3fv(u.u_cb, TINT[(cur + 1) % 4]); gl.uniform3fv(u.u_hot, TINT[(cur + 2) % 4])
+    gl.uniform3fv(u.u_ca, TINT[cur % 4]); gl.uniform3fv(u.u_cb, TINT[(cur + 1) % 4]); gl.uniform3fv(u.u_hot, hot)
     gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 7, count)
   }
   function tick(now) {
     const dt = Math.min(0.05, (now - then) / 1000 || 0.016); then = now; time += dt; since += dt * 1000
     if (since > HOLD) { k += dt / GROW; if (k >= 1) { cur++; k = 0; since = 0; words2() } }
+    const aim = TINT[(cur + (k > 0 ? 3 : 2)) % 4], ease = 1 - Math.exp(-dt * 1.1)
+    for (let i = 0; i < 3; i++) hot[i] += (aim[i] - hot[i]) * ease
     trail.step(dt, W / H); draw()
     if (on) raf = requestAnimationFrame(tick)
   }

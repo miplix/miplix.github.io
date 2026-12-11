@@ -11,7 +11,8 @@ const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const T = [], t = (x) => `<span data-t="${T.push(x) - 1}">${esc(x[0])}</span>`
 const ext = 'target="_blank" rel="noopener"'
 const loop = (f) => `<video src="media/${f}.mp4" poster="media/${f}.webp" muted loop playsinline preload="none"></video>`
-const tg = `<a class="btn" href="${a.telegram}" ${ext}>${t(s.contact)}</a>`
+const waIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.6 20.4 5 16.2a8.4 8.4 0 1 1 3.2 3z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2-1-.9.900a5 5 0 0 1-2.600-2.600l.9-.9-1-2z" fill="currentColor" stroke="none"/></svg>'
+const tg = `<div class="ways"><a class="btn" href="${a.telegram}" ${ext}>${t(s.contact)}</a><a class="btn btn-wa" data-wa href="${a.whatsapp}" ${ext}>${waIcon}WhatsApp</a></div>`
 
 const body = `<header><span>${a.team}</span><div class="langs" role="group" aria-label="Language">${[['ru', 'RU'], ['en', 'EN'], ['ka', 'ქართ']].map(([c, n]) => `<button data-lang="${c}" lang="${c}" aria-pressed="false">${n}</button>`).join('')}</div></header>
 <main><section class="field"><canvas aria-hidden="true"></canvas><h1 aria-label="${esc(s.make[0] + ' ' + s.words[0].join(', '))}"><span aria-hidden="true">${t(s.make)} <b class="made">${s.words[0][0]}</b></span></h1>
@@ -33,6 +34,6 @@ writeFileSync(join(root, 'index.html'), `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s.title[0])}</title>
 <meta name="description" content="${esc(s.headline[0].join(' '))}"><meta name="theme-color" content="#0f1528"><meta property="og:title" content="${esc(s.title[0])}"><meta property="og:image" content="${a.page}media/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1528'/%3E%3Cpath d='M12 9v14l11-7z' fill='%23e6bd62'/%3E%3C/svg%3E"><link rel="stylesheet" href="portfolio/style.css"><script>document.documentElement.classList.add('js')</script></head><body>${body}
-<script>window.TITLE=${JSON.stringify(s.title)};window.HEAD=${JSON.stringify(s.headline)};window.MAKE=${JSON.stringify(s.make)};window.WORDS=${JSON.stringify(s.words)};window.T=${JSON.stringify(T)}</script><script type="module" src="portfolio/main.js"></script></body></html>`)
+<script>window.TITLE=${JSON.stringify(s.title)};window.HEAD=${JSON.stringify(s.headline)};window.MAKE=${JSON.stringify(s.make)};window.WORDS=${JSON.stringify(s.words)};window.HELLO=${JSON.stringify(s.hello)};window.T=${JSON.stringify(T)}</script><script type="module" src="portfolio/main.js"></script></body></html>`)
 stamp(join(root, 'index.html'), out, join(out, 'style.css'))
 console.log('готово: index.html')

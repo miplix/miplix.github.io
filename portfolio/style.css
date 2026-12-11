@@ -49,6 +49,7 @@ h1{margin:0;position:relative;z-index:1;pointer-events:none;font-size:clamp(2.7r
 .alive .c{display:inline-block;animation:up .9s var(--out) both;animation-delay:calc(var(--n)*26ms)}
 @keyframes up{from{transform:translateY(115%) rotate(8deg)}}
 .btn{display:inline-flex;align-items:center;min-height:3.6rem;padding:.7rem 2rem;border-radius:99px;background:var(--gold);color:var(--night);font-weight:600;text-decoration:none;transition:transform .4s var(--out),background .3s,color .3s;align-self:flex-start}
+.ways{display:flex;flex-wrap:wrap;gap:.7rem}.btn-wa{gap:.55rem;background:var(--ice)}.btn-wa svg{width:1.35rem;height:1.35rem}
 .btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:scale(.97)}
 section{padding:clamp(4.5rem,9vw,8.5rem) var(--pad)}
 h2{font-size:clamp(2.6rem,7.6vw,7rem);line-height:.95;letter-spacing:-.04em;font-weight:750;text-wrap:balance}

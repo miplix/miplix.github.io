@@ -1,5 +1,5 @@
 // Буквы заголовка толстеют рядом с курсором.
-import { onLang, t } from './i18n.js?v=378658ca'
+import { onLang, t } from './i18n.js?v=343d1d69'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const h = document.querySelector('.alive')

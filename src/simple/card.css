@@ -1,0 +1,12 @@
+:root{--bg:#f3cfc2;--ink:#2b1512;--accent:#2b1512;--on:#fbeae3;--pick:#fbe6dc;--r:16px}
+.card{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,40rem);gap:clamp(2.5rem,7vw,7rem);justify-content:center;padding-inline:var(--pad)}
+aside{position:sticky;top:0;align-self:start;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:4.5rem 2rem}
+.langs{position:absolute;top:1rem}.face{width:min(17rem,34svh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+h1{font:300 clamp(2.5rem,3.6vw,3.2rem)/1.1 var(--serif);margin-top:1.4rem}aside p{margin-top:.3rem;font-size:1.15rem}aside .now{font-size:1rem}
+nav{display:grid;gap:.6rem;width:100%;margin-top:1.75rem}nav .btn{min-height:3.6rem;justify-content:flex-start;padding-inline:1.5rem;background:#f9e0d6;box-shadow:none}nav .btn-main{background:var(--accent)}.btn:hover{background:#fff;color:var(--ink)}
+main{padding-block:4.5rem}section+section{margin-top:4rem}h2{font:300 2.5rem/1.15 var(--serif);margin-bottom:.75rem}.hint{color:var(--mute);margin-bottom:1.5rem}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;min-height:4rem;font-weight:600;font-size:1.15rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;width:.65rem;height:.65rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details .rows{padding-bottom:1rem}.note{padding-bottom:1.5rem;color:var(--mute)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.25rem}.grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.voices{display:grid;gap:1.75rem;margin-top:1.5rem}
+@media (max-width:860px){.card{grid-template-columns:minmax(0,1fr);gap:0}aside{position:relative;min-height:100svh}main{padding-top:1rem}}

@@ -7,6 +7,8 @@ export default {
   words: [['сайт', 'визитку', 'ролик', 'мультик'], ['website', 'landing', 'video', 'cartoon'], ['საიტს', 'ვიზიტკას', 'ვიდეოს', 'მულტფილმს']],
   lead: ['Мы команда YupLand, авторы игры YupLand Heroes. Я miplix, представляю команду. Пишите мне напрямую.', 'We are the YupLand team, makers of the game YupLand Heroes. I am miplix, the team’s representative. Message me directly.', 'ჩვენ ვართ გუნდი YupLand, თამაშ YupLand Heroes-ის ავტორები. მე ვარ miplix, გუნდის წარმომადგენელი. მომწერეთ პირდაპირ.'],
   contact: ['Написать в Telegram', 'Message me on Telegram', 'მომწერეთ Telegram-ში'],
+  // WhatsApp открывается с готовой первой строкой на языке страницы
+  hello: ['Здравствуйте! Пишу с вашего сайта.', 'Hello! I am writing from your website.', 'გამარჯობა! გწერთ თქვენი საიტიდან.'],
   promo: { text: ['YupLand Heroes, скидка 30 % новичкам', 'YupLand Heroes, 30% off for newcomers', 'YupLand Heroes, 30%-იანი ფასდაკლება ახალბედებს'], sound: ['Звук', 'Sound', 'ხმა'] },
   sites: { title: ['Сайты', 'Websites', 'საიტები'], items: [
     { url: 'make-me-lashes/', img: 'media/site-mml.webp', phone: 'media/site-mml-m.webp', name: 'Make Me Lashes',

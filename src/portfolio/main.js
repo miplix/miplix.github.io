@@ -12,6 +12,7 @@ onLang(() => {
   const w = t(window.WORDS)
   title.setAttribute('aria-label', t(window.MAKE) + ' ' + w.join(', ')); made.textContent = w[0]
   field?.relang()
+  document.querySelectorAll('[data-wa]').forEach((a) => { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(t(window.HELLO)) })
 })
 // нет WebGL — слова просто сменяются текстом
 let n = 0

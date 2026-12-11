@@ -1,5 +1,5 @@
 // Ролик игры: два одинаковых плеера сменяют друг друга без рывка на повторе. Звук — отдельной дорожкой.
-import { lang, onLang } from './i18n.js?v=378658ca'
+import { lang, onLang } from './i18n.js?v=343d1d69'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const FADE = 0.45
