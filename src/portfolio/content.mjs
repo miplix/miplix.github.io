@@ -2,9 +2,12 @@
 export default {
   title: ['YupLand Team — сайты и моушн-ролики', 'YupLand Team — websites and motion videos', 'YupLand Team — საიტები და მოუშენ-ვიდეოები'],
   headline: [['Делаем сайты', 'и ролики,', 'которые живут'], ['We make websites', 'and videos', 'that feel alive'], ['ვქმნით საიტებსა', 'და ვიდეოებს,', 'რომლებიც ცოცხლობს']],
+  // баннер: «Сделаем» и слово, которое вырастает из травы
+  make: ['Сделаем', 'We’ll make your', 'შევქმნით'],
+  words: [['сайт', 'визитку', 'ролик', 'мультик'], ['website', 'landing', 'video', 'cartoon'], ['საიტს', 'ვიზიტკას', 'ვიდეოს', 'მულტფილმს']],
   lead: ['Мы команда YupLand, авторы игры YupLand Heroes. Я miplix, представляю команду. Пишите мне напрямую.', 'We are the YupLand team, makers of the game YupLand Heroes. I am miplix, the team’s representative. Message me directly.', 'ჩვენ ვართ გუნდი YupLand, თამაშ YupLand Heroes-ის ავტორები. მე ვარ miplix, გუნდის წარმომადგენელი. მომწერეთ პირდაპირ.'],
   contact: ['Написать в Telegram', 'Message me on Telegram', 'მომწერეთ Telegram-ში'],
-  promo: { text: ['YupLand Heroes, скидка 30 % на первую подписку', 'YupLand Heroes, 30% off the first subscription', 'YupLand Heroes, 30%-იანი ფასდაკლება პირველ გამოწერაზე'], sound: ['Звук', 'Sound', 'ხმა'] },
+  promo: { text: ['YupLand Heroes, скидка 30 % новичкам', 'YupLand Heroes, 30% off for newcomers', 'YupLand Heroes, 30%-იანი ფასდაკლება ახალბედებს'], sound: ['Звук', 'Sound', 'ხმა'] },
   sites: { title: ['Сайты', 'Websites', 'საიტები'], items: [
     { url: 'make-me-lashes/', img: 'media/site-mml.webp', phone: 'media/site-mml-m.webp', name: 'Make Me Lashes',
       text: ['Демо для студии ресниц в Батуми. Цены, работы мастеров и запись в WhatsApp на трёх языках.', 'Demo for a lash studio in Batumi. Prices, artists’ work and WhatsApp booking in three languages.', 'დემო ბათუმის წამწამების სტუდიისთვის. ფასები, ოსტატების ნამუშევრები და WhatsApp-ით ჩაწერა სამ ენაზე.'],

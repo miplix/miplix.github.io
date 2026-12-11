@@ -1,5 +1,5 @@
 // Выбранные услуги → готовое сообщение в WhatsApp.
-import { t, price, onLang } from './i18n.js'
+import { t, price, onLang } from './i18n.js?v=feaf45d2'
 
 export function createBasket(phone) {
   const items = new Map(), subs = []
@@ -14,7 +14,7 @@ export function createBasket(phone) {
            `გამარჯობა! მინდა ჩავეწერო: ${list.join('; ')}. როდის გაქვთ თავისუფალი დრო?`])
       : t(['Здравствуйте! Хочу записаться. Когда есть свободное время?', 'Hello! I would like to book a visit. When do you have a free slot?', 'გამარჯობა! მინდა ჩავეწერო. როდის გაქვთ თავისუფალი დრო?'])
     links.forEach((a) => { a.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}` })
-    bar.classList.toggle('full', list.length > 0)
+    bar.classList.toggle('full', list.length > 0); document.documentElement.classList.toggle('has-pick', list.length > 0)
     sum.textContent = list.length ? `${list.length} · ${price(total, [...items.values()].some((x) => x.from !== 0))}` : ''
     document.querySelectorAll('[data-item]').forEach((b) => b.setAttribute('aria-pressed', items.has(b.dataset.item)))
     subs.forEach((fn) => fn())
@@ -30,11 +30,13 @@ export function createBasket(phone) {
     },
   }
   bar.querySelector('.bar-clear').addEventListener('click', () => { items.clear(); update() })
-  const hero = document.querySelector('.hero'), end = document.querySelector('.contact')
-  let pastHero = false, atEnd = false
-  const show = () => bar.classList.toggle('show', pastHero && !atEnd)
+  // в разделе объёма своя кнопка записи: плавающая там только закрывала бы ступени
+  const volume = document.querySelector('.volume'), hero = document.querySelector('.hero'), end = document.querySelector('.contact')
+  let pastHero = false, atEnd = false, inVolume = false
+  const show = () => bar.classList.toggle('show', pastHero && !atEnd && !inVolume)
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; show() }, { rootMargin: '-30% 0px 0px' }).observe(hero)
   new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; show() }).observe(end)
+  new IntersectionObserver(([e]) => { inVolume = e.isIntersecting; show() }, { rootMargin: '-12% 0px -12%' }).observe(volume)
   onLang(update)
   return api
 }

@@ -1,15 +1,22 @@
 // 23 услуги DIKIDI. [gel, «от», минуты, [ru,en,ka]]
 export const prices = {
-  // ползунок объёма: n — ресничек в пучке на схеме
+  // Ступени объёма. Фото v0–v6 — работы студии из Instagram, объём подписан в самом посте (work, post).
   volume: [
-    { n: 1, gel: 80, min: 90, name: ['Уголки, классика', 'Corners, classic', 'კუთხეები, კლასიკა'] },
-    { n: 2, gel: 90, min: 90, name: ['1,5D – 2D', '1.5D – 2D', '1,5D – 2D'] },
-    { n: 3, gel: 100, min: 120, name: ['2,5D – 3D', '2.5D – 3D', '2,5D – 3D'] },
-    { n: 4, gel: 110, min: 120, name: ['3,5D – 4D', '3.5D – 4D', '3,5D – 4D'] },
-    { n: 5, gel: 115, min: 120, name: ['Мега лёгкий, 4,5D – 5D', 'Mega Light, 4.5D – 5D', 'მსუბუქი მეგა, 4,5D – 5D'] },
-    { n: 7, gel: 125, min: 120, name: ['Мега средний, 6D – 7D', 'Mega Medium, 6D – 7D', 'საშუალო მეგა, 6D – 7D'] },
-    { n: 12, gel: 135, min: 120, name: ['Мега плотный, 8D – 15D', 'Mega High, 8D – 15D', 'მჭიდრო მეგა, 8D – 15D'] },
-  ],
+    { gel: 80, min: 90, short: ['Классика', 'Classic', 'კლასიკა'], name: ['Уголки, классика', 'Corners, classic', 'კუთხეები, კლასიკა'], by: 'dasha', post: 'p/DWlho4tiPow',
+      work: ['На фото классика, натуральный эффект', 'Photo: classic, natural effect', 'ფოტოზე კლასიკა, ნატურალური ეფექტი'] },
+    { gel: 90, min: 90, short: ['1,5 – 2D', '1.5 – 2D', '1,5 – 2D'], name: ['1,5D – 2D', '1.5D – 2D', '1,5D – 2D'], by: 'dasha', post: 'p/DWR1M7fCJBr',
+      work: ['На фото 2D, плавная лиса', 'Photo: 2D, soft fox', 'ფოტოზე 2D, რბილი მელია'] },
+    { gel: 100, min: 120, short: ['2,5 – 3D', '2.5 – 3D', '2,5 – 3D'], name: ['2,5D – 3D', '2.5D – 3D', '2,5D – 3D'], by: 'dasha', post: 'p/DWCbWkIiJrM',
+      work: ['На фото 3D, натуральный эффект', 'Photo: 3D, natural effect', 'ფოტოზე 3D, ნატურალური ეფექტი'] },
+    { gel: 110, min: 120, short: ['3,5 – 4D', '3.5 – 4D', '3,5 – 4D'], name: ['3,5D – 4D', '3.5D – 4D', '3,5D – 4D'], by: 'dasha', post: 'p/DWkFI9riIoC',
+      work: ['На фото 3,5D, плавная лиса', 'Photo: 3.5D, soft fox', 'ფოტოზე 3,5D, რბილი მელია'] },
+    { gel: 115, min: 120, short: ['4,5 – 5D', '4.5 – 5D', '4,5 – 5D'], name: ['Мега лёгкий, 4,5D – 5D', 'Mega Light, 4.5D – 5D', 'მსუბუქი მეგა, 4,5D – 5D'], by: 'dina', post: 'p/DaaJ03XoPDm',
+      work: ['На фото 5D, эффект «Кукла»', 'Photo: 5D, doll effect', 'ფოტოზე 5D, „თოჯინას“ ეფექტი'] },
+    { gel: 125, min: 120, short: ['6 – 7D', '6 – 7D', '6 – 7D'], name: ['Мега средний, 6D – 7D', 'Mega Medium, 6D – 7D', 'საშუალო მეგა, 6D – 7D'], by: 'dasha', post: 'reel/DLIxaZtI-Ob',
+      work: ['На фото 6D – 7D, натуральный эффект', 'Photo: 6D – 7D, natural effect', 'ფოტოზე 6D – 7D, ნატურალური ეფექტი'] },
+    { gel: 135, min: 120, short: ['8 – 15D', '8 – 15D', '8 – 15D'], name: ['Мега плотный, 8D – 15D', 'Mega High, 8D – 15D', 'მჭიდრო მეგა, 8D – 15D'], post: 'reel/DL8eJsTodYQ',
+      work: ['На фото 8D – 15D, работа студии', 'Photo: 8D – 15D, work by the studio', 'ფოტოზე 8D – 15D, სტუდიის ნამუშევარი'] },
+  ].map((l) => ({ ...l, post: 'https://www.instagram.com/' + l.post + '/' })),
   groups: [
     { name: ['Эффекты', 'Effects', 'ეფექტები'], items: [
       [100, 1, 120, ['Эффект «Медуза»', 'Medusa effect', '„მედუზას“ ეფექტი']],

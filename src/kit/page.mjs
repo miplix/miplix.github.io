@@ -28,13 +28,12 @@ export function page(s, a) {
 <p class="looks-cap"></p><div class="looks-dots">${s.looks.map((l, i) => `<button ${aria([`Работа ${i + 1}`, `Look ${i + 1}`, `ნამუშევარი ${i + 1}`])}></button>`).join('')}</div></div></section>`
 
   const volume = `
-<section class="volume paper"><figure class="vol-photo lid"><img src="img/${s.closeup.img}.webp" loading="lazy" alt="" style="object-position:${s.closeup.at}"></figure>
-<div class="vol-body"><h2 class="rise">${t(['Выберите объём', 'Choose your volume', 'აირჩიეთ მოცულობა'])}</h2>
-<div class="vol-out rise" style="--i:1"><span class="vol-name"></span><span class="vol-gel"></span><span class="vol-min"></span></div>
-<div class="vol-range"><input type="range" min="0" max="${s.prices.volume.length - 1}" step="1" value="1" ${aria(['Объём ресниц', 'Lash volume', 'წამწამების მოცულობა'])}>
-<div class="ends">${t(['Классика', 'Classic', 'კლასიკა'])}${t(['Мега-объём', 'Mega volume', 'მეგამოცულობა'])}</div></div>
-<button class="btn vol-pick" aria-pressed="false"></button>
-<p class="vol-note">${t(['На фото работа мастера', 'Photo: work by', 'ფოტოზე ოსტატის ნამუშევარი'])}: ${t(names[s.closeup.by])}</p></div></section>`
+<section class="volume paper"><h2 class="rise">${t(['Выберите объём', 'Choose your volume', 'აირჩიეთ მოცულობა'])}</h2>
+<div class="vol-stage">${s.prices.volume.map((l, i) => `<img src="img/v${i}.webp" width="1200" height="900" loading="lazy" alt="" draggable="false">`).join('')}<i></i></div>
+<div class="vol-body"><p class="vol-name"></p><p class="vol-gel"></p><p class="vol-min"></p><div class="vol-acts"><button class="btn vol-pick" aria-pressed="false"></button>${wa('btn-main vol-book', ['Записаться', 'Book now', 'ჩაწერა'])}</div>
+<p class="vol-note"><span class="vol-work"></span><a class="vol-post" ${ext}>${t(['Пост в Instagram', 'Instagram post', 'პოსტი Instagram-ზე'])}</a></p></div>
+<div class="vol-range"><input type="range" min="0" max="${s.prices.volume.length - 1}" step="0.01" value="0" ${aria(['Объём ресниц', 'Lash volume', 'წამწამების მოცულობა'])}>
+<div class="vol-steps">${s.prices.volume.map((l, i) => `<button class="vol-step" aria-pressed="false"><img src="img/v${i}-s.webp" width="200" height="150" loading="lazy" alt="">${t(l.short)}</button>`).join('')}</div></div></section>`
 
   const price = `
 <section class="price paper"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>

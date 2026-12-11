@@ -10,7 +10,7 @@ const basket = createBasket(S.whatsapp)
 document.querySelectorAll('[data-item]').forEach((b) =>
   b.addEventListener('click', () => basket.toggle(b.dataset.item, S.items[b.dataset.item])))
 initHero(S)
-initVolume({ levels: S.levels, basket })
+initVolume({ levels: S.levels, masters: S.masters, basket })
 initWorks(S.masters)
 initHours(S.hours)
 initReveal()
