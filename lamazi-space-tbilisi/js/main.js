@@ -1,8 +1,8 @@
-import { initLang } from './i18n.js?v=a56dba43'
-import { initHero } from './hero.js?v=a56dba43'
-import { initVolume } from './volume.js?v=a56dba43'
-import { createBasket } from './basket.js?v=a56dba43'
-import { initReveal, initWorks, initHours } from './ui.js?v=a56dba43'
+import { initLang } from './i18n.js?v=752dbda7'
+import { initHero } from './hero.js?v=752dbda7'
+import { initVolume } from './volume.js?v=752dbda7'
+import { createBasket } from './basket.js?v=752dbda7'
+import { initReveal, initWorks, initHours, initMap } from './ui.js?v=752dbda7'
 
 const S = window.SITE
 initLang()
@@ -14,3 +14,4 @@ if (S.levels) initVolume({ levels: S.levels, masters: S.masters, basket })
 initWorks(S)
 if (S.hours) initHours(S.hours)
 initReveal()
+initMap()

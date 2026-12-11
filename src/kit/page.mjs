@@ -28,7 +28,7 @@ export function page(s, a) {
 <h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
 <p class="lead">${t(s.lead)}</p>
 <div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#${prices.groups ? 'price' : 'works'}">${t(prices.groups ? (prices.title || ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები']) : (s.worksBtn || ['Смотреть работы', 'See the work', 'ნამუშევრები']))}</a>`}</div></div>
-<div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
+<div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on first'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
 <p class="looks-cap"></p><div class="looks-dots">${s.looks.map((l, i) => `<button ${aria([`Работа ${i + 1}`, `Look ${i + 1}`, `ნამუშევარი ${i + 1}`])}></button>`).join('')}</div></div></section>`
 
   const volume = !vol ? '' : `
@@ -59,7 +59,7 @@ export function page(s, a) {
   const works = `
 <section class="works" id="works"><div class="head"><h2 class="rise">${t(s.worksTitle || ['Работы мастеров', 'Work by our artists', 'ოსტატების ნამუშევრები'])}</h2>
 <div class="chips"${kinds.length < 2 ? ' hidden' : ''}><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${kinds.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
-<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m] || ['Работа', 'Work', 'ნამუშევარი'])}><img src="img/w${n}${big(i) ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
+<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m] || ['Работа', 'Work', 'ნამუშევარი'])}><img src="img/w${n}${big(i) ? '-b' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
 <div class="moves"><button class="round" data-move="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" data-move="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></section>
 <dialog class="zoom"><img alt=""><p></p><div><button class="round" data-step="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" ${aria(['Закрыть', 'Close', 'დახურვა'])}>${icon.x}</button><button class="round" data-step="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></dialog>`
 
@@ -90,7 +90,7 @@ ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყო�
 `}<div><dt>${t(['Телефон и WhatsApp', 'Phone and WhatsApp', 'ტელეფონი და WhatsApp'])}</dt><dd><a href="tel:+${s.whatsapp}">${s.phone}</a></dd></div>
 <div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext}>${s.instagramName}</a></dd></div></dl>
 <div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book}</div></div>
-<div class="map"><iframe loading="lazy" ${aria(['Карта', 'Map', 'რუკა'])} src="https://www.openstreetmap.org/export/embed.html?bbox=${lng - dx}%2C${lat - dy}%2C${lng + dx}%2C${lat + dy}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></div></section></main>`
+<div class="map"><iframe ${aria(['Карта', 'Map', 'რუკა'])} data-src="https://www.openstreetmap.org/export/embed.html?bbox=${lng - dx}%2C${lat - dy}%2C${lng + dx}%2C${lat + dy}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></div></section></main>`
 
   const foot = `
 <footer class="demo"><p><span class="tag">${t(['Демо', 'Demo', 'დემო'])}</span><b>${t(['Сайт сделала команда YupLand.', 'Website by the YupLand team.', 'საიტი შექმნა გუნდმა YupLand.'])}</b> ${t(s.sources || ['Это пример, а не официальный сайт студии. Тексты, цены и фото взяты из её открытых профилей в DIKIDI и Instagram.', 'This is a sample, not the studio’s official website. Texts, prices and photos come from its public DIKIDI and Instagram profiles.', 'ეს ნიმუშია და არა სტუდიის ოფიციალური საიტი. ტექსტები, ფასები და ფოტოები აღებულია მისი საჯარო პროფილებიდან DIKIDI-სა და Instagram-ზე.'])}</p>

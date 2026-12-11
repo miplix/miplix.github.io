@@ -78,6 +78,15 @@
   unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
 }
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/lari.woff2) format('woff2');unicode-range:U+20BE}
+/* Кнопка «ქართ»: четыре буквы отдельным крошечным шрифтом — полный грузинский (41 КБ) качается, только когда выбран грузинский */
+@font-face {
+  font-family: 'KaBtn';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/kabtn.woff2) format('woff2');
+  unicode-range: U+10D0, U+10E0, U+10D7, U+10E5;
+}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -116,6 +125,7 @@ font-weight:500;text-decoration:none;transition:transform .35s var(--out),backgr
 .top a{text-decoration:none}.word{font:300 clamp(1.5rem,2.2vw,2.1rem)/1.1 var(--serif);letter-spacing:.01em;color:var(--ink)}
 .looks-cap[hidden]{display:none}
 .langs{display:flex;gap:.15rem;padding:0 .6rem;border-radius:99px;background:var(--bg)}
+.langs button[lang=ka]{font-family:KaBtn,var(--sans)}
 .langs button{min-width:2.75rem;min-height:2.75rem;font-size:.95rem;color:var(--mute);position:relative;transition:color .3s}
 .langs button::after{content:'';position:absolute;left:25%;right:25%;bottom:.4rem;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .4s var(--out)}
 .langs button[aria-pressed=true]{color:var(--ink)}.langs button[aria-pressed=true]::after{transform:none}
@@ -132,6 +142,10 @@ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 .lead{max-width:34ch;margin-top:1.5rem;color:var(--mute);font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .looks{cursor:pointer;position:relative;align-self:stretch;overflow:hidden;background:#1a1512}
+/* край фото до WebGL — тот же, что рисует шейдер в первый кадр: подмена на волну незаметна */
+.looks{clip-path:polygon(8.5% 0%,9.72% 2.5%,10.89% 5%,11.95% 7.5%,12.86% 10%,13.58% 12.5%,14.1% 15%,14.4% 17.5%,14.49% 20%,14.37% 22.5%,14.08% 25%,13.66% 27.5%,13.14% 30%,12.57% 32.5%,11.99% 35%,11.44% 37.5%,10.95% 40%,10.55% 42.5%,10.25% 45%,10.05% 47.5%,9.94% 50%,9.9% 52.5%,9.9% 55%,9.91% 57.5%,9.89% 60%,9.81% 62.5%,9.64% 65%,9.34% 67.5%,8.92% 70%,8.36% 72.5%,7.67% 75%,6.88% 77.5%,6% 80%,5.09% 82.5%,4.19% 85%,3.34% 87.5%,2.61% 90%,2.02% 92.5%,1.62% 95%,1.45% 97.5%,1.51% 100%,100% 100%,100% 0)}.looks.liquid{clip-path:none}
+.js .looks{animation:appear 1s var(--out) both .1s}@keyframes appear{from{opacity:0}}
+.shot.on.first,.shot.on.first img{animation:none}
 .shot{position:absolute;inset:0;visibility:hidden}.shot.under{visibility:visible}.shot.on{visibility:visible;z-index:1;animation:wipe 1.3s var(--out) both}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot.on img,.shot.under img{animation:drift 9s cubic-bezier(.2,.6,.3,1) both}
@@ -145,7 +159,7 @@ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 @media (max-width:860px){
 .top{position:static;padding-block:.7rem}.langs{padding:0}.looks-dots button{width:1.6rem}.looks-cap{left:var(--pad)}
 .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:1.75rem;padding:0 0 2.75rem}
-.looks{order:-1;height:50svh;min-height:320px}.hero>div:first-child{padding-inline:var(--pad)}.hero{height:auto}
+.looks{order:-1;height:50svh;min-height:320px;clip-path:polygon(0 0,100% 0,100% 96.69%,97.5% 97.32%,95% 97.93%,92.5% 98.49%,90% 98.96%,87.5% 99.32%,85% 99.54%,82.5% 99.6%,80% 99.52%,77.5% 99.3%,75% 98.97%,72.5% 98.56%,70% 98.1%,67.5% 97.63%,65% 97.19%,62.5% 96.79%,60% 96.48%,57.5% 96.24%,55% 96.08%,52.5% 96%,50% 95.97%,47.5% 95.98%,45% 95.98%,42.5% 95.96%,40% 95.9%,37.5% 95.78%,35% 95.59%,32.5% 95.34%,30% 95.05%,27.5% 94.73%,25% 94.41%,22.5% 94.14%,20% 93.93%,17.5% 93.83%,15% 93.85%,12.5% 94%,10% 94.29%,7.5% 94.72%,5% 95.24%,2.5% 95.85%,0% 96.5%)}.looks.liquid{clip-path:none}.hero>div:first-child{padding-inline:var(--pad)}.hero{height:auto}
 .hero h1{font-size:clamp(2.9rem,15vw,5rem)}.lead{margin-top:1rem}.acts{margin-top:1.4rem}.acts .btn{flex:1 1 auto}}
 
 .head{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:end;justify-content:space-between}

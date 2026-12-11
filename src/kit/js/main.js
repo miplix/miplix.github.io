@@ -2,7 +2,7 @@ import { initLang } from './i18n.js'
 import { initHero } from './hero.js'
 import { initVolume } from './volume.js'
 import { createBasket } from './basket.js'
-import { initReveal, initWorks, initHours } from './ui.js'
+import { initReveal, initWorks, initHours, initMap } from './ui.js'
 
 const S = window.SITE
 initLang()
@@ -14,3 +14,4 @@ if (S.levels) initVolume({ levels: S.levels, masters: S.masters, basket })
 initWorks(S)
 if (S.hours) initHours(S.hours)
 initReveal()
+initMap()

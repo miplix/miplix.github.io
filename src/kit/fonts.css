@@ -78,3 +78,12 @@
   unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
 }
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/lari.woff2) format('woff2');unicode-range:U+20BE}
+/* Кнопка «ქართ»: четыре буквы отдельным крошечным шрифтом — полный грузинский (41 КБ) качается, только когда выбран грузинский */
+@font-face {
+  font-family: 'KaBtn';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/kabtn.woff2) format('woff2');
+  unicode-range: U+10D0, U+10E0, U+10D7, U+10E5;
+}

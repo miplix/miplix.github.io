@@ -33,7 +33,7 @@ export function initHero(site) {
   const after = (i) => { for (let k = 1; k < N; k++) { const j = (i + k) % N; if (ready(j)) return j } return i } // не загрузилось — пропускаем
   const show = (i) => {
     if (i === cur) return
-    shots.forEach((s, k) => { s.classList.toggle('under', k === cur); s.classList.toggle('on', k === i) })
+    shots.forEach((s, k) => { s.classList.remove('first'); s.classList.toggle('under', k === cur); s.classList.toggle('on', k === i) })
     cur = i; caption(); ready((cur + 1) % N)
   }
 
@@ -84,13 +84,14 @@ export function initHero(site) {
       if (!go && held > PAUSE && next !== cur && next >= 0) go = true
       if (go && (k += dt / flow) >= 1) settle()
       gl.uniform1f(u.u_t, time); gl.uniform1f(u.u_k, k * k * (3 - 2 * k)); gl.drawArrays(gl.TRIANGLES, 0, 3)
+      if (!box.classList.contains('liquid')) box.classList.add('liquid') // фото прячем в том же кадре, где волна уже нарисована
       if (on) raf = requestAnimationFrame(tick)
     }
     const settle = () => { show(next); put(0, cur); gl.uniform4fv(u.u_fa, fit(cur)); k = 0; go = false; held = 0; flow = FLOW; next = -1 }
     const jump = (i) => { if (go) settle(); if (i === cur) return; if (!ready(i)) { want = i; return } want = -1; aim(i); k = 0; go = true; flow = TAP } // нажали посреди смены — не ждём её конца
     const check = () => { const v = seen && !document.hidden; if (v === on) return; on = v; cancelAnimationFrame(raf); if (v) { then = performance.now(); raf = requestAnimationFrame(tick) } }
     const begin = () => {
-      put(0, cur); size(); box.prepend(cv); box.classList.add('liquid')
+      put(0, cur); size(); box.prepend(cv)
       new ResizeObserver(size).observe(box)
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; check() }).observe(box)
       document.addEventListener('visibilitychange', check); check()

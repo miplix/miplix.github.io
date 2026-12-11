@@ -1,5 +1,5 @@
 // Появление блоков, фильтр работ, просмотр фото, часы работы.
-import { t, byline, onLang } from './i18n.js?v=a56dba43'
+import { t, byline, onLang } from './i18n.js?v=752dbda7'
 
 export function initReveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -60,4 +60,11 @@ export function initHours({ from, to, tz }) {
       : t([`Закрыто, откроется в ${from}:00`, `Closed, opens at ${from}:00`, `დაკეტილია, გაიხსნება ${from}:00-ზე`])
   }
   onLang(tick); setInterval(tick, 60000)
+}
+
+// Карта (1,4 МБ чужих скриптов) грузится, только когда до неё почти докрутили.
+export function initMap() {
+  const f = document.querySelector('.map iframe[data-src]')
+  if (!f) return
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { f.src = f.dataset.src; o.disconnect() } }, { rootMargin: '400px 0px' }).observe(f)
 }

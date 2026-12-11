@@ -61,3 +61,10 @@ export function initHours({ from, to, tz }) {
   }
   onLang(tick); setInterval(tick, 60000)
 }
+
+// Карта (1,4 МБ чужих скриптов) грузится, только когда до неё почти докрутили.
+export function initMap() {
+  const f = document.querySelector('.map iframe[data-src]')
+  if (!f) return
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { f.src = f.dataset.src; o.disconnect() } }, { rootMargin: '400px 0px' }).observe(f)
+}
