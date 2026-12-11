@@ -88,7 +88,7 @@ ${st.facts ? `<ul class="facts">${st.facts.map((f, i) => `<li class="rise" style
 <div><dt>${t(['Адрес', 'Address', 'მისამართი'])}</dt><dd><a href="${s.maps}" ${ext}>${t(s.address)}</a></dd></div>
 ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყოველდღე'])}</dt><dd>${s.hours.from}:00 – ${s.hours.to}:00<br><span class="now"></span></dd></div>
 `}<div><dt>${t(['Телефон и WhatsApp', 'Phone and WhatsApp', 'ტელეფონი და WhatsApp'])}</dt><dd><a href="tel:+${s.whatsapp}">${s.phone}</a></dd></div>
-<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext}>${s.instagramName}</a></dd></div></dl>
+${!s.instagram ? '' : `<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext}>${s.instagramName}</a></dd></div>`}</dl>
 <div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book}</div></div>
 <div class="map"><iframe ${aria(['Карта', 'Map', 'რუკა'])} data-src="https://www.openstreetmap.org/export/embed.html?bbox=${lng - dx}%2C${lat - dy}%2C${lng + dx}%2C${lat + dy}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></div></section></main>`
 
