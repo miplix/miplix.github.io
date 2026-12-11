@@ -1,5 +1,5 @@
 // Объём: ползунок ведёт шторку между настоящими работами, вместе с фото меняются цена и время.
-import { t, price, time, onLang } from './i18n.js?v=feaf45d2'
+import { t, price, time, onLang } from './i18n.js?v=8a3b4e80'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 

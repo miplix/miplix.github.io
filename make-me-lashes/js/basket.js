@@ -1,5 +1,5 @@
 // Выбранные услуги → готовое сообщение в WhatsApp.
-import { t, price, onLang } from './i18n.js?v=feaf45d2'
+import { t, price, onLang } from './i18n.js?v=8a3b4e80'
 
 export function createBasket(phone) {
   const items = new Map(), subs = []

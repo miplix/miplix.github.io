@@ -1,31 +1,20 @@
-// Главный экран: настоящие работы студии под живой каплей-лупой. Капля идёт за указателем и увеличивает ресницы, без мыши гуляет сама.
+// Главный экран: настоящие работы студии перетекают одна в другую. Нажали на фото — следующая, точки — любая, сами — раз в 5 с.
 // Нет WebGL или просили без движения — те же фото меняются обычной шторкой.
 import { t, onLang } from './i18n.js'
 import { program, texture } from './gl.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-const PAUSE = 5200, FLOW = 1.5
+const PAUSE = 5200, FLOW = 1.5, TAP = 0.85
 const VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'
-const FS = `precision highp float;varying vec2 v;uniform sampler2D u_a,u_b;uniform vec4 u_fa,u_fb,u_lens;uniform vec2 u_v;uniform float u_t,u_k,u_asp,u_side;
+const FS = `precision highp float;varying vec2 v;uniform sampler2D u_a,u_b;uniform vec4 u_fa,u_fb;uniform float u_t,u_k,u_asp,u_side;
 float w(vec2 p){return sin(p.x*3.1+u_t*.5+sin(p.y*2.3-u_t*.35)*1.4)*.5+sin(p.y*4.3-u_t*.42+sin(p.x*2.7+u_t*.28)*1.7)*.5;}
 void main(){vec2 p=vec2(v.x*u_asp,v.y);float n=w(p*1.6),n2=w(p*3.7+4.);
-vec2 c=u_lens.xy,q=(v-c)*vec2(u_asp,1.);
-// капля вытягивается по ходу и чуть дышит
-float sp=length(u_v);vec2 dir=sp>.001?u_v/sp:vec2(1.,0.);sp=min(sp,.45);
-vec2 e=vec2(dot(q,dir)/(1.+sp),dot(q,vec2(-dir.y,dir.x))*(1.+sp*.6));
-float ang=atan(e.y,e.x),r=u_lens.z*(1.+.035*sin(ang*3.+u_t*1.3)+.025*sin(ang*2.-u_t*1.9)),d=length(e)/max(r,.0001);
-float in1=1.-smoothstep(1.-.006/max(r,.01),1.,d);
-float mag=mix(1.,mix(.52,1.,pow(min(d,1.),5.)),in1);
-vec2 uv=c+(v-c)*mag;
+vec2 uv=v;
 float m=u_k*1.9-.35-(v.x*.55+v.y*.35)+(n*.16+n2*.06);m=u_k<.0001?-1.:m;
 float edge=smoothstep(0.,.012,m),bend=exp(-abs(m)*11.)*step(.0001,u_k)*step(u_k,.999);
 uv+=vec2(n,n2)*bend*.035;
 vec3 col=mix(texture2D(u_a,uv*u_fa.xy+u_fa.zw).rgb,texture2D(u_b,uv*u_fb.xy+u_fb.zw).rgb,edge);
-// край стекла: тонкая тень и светлый штрих сверху слева
-float rim=smoothstep(.86,1.,d)*in1;col*=1.-rim*.3;
-col+=rim*rim*max(0.,dot(normalize(q+.0001),vec2(-.55,-.83)))*.5;
-float pull=u_lens.w*.07;
-float bank=u_side>.5?smoothstep(.0,.004,v.x-.085-.05*sin(v.y*5.+u_t*.45)-.022*sin(v.y*11.-u_t*.6)+pull*exp(-pow((v.y-c.y)*4.,2.))*(1.-smoothstep(.1,.75,c.x)))
+float bank=u_side>.5?smoothstep(.0,.004,v.x-.085-.05*sin(v.y*5.+u_t*.45)-.022*sin(v.y*11.-u_t*.6))
 :smoothstep(.0,.006,.965-v.y-.022*sin(v.x*6.+u_t*.5)-.01*sin(v.x*13.-u_t*.7));
 gl_FragColor=vec4(col*bank,bank);}`
 
@@ -52,10 +41,12 @@ export function initHero({ looks, masters }) {
     let timer = 0
     const run = () => { clearInterval(timer); if (!still && seen && !document.hidden) timer = setInterval(() => show(after(cur)), PAUSE) }
     dots.forEach((d, i) => d.addEventListener('click', () => { ready(i); show(i); run() }))
+    onTap(() => { show(after(cur)); run() })
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }).observe(box)
     document.addEventListener('visibilitychange', run)
   }
   addEventListener('load', () => { for (let i = 1; i < N; i++) ready(i) })
+  function onTap(f) { box.addEventListener('click', (e) => { if (!e.target.closest('.looks-dots')) f() }) }
   onLang(caption)
 
   function liquid() {
@@ -67,8 +58,7 @@ export function initHero({ looks, masters }) {
     const at = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0)
     const tex = [texture(gl, 1), texture(gl, 2)]
     gl.uniform1i(u.u_a, 1); gl.uniform1i(u.u_b, 2)
-    const lens = { x: 0.6, y: 0.5, vx: 0, vy: 0, r: 0, tx: 0.6, ty: 0.5, last: -1e9 }
-    let W = 1, H = 1, next = -1, k = 0, go = false, held = 0, then = 0, time = 0, on = false, raf = 0
+    let W = 1, H = 1, next = -1, k = 0, go = false, held = 0, then = 0, time = 0, flow = FLOW, on = false, raf = 0
 
     // кадр заполняет окно, как object-fit: cover с той же точкой внимания
     const fit = (i) => {
@@ -89,23 +79,12 @@ export function initHero({ looks, masters }) {
       if (next < 0 || next === cur) { const j = after(cur); if (j !== cur) aim(j) }
       held += dt * 1000
       if (!go && held > PAUSE && next !== cur && next >= 0) go = true
-      if (go) {
-        k += dt / FLOW
-        if (k >= 1) { show(next); put(0, cur); gl.uniform4fv(u.u_fa, fit(cur)); k = 0; go = false; held = 0; next = -1; const j = after(cur); if (j !== cur) aim(j) }
-      }
-      // капля на пружине: за указателем, а в тишине — медленно вдоль ресниц
-      if (now - lens.last > 2200) {
-        const [x1, y1, x2, y2] = looks[cur].spot, f = fit(cur), s = 0.5 + 0.5 * Math.sin(time * 0.55)
-        lens.tx = (x1 + (x2 - x1) * s - f[2]) / f[0]; lens.ty = (y1 + (y2 - y1) * s + 0.015 * Math.sin(time * 1.1) - f[3]) / f[1]
-      }
-      lens.vx += ((lens.tx - lens.x) * 46 - lens.vx * 9.5) * dt; lens.vy += ((lens.ty - lens.y) * 46 - lens.vy * 9.5) * dt
-      lens.x += lens.vx * dt; lens.y += lens.vy * dt
-      const full = Math.min(0.2, 0.2 * W / H)
-      lens.r += ((go ? 0 : full) - lens.r) * Math.min(1, dt * 4) // во время смены работы капля прячется
-      gl.uniform4f(u.u_lens, lens.x, lens.y, lens.r, lens.r / full); gl.uniform2f(u.u_v, lens.vx * W / H * 0.22, lens.vy * 0.22)
+      if (go && (k += dt / flow) >= 1) settle()
       gl.uniform1f(u.u_t, time); gl.uniform1f(u.u_k, k * k * (3 - 2 * k)); gl.drawArrays(gl.TRIANGLES, 0, 3)
       if (on) raf = requestAnimationFrame(tick)
     }
+    const settle = () => { show(next); put(0, cur); gl.uniform4fv(u.u_fa, fit(cur)); k = 0; go = false; held = 0; flow = FLOW; next = -1 }
+    const jump = (i) => { if (go) settle(); if (i === cur || !ready(i)) return; aim(i); k = 0; go = true; flow = TAP } // нажали посреди смены — не ждём её конца
     const check = () => { const v = seen && !document.hidden; if (v === on) return; on = v; cancelAnimationFrame(raf); if (v) { then = performance.now(); raf = requestAnimationFrame(tick) } }
     const begin = () => {
       put(0, cur); size(); box.prepend(cv); box.classList.add('liquid')
@@ -114,9 +93,8 @@ export function initHero({ looks, masters }) {
       document.addEventListener('visibilitychange', check); check()
     }
     ready(0) ? begin() : pic(0).addEventListener('load', begin, { once: true })
-    dots.forEach((d, i) => d.addEventListener('click', () => { if (i === cur || !ready(i)) return; aim(i); k = 0; go = true }))
-    const follow = (e) => { const r = box.getBoundingClientRect(); lens.tx = (e.clientX - r.left) / W; lens.ty = (e.clientY - r.top) / H; lens.last = performance.now() }
-    box.addEventListener('pointermove', follow); box.addEventListener('pointerdown', follow)
+    dots.forEach((d, i) => d.addEventListener('click', () => jump(i)))
+    onTap(() => { if (go) settle(); jump(after(cur)) })
     cv.addEventListener('webglcontextlost', () => { on = false; cancelAnimationFrame(raf); cv.remove(); box.classList.remove('liquid') })
     return true
   }

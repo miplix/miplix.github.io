@@ -16,13 +16,13 @@ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 @keyframes up{from{transform:translateY(110%)}}@keyframes fade{from{opacity:0;transform:translateY(16px)}}
 .lead{max-width:34ch;margin-top:1.5rem;color:var(--mute);font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.looks{position:relative;align-self:stretch;overflow:hidden;background:#1a1512}
+.looks{cursor:pointer;position:relative;align-self:stretch;overflow:hidden;background:#1a1512}
 .shot{position:absolute;inset:0;visibility:hidden}.shot.under{visibility:visible}.shot.on{visibility:visible;z-index:1;animation:wipe 1.3s var(--out) both}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot.on img,.shot.under img{animation:drift 9s cubic-bezier(.2,.6,.3,1) both}
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@keyframes drift{from{transform:scale(1.12)}}
 .looks canvas{position:absolute;inset:0;width:100%;height:100%}.looks.liquid{background:none;touch-action:pan-y}.looks.liquid .shot{visibility:hidden;animation:none}.looks.liquid .shot img{animation:none}
-.looks-cap{position:absolute;z-index:2;left:clamp(3rem,16%,9rem);bottom:1.5rem;padding:.35rem .9rem;border-radius:99px;background:var(--bg);color:var(--ink);font-size:.95rem}
+.looks-cap{pointer-events:none;position:absolute;z-index:2;left:clamp(3rem,16%,9rem);bottom:1.5rem;padding:.35rem .9rem;border-radius:99px;background:var(--bg);color:var(--ink);font-size:.95rem}
 .looks-dots{position:absolute;z-index:2;right:1.1rem;bottom:1rem;display:flex}
 .looks-dots button{width:2.2rem;height:2.75rem;display:grid;place-items:center}
 .looks-dots button::after{content:'';width:.6rem;height:.6rem;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.5px var(--ink);transition:background .4s}

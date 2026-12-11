@@ -20,13 +20,13 @@ export default {
   headline: [['За', 'огненным', 'взглядом'], ['Come for', 'a fiery', 'gaze'], ['მოდი', 'ცეცხლოვანი', 'მზერისთვის']],
   lead: ['Наращивание и ламинирование ресниц, оформление бровей. Старый Батуми, Зубалашвили, 10.', 'Eyelash extensions, lash lamination and brows. Old Batumi, 10 Zubalashvili St.', 'წამწამების დაგრძელება და ლამინირება, წარბების გაფორმება. ძველი ბათუმი, ზუბალაშვილის 10.'],
   // at — какая часть фото видна в высоком кадре
-  // spot: по какой линии ресниц гуляет лупа. h0, h4 — DIKIDI, h1–h3 — посты DT0JLlyiISe, DaaJ03XoPDm, DWlho4tiPow
+  // h0, h4 — DIKIDI, h1–h3 — посты DT0JLlyiISe, DaaJ03XoPDm, DWlho4tiPow
   looks: [
-    { img: 'h0', by: 'dasha', at: '38% 50%', spot: [0.24, 0.42, 0.67, 0.49] },
-    { img: 'h1', by: 'marina', at: '42% 75%', spot: [0.34, 0.73, 0.58, 0.56] },
-    { img: 'h2', by: 'dina', at: '45% 45%', spot: [0.32, 0.46, 0.56, 0.42] },
-    { img: 'h3', by: 'dasha', at: '62% 65%', spot: [0.42, 0.59, 0.77, 0.56] },
-    { img: 'h4', by: 'dina', at: '48% 50%', spot: [0.41, 0.51, 0.67, 0.41] },
+    { img: 'h0', by: 'dasha', at: '38% 50%' },
+    { img: 'h1', by: 'marina', at: '42% 75%' },
+    { img: 'h2', by: 'dina', at: '45% 45%' },
+    { img: 'h3', by: 'dasha', at: '62% 65%' },
+    { img: 'h4', by: 'dina', at: '48% 50%' },
   ],
   prices,
   masters: [
