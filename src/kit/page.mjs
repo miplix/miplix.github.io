@@ -39,6 +39,7 @@ export function page(s, a) {
 <div class="vol-range"><input type="range" min="0" max="${vol.length - 1}" step="0.01" value="0" ${aria(['Объём ресниц', 'Lash volume', 'წამწამების მოცულობა'])}>
 <div class="vol-steps" style="--n:${vol.length}">${vol.map((l, i) => `<button class="vol-step" aria-pressed="false"><img src="img/v${i}-s.webp" width="200" height="150" loading="lazy" alt="">${t(l.short)}</button>`).join('')}</div></div></section>`
 
+  const share = ['ru', 'en', 'ka'].indexOf(s.share || 'ru') // язык превью ссылки — тот же, что у сообщения
   const price = `
 <section class="price paper" id="price"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>
 <div class="groups" style="--n:${Math.min(3, s.prices.groups.length)}">${s.prices.groups.map((g, gi) => `<div class="rise" style="--i:${gi}"><h3>${t(g.name)}</h3><ul>${g.items.map(([gel, from, min, name, full], i) => {
@@ -101,7 +102,7 @@ ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყო�
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(s.title[0])}</title><meta name="description" content="${esc(s.lead[0])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
-<meta property="og:title" content="${esc(s.title[0])}"><meta property="og:description" content="${esc(s.lead[0])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
+<meta property="og:title" content="${esc(s.title[share])}"><meta property="og:description" content="${esc(s.lead[share])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
 <style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
 <script>document.documentElement.classList.add('js')</script></head><body>${hero}${volume}${price}${works}${about}${team}${voices}${studio}${contact}${foot}

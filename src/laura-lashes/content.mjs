@@ -14,6 +14,7 @@ const MAPS = 'https://www.google.com/maps/search/?api=1&query=Laura+Lashes+Studi
 
 export default {
   slug: 'laura-lashes',
+  share: 'en',
   name: 'Laura Lashes Studio',
   word: 'Laura Lashes',
   theme: { bg: '#171110', ink: '#f5ece8', mute: '#b5a39c', accent: '#f2a58f', accentTip: '#ffd2c4', paper: '#f0dcd3', paperInk: '#241815' },
