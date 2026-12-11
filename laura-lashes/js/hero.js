@@ -1,7 +1,7 @@
 // Главный экран: настоящие работы студии перетекают одна в другую. Нажали на фото — следующая, точки — любая, сами — раз в 5 с.
 // Нет WebGL или просили без движения — те же фото меняются обычной шторкой.
-import { byline, onLang } from './i18n.js?v=8c8d2b03'
-import { program, texture } from './gl.js?v=8c8d2b03'
+import { byline, onLang } from './i18n.js?v=bf8bec3f'
+import { program, texture } from './gl.js?v=bf8bec3f'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const PAUSE = 5200, FLOW = 1.5, TAP = 0.85
@@ -42,11 +42,12 @@ export function initHero(site) {
     let timer = 0
     const run = () => { clearInterval(timer); if (!still && seen && !document.hidden) timer = setInterval(() => show(after(cur)), PAUSE) }
     dots.forEach((d, i) => d.addEventListener('click', () => { ready(i); show(i); run() }))
-    onTap(() => { show(after(cur)); run() })
+    onTap(() => { const j = after(cur), n = (cur + 1) % N; j !== cur ? show(j) : pic(n).addEventListener('load', () => show(n), { once: true }); run() })
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }).observe(box)
     document.addEventListener('visibilitychange', run)
   }
-  addEventListener('load', () => { for (let i = 1; i < N; i++) ready(i) })
+  const rest = () => { for (let i = 1; i < N; i++) ready(i) }
+  ready(0) ? rest() : pic(0).addEventListener('load', rest, { once: true })
   function onTap(f) { box.addEventListener('click', (e) => { if (!e.target.closest('.looks-dots')) f() }) }
   onLang(caption)
 
@@ -59,7 +60,7 @@ export function initHero(site) {
     const at = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0)
     const tex = [texture(gl, 1), texture(gl, 2)]
     gl.uniform1i(u.u_a, 1); gl.uniform1i(u.u_b, 2)
-    let W = 1, H = 1, next = -1, k = 0, go = false, held = 0, then = 0, time = 0, flow = FLOW, on = false, raf = 0
+    let W = 1, H = 1, next = -1, k = 0, go = false, held = 0, then = 0, time = 0, flow = FLOW, on = false, raf = 0, want = -1 // want — нажали раньше, чем фото загрузилось: сменим, как придёт
 
     // кадр заполняет окно, как object-fit: cover с той же точкой внимания
     const fit = (i) => {
@@ -78,6 +79,7 @@ export function initHero(site) {
     const tick = (now) => {
       const dt = Math.min(0.05, (now - then) / 1000 || 0.016); then = now; time += dt
       if (next < 0 || next === cur) { const j = after(cur); if (j !== cur) aim(j) }
+      if (want >= 0 && ready(want)) { const i = want; want = -1; jump(i) }
       held += dt * 1000
       if (!go && held > PAUSE && next !== cur && next >= 0) go = true
       if (go && (k += dt / flow) >= 1) settle()
@@ -85,7 +87,7 @@ export function initHero(site) {
       if (on) raf = requestAnimationFrame(tick)
     }
     const settle = () => { show(next); put(0, cur); gl.uniform4fv(u.u_fa, fit(cur)); k = 0; go = false; held = 0; flow = FLOW; next = -1 }
-    const jump = (i) => { if (go) settle(); if (i === cur || !ready(i)) return; aim(i); k = 0; go = true; flow = TAP } // нажали посреди смены — не ждём её конца
+    const jump = (i) => { if (go) settle(); if (i === cur) return; if (!ready(i)) { want = i; return } want = -1; aim(i); k = 0; go = true; flow = TAP } // нажали посреди смены — не ждём её конца
     const check = () => { const v = seen && !document.hidden; if (v === on) return; on = v; cancelAnimationFrame(raf); if (v) { then = performance.now(); raf = requestAnimationFrame(tick) } }
     const begin = () => {
       put(0, cur); size(); box.prepend(cv); box.classList.add('liquid')
@@ -95,7 +97,7 @@ export function initHero(site) {
     }
     ready(0) ? begin() : pic(0).addEventListener('load', begin, { once: true })
     dots.forEach((d, i) => d.addEventListener('click', () => jump(i)))
-    onTap(() => { if (go) settle(); jump(after(cur)) })
+    onTap(() => { if (go) settle(); const j = after(cur); jump(j === cur ? (cur + 1) % N : j) })
     cv.addEventListener('webglcontextlost', () => { on = false; cancelAnimationFrame(raf); cv.remove(); box.classList.remove('liquid') })
     return true
   }
