@@ -2,6 +2,7 @@
 const CODES = ['ru', 'en', 'ka']
 const subs = []
 let cur = 0
+const KEY = 'lang:' + location.pathname.split('/')[1]
 
 export const t = (x) => (Array.isArray(x) ? x[cur] : x)
 export const lang = () => CODES[cur]
@@ -26,17 +27,16 @@ function apply(i, save) {
   document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = window.T[e.dataset.t][i] })
   document.querySelectorAll('[data-ta]').forEach((e) => e.setAttribute('aria-label', window.T[e.dataset.ta][i]))
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === CODES[i]))
-  if (save) { try { localStorage.setItem('lang', CODES[i]) } catch {} }
+  if (save) { try { localStorage.setItem(KEY, CODES[i]) } catch {} }
   subs.forEach((fn) => fn())
 }
 
 export function initLang() {
+  // язык студии — первым; выбор посетителя помним только для этого сайта
   const q = new URLSearchParams(location.search).get('lang')
   let saved = null
-  try { saved = localStorage.getItem('lang') } catch {}
-  const nav = (navigator.language || 'en').slice(0, 2)
-  const guess = ['ru', 'uk', 'be', 'kk'].includes(nav) ? 'ru' : nav === 'ka' ? 'ka' : 'en'
-  apply(Math.max(0, CODES.indexOf([q, saved, guess].find((c) => CODES.includes(c)))), false)
+  try { saved = localStorage.getItem(KEY) } catch {}
+  apply(Math.max(0, CODES.indexOf([q, saved, window.LANG0].find((c) => CODES.includes(c)))), false)
   document.querySelectorAll('[data-lang]').forEach((b) =>
     b.addEventListener('click', () => apply(CODES.indexOf(b.dataset.lang), true)))
 }

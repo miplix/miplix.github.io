@@ -100,12 +100,12 @@ ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყო�
   const data = { whatsapp: s.whatsapp, looks: s.looks, masters: names, artist, theme: s.theme, levels: vol, items, hours: s.hours }
   const c = s.theme
   return `<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="${s.share || 'ru'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(s.title[0])}</title><meta name="description" content="${esc(s.lead[0])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
 <meta property="og:title" content="${esc(s.title[share])}"><meta property="og:description" content="${esc(s.lead[share])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
 <style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
 <script>document.documentElement.classList.add('js')</script></head><body>${hero}${volume}${price}${works}${about}${team}${voices}${studio}${contact}${foot}
-<script>window.TITLE=${JSON.stringify(s.title)};window.T=${JSON.stringify(T)};window.SITE=${JSON.stringify(data)}</script>
+<script>window.LANG0=${JSON.stringify(s.share || 'ru')};window.TITLE=${JSON.stringify(s.title)};window.T=${JSON.stringify(T)};window.SITE=${JSON.stringify(data)}</script>
 <script type="module" src="js/main.js"></script></body></html>`
 }
