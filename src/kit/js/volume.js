@@ -12,9 +12,9 @@ export function initVolume({ levels, masters, basket }) {
 
   const text = () => {
     const l = levels[i]
-    out.name.textContent = t(l.name); out.min.textContent = time(l.min); out.gel.textContent = price(Math.round(gel), true)
+    out.name.textContent = t(l.name); out.min.textContent = l.min ? time(l.min) : ''; out.gel.textContent = price(Math.round(gel), levels[i].from !== 0)
     out.work.textContent = t(l.work) + (l.by ? '. ' + t(['Мастер', 'Artist', 'ოსტატი']) + ': ' + t(masters[l.by]) : ''); out.post.href = l.post
-    range.setAttribute('aria-valuetext', `${t(l.name)}, ${price(l.gel, true)}`)
+    range.setAttribute('aria-valuetext', `${t(l.name)}, ${price(l.gel, l.from !== 0)}`)
     steps.forEach((s, k) => s.setAttribute('aria-pressed', k === i))
     const has = basket.has('vol' + i)
     pick.setAttribute('aria-pressed', has); pick.textContent = has ? t(['Выбрано', 'Selected', 'არჩეულია']) : t(['Выбрать', 'Select', 'არჩევა'])
@@ -34,7 +34,7 @@ export function initVolume({ levels, masters, basket }) {
     const d = goal - at, g = levels[i].gel - gel
     at = still || Math.abs(d) < 0.003 ? goal : at + d * 0.13
     gel = still || Math.abs(g) < 0.5 ? levels[i].gel : gel + g * 0.2
-    paint(); out.gel.textContent = price(Math.round(gel), true)
+    paint(); out.gel.textContent = price(Math.round(gel), levels[i].from !== 0)
     raf = at !== goal || gel !== levels[i].gel ? requestAnimationFrame(run) : 0
   }
   const move = (to) => { goal = Math.max(0, Math.min(last, to)); if (!raf) raf = requestAnimationFrame(run) }

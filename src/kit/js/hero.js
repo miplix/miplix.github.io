@@ -1,6 +1,6 @@
 // Главный экран: настоящие работы студии перетекают одна в другую. Нажали на фото — следующая, точки — любая, сами — раз в 5 с.
 // Нет WebGL или просили без движения — те же фото меняются обычной шторкой.
-import { t, onLang } from './i18n.js'
+import { byline, onLang } from './i18n.js'
 import { program, texture } from './gl.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -18,14 +18,15 @@ float bank=u_side>.5?smoothstep(.0,.004,v.x-.085-.05*sin(v.y*5.+u_t*.45)-.022*si
 :smoothstep(.0,.006,.965-v.y-.022*sin(v.x*6.+u_t*.5)-.01*sin(v.x*13.-u_t*.7));
 gl_FragColor=vec4(col*bank,bank);}`
 
-export function initHero({ looks, masters }) {
+export function initHero(site) {
+  const looks = site.looks
   const box = document.querySelector('.looks'), shots = [...box.querySelectorAll('.shot')]
   const cap = box.querySelector('.looks-cap'), dots = [...box.querySelectorAll('.looks-dots button')]
   const pic = (i) => shots[i].querySelector('img'), N = shots.length
   let cur = 0, seen = true, glass = null
 
   const caption = () => {
-    cap.textContent = t(['Мастер', 'Artist', 'ოსტატი']) + ': ' + t(masters[looks[cur].by])
+    cap.textContent = byline(site, looks[cur].by); cap.hidden = !cap.textContent
     dots.forEach((d, i) => d.setAttribute('aria-current', i === cur))
   }
   const ready = (i) => { const m = pic(i); m.loading = 'eager'; return m.complete && m.naturalWidth > 0 }

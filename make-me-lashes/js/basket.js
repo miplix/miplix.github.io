@@ -1,5 +1,5 @@
 // Выбранные услуги → готовое сообщение в WhatsApp.
-import { t, price, onLang } from './i18n.js?v=8a3b4e80'
+import { t, price, onLang } from './i18n.js?v=8c8d2b03'
 
 export function createBasket(phone) {
   const items = new Map(), subs = []
@@ -36,7 +36,7 @@ export function createBasket(phone) {
   const show = () => bar.classList.toggle('show', pastHero && !atEnd && !inVolume)
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; show() }, { rootMargin: '-30% 0px 0px' }).observe(hero)
   new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; show() }).observe(end)
-  new IntersectionObserver(([e]) => { inVolume = e.isIntersecting; show() }, { rootMargin: '-12% 0px -12%' }).observe(volume)
+  if (volume) new IntersectionObserver(([e]) => { inVolume = e.isIntersecting; show() }, { rootMargin: '-12% 0px -12%' }).observe(volume)
   onLang(update)
   return api
 }

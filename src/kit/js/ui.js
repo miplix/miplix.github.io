@@ -1,5 +1,5 @@
 // Появление блоков, фильтр работ, просмотр фото, часы работы.
-import { t, onLang } from './i18n.js'
+import { t, byline, onLang } from './i18n.js'
 
 export function initReveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -8,7 +8,7 @@ export function initReveal() {
   document.querySelectorAll('.rise, .lid').forEach((e) => io.observe(e))
 }
 
-export function initWorks(masters) {
+export function initWorks(site) {
   const strip = document.querySelector('.strip'), tiles = [...strip.querySelectorAll('.tile')]
   // лента подъехала к экрану: грузим все фото разом, чтобы при быстром листании не было пустых мест
   const near = new IntersectionObserver(([e]) => {
@@ -38,7 +38,7 @@ export function initWorks(masters) {
   const show = (i) => {
     const s = shown(); at = (i + s.length) % s.length
     pic.src = `img/${s[at].dataset.img}.webp`
-    pic.alt = who.textContent = t(['Мастер', 'Artist', 'ოსტატი']) + ': ' + t(masters[s[at].dataset.m])
+    pic.alt = who.textContent = byline(site, s[at].dataset.m)
     pic.style.animation = 'none'; void pic.offsetWidth; pic.style.animation = ''
   }
   tiles.forEach((x) => x.addEventListener('click', () => { show(shown().indexOf(x)); box.showModal() }))

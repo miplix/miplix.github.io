@@ -1,5 +1,7 @@
 .top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--pad)}
 .top img{width:clamp(130px,15vw,190px);height:auto;mix-blend-mode:lighten}
+.top a{text-decoration:none}.word{font:300 clamp(1.5rem,2.2vw,2.1rem)/1.1 var(--serif);letter-spacing:.01em;color:var(--ink)}
+.looks-cap[hidden]{display:none}
 .langs{display:flex;gap:.15rem;padding:0 .6rem;border-radius:99px;background:var(--bg)}
 .langs button{min-width:2.75rem;min-height:2.75rem;font-size:.95rem;color:var(--mute);position:relative;transition:color .3s}
 .langs button::after{content:'';position:absolute;left:25%;right:25%;bottom:.4rem;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .4s var(--out)}

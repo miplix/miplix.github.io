@@ -10,6 +10,9 @@ export const onLang = (fn) => { subs.push(fn); fn() }
 export const price = (gel, from) =>
   from ? t([`от ${gel} ₾`, `from ${gel} ₾`, `${gel} ₾-დან`]) : `${gel} ₾`
 
+// подпись к работе: у студии — мастер, у одного мастера — услуга
+export const byline = ({ masters, artist }, id) => (id ? (artist ? t(['Мастер', 'Artist', 'ოსტატი']) + ': ' : '') + t(masters[id]) : '')
+
 export function time(min) {
   const h = Math.floor(min / 60), m = min % 60
   const u = t([['ч', 'мин'], ['h', 'min'], ['სთ', 'წთ']])

@@ -12,9 +12,10 @@
 .vol-min{color:var(--mute)}.vol-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
 .vol-book{visibility:hidden;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .5s var(--out),visibility .35s}.has-pick .vol-book{visibility:visible;opacity:1;transform:none}
 .vol-note{color:var(--mute);min-height:4.8em}.vol-note a{display:block;width:fit-content;padding:.35rem 0;color:var(--ink);text-underline-offset:.3em;text-decoration-color:var(--accent);text-decoration-thickness:2px}
-.vol-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
+.vol-steps{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:.6rem}
 .vol-step{display:grid;gap:.4rem;text-align:left;font-variant-numeric:tabular-nums;color:var(--mute);transition:color .3s}
 .vol-step img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:.35rem;transition:transform .5s var(--out),box-shadow .3s}
+.vol-steps[style*="--n:3"],.vol-steps[style*="--n:4"]{max-width:52rem}
 .vol-step:hover img{transform:translateY(-4px)}.vol-step[aria-pressed=true]{color:var(--ink);font-weight:500}.vol-step[aria-pressed=true] img{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--accent)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3rem;margin:0;background:none;cursor:grab;--k:0}
 input[type=range]:active{cursor:grabbing}
@@ -25,7 +26,7 @@ input[type=range]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;bac
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 .vol-pick{min-width:10rem;background:var(--ink);color:var(--bg)}.vol-pick[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .price{padding-top:clamp(2rem,5vw,4rem)}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(1.5rem,4vw,4rem);margin-top:clamp(2rem,4vw,3.5rem);align-items:start}
+.groups{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.5rem clamp(1.5rem,4vw,4rem);margin-top:clamp(2rem,4vw,3.5rem);align-items:start}
 .groups h3{font:500 1.2rem/1.2 var(--sans);padding-bottom:.9rem}
 .row{width:100%;display:grid;grid-template-columns:1.35rem 1fr auto;gap:0 .75rem;align-items:baseline;text-align:left;padding:.95rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);transition:padding .4s var(--out)}
 li:last-child .row{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
