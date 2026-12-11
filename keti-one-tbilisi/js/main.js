@@ -1,12 +1,12 @@
-import { initLang } from './i18n.js?v=ee2022db'
-import { initHero } from './hero.js?v=ee2022db'
-import { initVolume } from './volume.js?v=ee2022db'
-import { createBasket } from './basket.js?v=ee2022db'
-import { initReveal, initWorks, initHours } from './ui.js?v=ee2022db'
+import { initLang } from './i18n.js?v=a56dba43'
+import { initHero } from './hero.js?v=a56dba43'
+import { initVolume } from './volume.js?v=a56dba43'
+import { createBasket } from './basket.js?v=a56dba43'
+import { initReveal, initWorks, initHours } from './ui.js?v=a56dba43'
 
 const S = window.SITE
 initLang()
-const basket = createBasket(S.whatsapp)
+const basket = createBasket(S.whatsapp, S.hello)
 document.querySelectorAll('[data-item]').forEach((b) =>
   b.addEventListener('click', () => basket.toggle(b.dataset.item, S.items[b.dataset.item])))
 initHero(S)

@@ -1,5 +1,5 @@
 // Появление блоков, фильтр работ, просмотр фото, часы работы.
-import { t, byline, onLang } from './i18n.js?v=ee2022db'
+import { t, byline, onLang } from './i18n.js?v=a56dba43'
 
 export function initReveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {

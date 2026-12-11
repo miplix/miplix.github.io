@@ -1,18 +1,20 @@
 // Выбранные услуги → готовое сообщение в WhatsApp.
-import { t, price, onLang } from './i18n.js?v=ee2022db'
+import { t, price, onLang } from './i18n.js?v=a56dba43'
 
-export function createBasket(phone) {
+export function createBasket(phone, hello) {
   const items = new Map(), subs = []
   const bar = document.querySelector('.bar'), sum = bar.querySelector('.bar-sum')
   const links = document.querySelectorAll('[data-wa]')
 
   function update() {
     const list = [...items.values()].map((x) => t(x.name)), total = [...items.values()].reduce((s, x) => s + x.gel, 0)
-    const text = list.length
+    const text = list.length && hello
+      ? `${t(hello)} ${t(['Интересует:', 'Interested in:', 'მაინტერესებს:'])} ${list.join('; ')}.`
+      : list.length
       ? t([`Здравствуйте! Хочу записаться: ${list.join('; ')}. Когда есть свободное время?`,
            `Hello! I would like to book: ${list.join('; ')}. When do you have a free slot?`,
            `გამარჯობა! მინდა ჩავეწერო: ${list.join('; ')}. როდის გაქვთ თავისუფალი დრო?`])
-      : t(['Здравствуйте! Хочу записаться. Когда есть свободное время?', 'Hello! I would like to book a visit. When do you have a free slot?', 'გამარჯობა! მინდა ჩავეწერო. როდის გაქვთ თავისუფალი დრო?'])
+      : hello ? t(hello) : t(['Здравствуйте! Хочу записаться. Когда есть свободное время?', 'Hello! I would like to book a visit. When do you have a free slot?', 'გამარჯობა! მინდა ჩავეწერო. როდის გაქვთ თავისუფალი დრო?'])
     links.forEach((a) => { a.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}` })
     bar.classList.toggle('full', list.length > 0); document.documentElement.classList.toggle('has-pick', list.length > 0)
     sum.textContent = list.length ? `${list.length} · ${price(total, [...items.values()].some((x) => x.from !== 0))}` : ''

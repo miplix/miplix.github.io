@@ -6,7 +6,7 @@ import { initReveal, initWorks, initHours } from './ui.js'
 
 const S = window.SITE
 initLang()
-const basket = createBasket(S.whatsapp)
+const basket = createBasket(S.whatsapp, S.hello)
 document.querySelectorAll('[data-item]').forEach((b) =>
   b.addEventListener('click', () => basket.toggle(b.dataset.item, S.items[b.dataset.item])))
 initHero(S)

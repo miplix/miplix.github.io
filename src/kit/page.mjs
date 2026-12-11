@@ -27,7 +27,7 @@ export function page(s, a) {
 <main id="top"><section class="hero"><div>
 <h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
 <p class="lead">${t(s.lead)}</p>
-<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#${prices.groups ? 'price' : 'works'}">${t(prices.groups ? ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'] : ['Смотреть работы', 'See the work', 'ნამუშევრები'])}</a>`}</div></div>
+<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#${prices.groups ? 'price' : 'works'}">${t(prices.groups ? (prices.title || ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები']) : (s.worksBtn || ['Смотреть работы', 'See the work', 'ნამუშევრები']))}</a>`}</div></div>
 <div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
 <p class="looks-cap"></p><div class="looks-dots">${s.looks.map((l, i) => `<button ${aria([`Работа ${i + 1}`, `Look ${i + 1}`, `ნამუშევარი ${i + 1}`])}></button>`).join('')}</div></div></section>`
 
@@ -41,7 +41,7 @@ export function page(s, a) {
 
   const share = ['ru', 'en', 'ka'].indexOf(s.share || 'ru') // язык превью ссылки — тот же, что у сообщения
   const price = !prices.groups ? '' : `
-<section class="price paper" id="price"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>
+<section class="price paper" id="price"><h2 class="rise">${t((prices.title || ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები']))}</h2>
 <div class="groups" style="--n:${Math.min(3, prices.groups.length)}">${prices.groups.map((g, gi) => `<div class="rise" style="--i:${gi}"><h3>${t(g.name)}</h3><ul>${g.items.map(([gel, from, min, name, full], i) => {
     const id = `g${gi}-${i}`; items[id] = { gel, from, name: full || name }
     const p = from ? [`от ${gel} ₾`, `from ${gel} ₾`, `${gel} ₾-დან`] : [`${gel} ₾`, `${gel} ₾`, `${gel} ₾`]
@@ -84,7 +84,7 @@ ${st.facts ? `<ul class="facts">${st.facts.map((f, i) => `<li class="rise" style
 
   const { lat, lng } = s.geo, dx = 0.006, dy = 0.003
   const contact = `
-<section class="contact"><div><h2 class="rise">${t(['Записаться', 'Book a visit', 'ჩაწერა'])}</h2><dl>
+<section class="contact"><div><h2 class="rise">${t(s.contactTitle || ['Записаться', 'Book a visit', 'ჩაწერა'])}</h2><dl>
 <div><dt>${t(['Адрес', 'Address', 'მისამართი'])}</dt><dd><a href="${s.maps}" ${ext}>${t(s.address)}</a></dd></div>
 ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყოველდღე'])}</dt><dd>${s.hours.from}:00 – ${s.hours.to}:00<br><span class="now"></span></dd></div>
 `}<div><dt>${t(['Телефон и WhatsApp', 'Phone and WhatsApp', 'ტელეფონი და WhatsApp'])}</dt><dd><a href="tel:+${s.whatsapp}">${s.phone}</a></dd></div>
@@ -95,9 +95,9 @@ ${!s.hours ? '' : `<div><dt>${t(['Каждый день', 'Every day', 'ყო�
   const foot = `
 <footer class="demo"><p><span class="tag">${t(['Демо', 'Demo', 'დემო'])}</span><b>${t(['Сайт сделала команда YupLand.', 'Website by the YupLand team.', 'საიტი შექმნა გუნდმა YupLand.'])}</b> ${t(s.sources || ['Это пример, а не официальный сайт студии. Тексты, цены и фото взяты из её открытых профилей в DIKIDI и Instagram.', 'This is a sample, not the studio’s official website. Texts, prices and photos come from its public DIKIDI and Instagram profiles.', 'ეს ნიმუშია და არა სტუდიის ოფიციალური საიტი. ტექსტები, ფასები და ფოტოები აღებულია მისი საჯარო პროფილებიდან DIKIDI-სა და Instagram-ზე.'])}</p>
 <div><a class="btn btn-line" href="${a.page}">${t(['Наши работы', 'Our work', 'ჩვენი ნამუშევრები'])}</a><a class="btn btn-line" href="${a.telegram}" ${ext}>Telegram</a></div></footer>
-<div class="bar"><button class="bar-clear" ${aria(['Очистить выбор', 'Clear selection', 'არჩევანის გასუფთავება'])}>${icon.x}</button><span class="bar-sum"></span>${wa('btn-main', ['Записаться', 'Book now', 'ჩაწერა'])}</div>`
+<div class="bar"><button class="bar-clear" ${aria(['Очистить выбор', 'Clear selection', 'არჩევანის გასუფთავება'])}>${icon.x}</button><span class="bar-sum"></span>${wa('btn-main', s.cta || ['Записаться', 'Book now', 'ჩაწერა'])}</div>`
 
-  const data = { whatsapp: s.whatsapp, looks: s.looks, masters: names, artist, theme: s.theme, levels: vol, items, hours: s.hours }
+  const data = { whatsapp: s.whatsapp, hello: s.hello, looks: s.looks, masters: names, artist, theme: s.theme, levels: vol, items, hours: s.hours }
   const c = s.theme
   return `<!doctype html>
 <html lang="${s.share || 'ru'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
