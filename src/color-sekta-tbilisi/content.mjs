@@ -1,0 +1,23 @@
+// Color Sekta | Beauty Studio (tb-567c1f38). Источник: Instagram @vanovartanyan и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "color-sekta-tbilisi",
+  share: "ru",
+  name: "Color Sekta Beauty Studio",
+  word: "Color Sekta",
+  theme: {"bg": "#0d1016", "ink": "#eaeef6", "mute": "#9ba4b5", "accent": "#92b4f2", "accentTip": "#ccdcff", "paper": "#dae2f0", "paperInk": "#121a2a"},
+  title: ["Color Sekta — окрашивание волос в Тбилиси", "Color Sekta — hair colouring in Tbilisi", "Color Sekta — თმის შეღებვა თბილისში"],
+  whatsapp: "995555522221",
+  phone: "+995 555 52 22 21",
+  instagram: "https://www.instagram.com/vanovartanyan",
+  instagramName: "@vanovartanyan",
+  geo: {"lat": 41.7056394, "lng": 44.7821979},
+  maps: "https://www.google.com/maps/place/Color+Sekta+%7C+Beauty+Studio/data=!4m7!3m6!1s0x40440dabcc6891c7:0x73fa53fd78247779!8m2!3d41.7056394!4d44.7821979!16s%2Fg%2F11zzs1s41v!19sChIJx5FozKsNREAReXckeP1T-nM",
+  headline: [["Тот", "самый", "оттенок"], ["That", "exact", "shade"], ["სწორედ", "ის", "ელფერი"]],
+  lead: ["Колорист Vano Vartanyan: сложные окрашивания, блонд, балаяж и airtouch. Тбилиси, ул. Гудаури, 4.", "Colourist Vano Vartanyan: complex colour, blonde, balayage and airtouch. 4 Gudauri St, Tbilisi.", "კოლორისტი ვანო ვარტანიანი: რთული შეღებვა, ბლონდი, ბალაიაჟი და airtouch. თბილისი, გუდაურის ქ. 4."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Гудаури, 4", "4 Gudauri St, Tbilisi", "თბილისი, გუდაურის ქ. 4"],
+}

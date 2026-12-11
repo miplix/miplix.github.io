@@ -1,0 +1,23 @@
+// Old Town Tattoo (tb-5f629cc0). Источник: Instagram @old.town.tattoo и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "old-town-tattoo",
+  share: "en",
+  name: "Old Town Tattoo",
+  word: "Old Town Tattoo",
+  theme: {"bg": "#130d0d", "ink": "#f3eaea", "mute": "#ad9c9c", "accent": "#e5604f", "accentTip": "#ff9b8c", "paper": "#ecdcd8", "paperInk": "#211313"},
+  title: ["Old Town Tattoo — тату в Тбилиси", "Old Town Tattoo — tattoo in Tbilisi", "Old Town Tattoo — ტატუ თბილისში"],
+  whatsapp: "995593000816",
+  phone: "+995 593 00 08 16",
+  instagram: "https://www.instagram.com/old.town.tattoo",
+  instagramName: "@old.town.tattoo",
+  geo: {"lat": 41.687295, "lng": 44.833094},
+  maps: "https://www.google.com/maps/place/Old+Town+Tattoo/data=!4m7!3m6!1s0x40440d919df7d11f:0xac135f2be5105907!8m2!3d41.687295!4d44.833094!16s%2Fg%2F11z4p7ggl0!19sChIJH9H3nZENREARB1kQ5StfE6w",
+  headline: [["Искусство", "без", "границ"], ["Art", "without", "limits"], ["ხელოვნება", "საზღვრების", "გარეშე"]],
+  lead: ["Татуировки и пирсинг. Мастера Erik и Dasha. Тбилиси, пр. Кетеван Дедопали, 82.", "Tattoos and piercing by Erik and Dasha. 82 Ketevan Dedofali Ave, Tbilisi.", "ტატუ და პირსინგი. ოსტატები ერიკი და დაშა. თბილისი, ქეთევან დედოფლის გამზ. 82."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, пр. Кетеван Дедопали, 82", "82 Ketevan Dedofali Ave, Tbilisi", "თბილისი, ქეთევან დედოფლის გამზ. 82"],
+}

@@ -1,0 +1,23 @@
+// Schwarzkopf batumi (bt-cca0f9be). Источник: Instagram @schwarzkopf_batumi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "schwarzkopf-salon-batumi",
+  share: "en",
+  name: "Salon Schwarzkopf Batumi",
+  word: "Schwarzkopf",
+  theme: {"bg": "#12110f", "ink": "#f1ede6", "mute": "#a8a196", "accent": "#d9c7a0", "accentTip": "#f2e6c8", "paper": "#e8e0d0", "paperInk": "#1a1814"},
+  title: ["Schwarzkopf — салон красоты в Батуми", "Schwarzkopf — beauty salon in Batumi", "Schwarzkopf — სილამაზის სალონი ბათუმში"],
+  whatsapp: "995514222261",
+  phone: "+995 514 22 22 61",
+  instagram: "https://www.instagram.com/schwarzkopf_batumi",
+  instagramName: "@schwarzkopf_batumi",
+  geo: {"lat": 41.6465582, "lng": 41.6309533},
+  maps: "https://www.google.com/maps/place/Schwarzkopf+batumi/data=!4m7!3m6!1s0x40678773842f8997:0xeba0661b237394a4!8m2!3d41.6465582!4d41.6309533!16s%2Fg%2F11tnj7wcqg!19sChIJl4kvhHOHZ0ARpJRzIxtmoOs",
+  headline: [["17 лет", "заботимся", "о красоте"], ["17 years", "caring for", "your beauty"], ["17 წელი", "ვზრუნავთ", "სილამაზეზე"]],
+  lead: ["Волосы и окрашивание, макияж и маникюр. Батуми, ул. Меликишвили, 39.", "Hair and colour, makeup and nails. 39 Melikishvili St, Batumi.", "თმა და შეღებვა, მაკიაჟი და ფრჩხილები. ბათუმი, მელიქიშვილის ქ. 39."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Меликишвили, 39", "39 Melikishvili St, Batumi", "ბათუმი, მელიქიშვილის ქ. 39"],
+}

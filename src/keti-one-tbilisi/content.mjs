@@ -1,0 +1,23 @@
+// Keti One • K1 (tb-63e1aa4d). Источник: Instagram @ketione.beauty.salon и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "keti-one-tbilisi",
+  share: "en",
+  name: "Keti One Beauty Salon",
+  word: "Keti One",
+  theme: {"bg": "#10130f", "ink": "#edf0e8", "mute": "#a2aa99", "accent": "#b9cf9f", "accentTip": "#e0efcd", "paper": "#dfe5d3", "paperInk": "#181c15"},
+  title: ["Keti One — салон красоты в Тбилиси", "Keti One — beauty salon in Tbilisi", "Keti One — სილამაზის სალონი თბილისში"],
+  whatsapp: "995592212108",
+  phone: "+995 592 21 21 08",
+  instagram: "https://www.instagram.com/ketione.beauty.salon",
+  instagramName: "@ketione.beauty.salon",
+  geo: {"lat": 41.7284825, "lng": 44.7875345},
+  maps: "https://www.google.com/maps/place/Keti+One+%E2%80%A2+K1/data=!4m7!3m6!1s0x4044730038589aed:0x1b6132be736876bd!8m2!3d41.7284825!4d44.7875345!16s%2Fg%2F11zxf8xhg3!19sChIJ7ZpYOABzREARvXZoc74yYRs",
+  headline: [["Результат", "говорит", "сам за себя"], ["Results", "speak for", "themselves"], ["შედეგი,", "რომელიც თავად", "მეტყველებს"]],
+  lead: ["Волосы, ногти, макияж, лазерная эпиляция, косметология, брови и ресницы. Каждый день 10:00–02:00. Тбилиси, пр. Акакия Церетели, 41.", "Hair, nails, makeup, laser hair removal, cosmetology, brows and lashes. Daily 10:00–02:00. 41 Akaki Tsereteli Ave, Tbilisi.", "თმა, ფრჩხილები, მაკიაჟი, ლაზერული ეპილაცია, კოსმეტოლოგია, წარბები და წამწამები. ყოველდღე 10:00–02:00. თბილისი, აკაკი წერეთლის გამზ. 41."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, пр. Акакия Церетели, 41", "41 Akaki Tsereteli Ave, Tbilisi", "თბილისი, აკაკი წერეთლის გამზ. 41"],
+}

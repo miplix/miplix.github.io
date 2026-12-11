@@ -1,0 +1,23 @@
+// Black Barber (bt-7b55cc86). Источник: Instagram @black_barber_batumi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "black-barber-batumi",
+  share: "en",
+  name: "Black Barber",
+  word: "Black Barber",
+  theme: {"bg": "#0e1113", "ink": "#ebf0f2", "mute": "#9aa6ac", "accent": "#8fc1d4", "accentTip": "#cfeaf4", "paper": "#d8e2e6", "paperInk": "#131a1d"},
+  title: ["Black Barber — барбершоп в Батуми", "Black Barber — barbershop in Batumi", "Black Barber — ბარბერშოპი ბათუმში"],
+  whatsapp: "995555574753",
+  phone: "+995 555 57 47 53",
+  instagram: "https://www.instagram.com/black_barber_batumi",
+  instagramName: "@black_barber_batumi",
+  geo: {"lat": 41.6472914, "lng": 41.6324567},
+  maps: "https://www.google.com/maps/place/Black+Barber/data=!4m7!3m6!1s0x4067870010dc1ddb:0xad0f88f1944fc5d!8m2!3d41.6472914!4d41.6324567!16s%2Fg%2F11vwpp3858!19sChIJ2x3cEACHZ0ARXfxEGY_40Ao",
+  headline: [["Стрижки", "и", "борода"], ["Haircuts", "and", "beards"], ["თმის შეჭრა", "და", "წვერი"]],
+  lead: ["Барбершоп в Батуми. Батуми, ул. 26 Мая, 27.", "A barbershop in Batumi. 27 26 May St, Batumi.", "ბარბერშოპი ბათუმში. ბათუმი, 26 მაისის ქ. 27."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. 26 Мая, 27", "27 26 May St, Batumi", "ბათუმი, 26 მაისის ქ. 27"],
+}

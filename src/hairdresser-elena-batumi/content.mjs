@@ -1,0 +1,23 @@
+// Hairdresser Batumi Elena (bt-22dd642e). Источник: Instagram @hairdresserbatumi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "hairdresser-elena-batumi",
+  share: "ru",
+  name: "Hairdresser Batumi Elena",
+  word: "Elena",
+  theme: {"bg": "#171110", "ink": "#f5ece8", "mute": "#b5a39c", "accent": "#f2a58f", "accentTip": "#ffd2c4", "paper": "#f0dcd3", "paperInk": "#241815"},
+  title: ["Elena — парикмахер-колорист в Батуми", "Elena — hairdresser and colourist in Batumi", "Elena — პარიკმახერი-კოლორისტი ბათუმში"],
+  whatsapp: "995557993716",
+  phone: "+995 557 99 37 16",
+  instagram: "https://www.instagram.com/hairdresserbatumi",
+  instagramName: "@hairdresserbatumi",
+  geo: {"lat": 41.643861, "lng": 41.6247413},
+  maps: "https://www.google.com/maps/place/Hairdresser+Batumi+Elena/data=!4m7!3m6!1s0x40678731e91b0b19:0xb1a8901499bf04b7!8m2!3d41.643861!4d41.6247413!16s%2Fg%2F11v0t02p0s!19sChIJGQsb6TGHZ0ARtwS_mRSQqLE",
+  headline: [["Цвет,", "стрижка", "и локоны"], ["Colour,", "cut", "and curls"], ["ფერი,", "შეჭრა", "და ხვეულები"]],
+  lead: ["Парикмахер-колорист Елена, стаж более 20 лет: окрашивание, стрижки, биозавивка. Батуми, ул. Парнаваз Мепе, 162.", "Hairdresser and colourist Elena, over 20 years of experience: colour, cuts, perms. 162 Parnavaz Mepe St, Batumi.", "პარიკმახერი-კოლორისტი ელენა, 20 წელზე მეტი გამოცდილება: შეღებვა, შეჭრა, ბიოდახვევა. ბათუმი, ფარნავაზ მეფის ქ. 162."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Парнаваз Мепе, 162", "162 Parnavaz Mepe St, Batumi", "ბათუმი, ფარნავაზ მეფის ქ. 162"],
+}

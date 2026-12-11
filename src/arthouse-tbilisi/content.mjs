@@ -1,0 +1,23 @@
+// Arthouse Saburtalo (tb-14bcb2a1). Источник: Instagram @arthousegeorgia и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "arthouse-tbilisi",
+  share: "en",
+  name: "Arthouse",
+  word: "Arthouse",
+  theme: {"bg": "#0e1113", "ink": "#ebf0f2", "mute": "#9aa6ac", "accent": "#8fc1d4", "accentTip": "#cfeaf4", "paper": "#d8e2e6", "paperInk": "#131a1d"},
+  title: ["Arthouse — салон красоты в Тбилиси", "Arthouse — beauty salon in Tbilisi", "Arthouse — სილამაზის სალონი თბილისში"],
+  whatsapp: "995597361111",
+  phone: "+995 597 36 11 11",
+  instagram: "https://www.instagram.com/arthousegeorgia",
+  instagramName: "@arthousegeorgia",
+  geo: {"lat": 41.7182683, "lng": 44.7803219},
+  maps: "https://www.google.com/maps/place/Arthouse+Saburtalo/data=!4m7!3m6!1s0x404472d5dc711d6d:0xa0e01bdcea04a3bc!8m2!3d41.7182683!4d44.7803219!16s%2Fg%2F11ggw7r3cg!19sChIJbR1x3NVyREARvKME6twb4KA",
+  headline: [["Небрежно.", "Но", "точно."], ["Undone.", "Yet", "defined."], ["ბუნებრივი", "ტექსტურა,", "მკვეთრი ხასიათი"]],
+  lead: ["Волосы и окрашивание, макияж и маникюр. Три салона: Сабуртало, Ваке и Сололаки. Тбилиси, ул. Бербуки, 6.", "Hair and colour, makeup and nails. Three salons: Saburtalo, Vake and Sololaki. 6 Berbuki St, Tbilisi.", "თმა და შეღებვა, მაკიაჟი და მანიკური. სამი ფილიალი: საბურთალო, ვაკე და სოლოლაკი. თბილისი, ბერბუკის ქ. 6."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Бербуки, 6", "6 Berbuki St, Tbilisi", "თბილისი, ბერბუკის ქ. 6"],
+}

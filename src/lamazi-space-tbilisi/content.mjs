@@ -1,0 +1,23 @@
+// Beauty salon LAMAZI SPACE (tb-b1b2e030). Источник: Instagram @lamazi.space и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "lamazi-space-tbilisi",
+  share: "en",
+  name: "Lamazi Space",
+  word: "Lamazi Space",
+  theme: {"bg": "#151011", "ink": "#f5ecee", "mute": "#b3a1a5", "accent": "#f09cb0", "accentTip": "#ffd0da", "paper": "#f1dce1", "paperInk": "#241619"},
+  title: ["Lamazi Space — салон красоты в Тбилиси", "Lamazi Space — beauty salon in Tbilisi", "Lamazi Space — სილამაზის სალონი თბილისში"],
+  whatsapp: "995511776611",
+  phone: "+995 511 77 66 11",
+  instagram: "https://www.instagram.com/lamazi.space",
+  instagramName: "@lamazi.space",
+  geo: {"lat": 41.6975517, "lng": 44.8020282},
+  maps: "https://www.google.com/maps/place/Beauty+salon+LAMAZI+SPACE/data=!4m7!3m6!1s0x40440d67fd5fbb17:0x69492027b701387b!8m2!3d41.6975517!4d44.8020282!16s%2Fg%2F11kqwwmsjr!19sChIJF7tf_WcNREARezgBtycgSWk",
+  headline: [["Игра", "света", "и тени"], ["The play", "of light", "and shade"], ["სინათლისა", "და ჩრდილის", "თამაში"]],
+  lead: ["Маникюр, педикюр, брови, макияж, укладки, окрашивание и уход. Работаем в 4 и 6 рук. Тбилиси, ул. Антона Пурцеладзе, 16.", "Manicure, pedicure, brows, makeup, styling, colour and treatments. 4- and 6-hand service. 16 Anton Purtseladze St, Tbilisi.", "მანიკური, პედიკური, წარბები, მაკიაჟი, ვარცხნილობა, შეღებვა და მოვლა. 4 და 6 ხელით. თბილისი, ანტონ ფურცელაძის ქ. 16."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Антона Пурцеладзе, 16", "16 Anton Purtseladze St, Tbilisi", "თბილისი, ანტონ ფურცელაძის ქ. 16"],
+}

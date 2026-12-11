@@ -1,0 +1,23 @@
+// Your Space Beauty Salon (bt-96d3b930). Источник: Instagram @your_space_beauty_salon и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "your-space-batumi",
+  share: "en",
+  name: "Your Space Beauty Salon",
+  word: "Your Space",
+  theme: {"bg": "#151011", "ink": "#f5ecee", "mute": "#b3a1a5", "accent": "#f09cb0", "accentTip": "#ffd0da", "paper": "#f1dce1", "paperInk": "#241619"},
+  title: ["Your Space — салон красоты в Батуми", "Your Space — beauty salon in Batumi", "Your Space — სილამაზის სალონი ბათუმში"],
+  whatsapp: "995558070714",
+  phone: "+995 558 07 07 14",
+  instagram: "https://www.instagram.com/your_space_beauty_salon",
+  instagramName: "@your_space_beauty_salon",
+  geo: {"lat": 41.6493258, "lng": 41.6368261},
+  maps: "https://www.google.com/maps/place/Your+Space+Beauty+Salon/data=!4m7!3m6!1s0x40678786db9197a5:0xe3eb27df68a9049b!8m2!3d41.6493258!4d41.6368261!16s%2Fg%2F11nvm7_84_!19sChIJpZeR24aHZ0ARmwSpaN8n6-M",
+  headline: [["Красота", "в", "деталях"], ["Beauty", "is in the", "details"], ["სილამაზე", "—", "დეტალებშია"]],
+  lead: ["Окрашивание волос, маникюр, ресницы, макияж и укладки. Батуми, ул. Николоза Бараташвили, 16/18.", "Hair colour, nails, lashes, makeup and styling. 16/18 Nikoloz Baratashvili St, Batumi.", "თმის შეღებვა, ფრჩხილები, წამწამები, მაკიაჟი და ვარცხნილობა. ბათუმი, ნიკოლოზ ბარათაშვილის ქ. 16/18."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Николоза Бараташвили, 16/18", "16/18 Nikoloz Baratashvili St, Batumi", "ბათუმი, ნიკოლოზ ბარათაშვილის ქ. 16/18"],
+}

@@ -1,0 +1,23 @@
+// Стилист Юля (tb-23). Источник: Instagram @iulia_hair_style и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "iulia-hair-tbilisi",
+  share: "ru",
+  name: "Стилист Юля",
+  word: "Iulia Hair",
+  theme: {"bg": "#110d13", "ink": "#f0eaf0", "mute": "#aa9fab", "accent": "#d99be8", "accentTip": "#f3d3fb", "paper": "#e8daeb", "paperInk": "#1d101f"},
+  title: ["Iulia Hair — окрашивание и стрижки в Тбилиси", "Iulia Hair — hair colour and cuts in Tbilisi", "Iulia Hair — თმის შეღებვა და შეჭრა თბილისში"],
+  whatsapp: "995593200554",
+  phone: "+995 593 20 05 54",
+  instagram: "https://www.instagram.com/iulia_hair_style",
+  instagramName: "@iulia_hair_style",
+  geo: {"lat": 41.7187201, "lng": 44.7940033},
+  maps: "https://www.google.com/maps/search/?api=1&query=%D0%A1%D1%82%D0%B8%D0%BB%D0%B8%D1%81%D1%82%20%D1%82%D0%B1%D0%B8%D0%BB%D0%B8%D1%81%D0%B8%20%D0%AE%D0%BB%D1%8F",
+  headline: [["Балаяж,", "омбре", "и шатуш"], ["Balayage,", "ombré", "and shatush"], ["ბალაიაჟი,", "ომბრე", "და შატუში"]],
+  lead: ["Стилист и колорист Юлия Лобанова, стаж 25 лет. Окрашивание и стрижки. Тбилиси, ул. Баку, 20.", "Stylist and colourist Iulia Lobanova, 25 years of experience. Colour and cuts. 20 Baku St, Tbilisi.", "სტილისტი და კოლორისტი იულია ლობანოვა, 25 წლის გამოცდილება. შეღებვა და შეჭრა. თბილისი, ბაქოს ქ. 20."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 35%"}, {"img": "h2", "at": "50% 35%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Баку, 20", "20 Baku St, Tbilisi", "თბილისი, ბაქოს ქ. 20"],
+}
