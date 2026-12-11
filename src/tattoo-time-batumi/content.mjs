@@ -1,0 +1,23 @@
+// TATTOO TIME (bt-8d926755). Источник: Instagram @tattootimebatumi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "tattoo-time-batumi",
+  share: "en",
+  name: "Tattoo Time",
+  word: "Tattoo Time",
+  theme: {"bg": "#0e1113", "ink": "#ebf0f2", "mute": "#9aa6ac", "accent": "#8fc1d4", "accentTip": "#cfeaf4", "paper": "#d8e2e6", "paperInk": "#131a1d"},
+  title: ["Tattoo Time — тату-студия в Батуми", "Tattoo Time — tattoo studio in Batumi", "Tattoo Time — ტატუ სტუდია ბათუმში"],
+  whatsapp: "995557949393",
+  phone: "+995 557 94 93 93",
+  instagram: "https://www.instagram.com/tattootimebatumi",
+  instagramName: "@tattootimebatumi",
+  geo: {"lat": 41.6460334, "lng": 41.6366536},
+  maps: "https://www.google.com/maps/place/TATTOO+TIME/data=!4m7!3m6!1s0x406787aad82adfa1:0xb36b4b28621f696!8m2!3d41.6460334!4d41.6366536!16s%2Fg%2F11sfqn6w_d!19sChIJod8q2KqHZ0ARlvYhhrK0Ngs",
+  headline: [["Время", "для новой", "татуировки"], ["Time", "for a new", "tattoo"], ["დროა", "ახალი", "ტატუსთვის"]],
+  lead: ["Рукава, большие композиции и небольшие татуировки. Батуми, ул. Луки Асатиани, 48.", "Sleeves, large pieces and small tattoos. 48 Luka Asatiani St, Batumi.", "სლივები, დიდი კომპოზიციები და პატარა ტატუები. ბათუმი, ლუკა ასათიანის ქ. 48."],
+  looks: [{"img": "h0", "at": "50% 45%"}, {"img": "h1", "at": "50% 45%"}, {"img": "h2", "at": "50% 50%"}, {"img": "h3", "at": "60% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Луки Асатиани, 48", "48 Luka Asatiani St, Batumi", "ბათუმი, ლუკა ასათიანის ქ. 48"],
+}

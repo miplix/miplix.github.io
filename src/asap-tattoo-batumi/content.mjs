@@ -1,0 +1,23 @@
+// Tattoo Batumi Asap studio (bt-460c3c95). Источник: Instagram @a.s.a.p._tattoo и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "asap-tattoo-batumi",
+  share: "ru",
+  name: "Asap Tattoo",
+  word: "A$AP Tattoo",
+  theme: {"bg": "#14100b", "ink": "#f4ede2", "mute": "#b0a593", "accent": "#eab04f", "accentTip": "#ffdc9a", "paper": "#efe2c9", "paperInk": "#231b0f"},
+  title: ["A$AP Tattoo — тату-студия в Батуми", "A$AP Tattoo — tattoo studio in Batumi", "A$AP Tattoo — ტატუ სტუდია ბათუმში"],
+  whatsapp: "995568677340",
+  phone: "+995 568 67 73 40",
+  instagram: "https://www.instagram.com/a.s.a.p._tattoo",
+  instagramName: "@a.s.a.p._tattoo",
+  geo: {"lat": 41.6508818, "lng": 41.6398023},
+  maps: "https://www.google.com/maps/place/Tattoo+Batumi+Asap+studio/data=!4m7!3m6!1s0x4067874b6fb51d91:0xf84000af33497ced!8m2!3d41.6508818!4d41.6398023!16s%2Fg%2F11q1jgtr1f!19sChIJkR21b0uHZ0AR7XxJM68AQPg",
+  headline: [["14 лет", "рисую", "на коже"], ["14 years", "of drawing", "on skin"], ["14 წელი", "ვხატავ", "კანზე"]],
+  lead: ["Тату-мастер Denis Umanski: минимализм, тонкие линии, надписи, цвет и перекрытия. Батуми, ул. Мераба Коставы, 24.", "Tattoo artist Denis Umanski: minimalism, fine line, lettering, colour and cover-ups. 24 Merab Kostava St, Batumi.", "ტატუ ოსტატი Denis Umanski: მინიმალიზმი, თხელი ხაზები, წარწერები, ფერი და გადაფარვები. ბათუმი, მერაბ კოსტავას ქ. 24."],
+  looks: [{"img": "h0", "at": "50% 45%"}, {"img": "h1", "at": "50% 40%"}, {"img": "h2", "at": "55% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Мераба Коставы, 24", "24 Merab Kostava St, Batumi", "ბათუმი, მერაბ კოსტავას ქ. 24"],
+}

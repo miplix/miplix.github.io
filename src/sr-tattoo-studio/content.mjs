@@ -1,0 +1,23 @@
+// S.R Tattoo Studio (tb-3f609f33). Источник: Instagram @sr.tattoo.studio и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "sr-tattoo-studio",
+  share: "en",
+  name: "S.R Tattoo Studio",
+  word: "S.R Tattoo",
+  theme: {"bg": "#110d13", "ink": "#f0eaf0", "mute": "#aa9fab", "accent": "#d99be8", "accentTip": "#f3d3fb", "paper": "#e8daeb", "paperInk": "#1d101f"},
+  title: ["S.R Tattoo — тату-студия в Тбилиси", "S.R Tattoo — tattoo studio in Tbilisi", "S.R Tattoo — ტატუ სტუდია თბილისში"],
+  whatsapp: "995596666336",
+  phone: "+995 596 66 63 36",
+  instagram: "https://www.instagram.com/sr.tattoo.studio",
+  instagramName: "@sr.tattoo.studio",
+  geo: {"lat": 41.7146522, "lng": 44.7933707},
+  maps: "https://www.google.com/maps/place/S.R+Tattoo+Studio/data=!4m7!3m6!1s0x40440d25d8540719:0xe35c8202c0c24060!8m2!3d41.7146522!4d44.7933707!16s%2Fg%2F11zxrz5d8s!19sChIJGQdU2CUNREARYEDCwAKCXOM",
+  headline: [["Это", "твой", "знак"], ["This is", "your", "sign"], ["ეს", "შენი", "ნიშანია"]],
+  lead: ["Татуировки по индивидуальным и готовым эскизам. Тбилиси, пр. Давида Агмашенебели, 144.", "Custom and flash tattoos. 144 Davit Aghmashenebeli Ave, Tbilisi.", "ტატუები ინდივიდუალური და მზა ესკიზებით. თბილისი, დავით აღმაშენებლის გამზ. 144."],
+  looks: [{"img": "h0", "at": "50% 45%"}, {"img": "h1", "at": "45% 50%"}, {"img": "h2", "at": "50% 45%"}, {"img": "h3", "at": "35% 50%"}],
+  worksTitle: ["Работы мастеров", "Work by our artists", "ოსტატების ნამუშევრები"],
+  works: {"jano": [0], "mari": [1, 2], "lola": [3, 4], "red": [5, 6], "mist": [7], "ink": [8]},
+  filters: [{"id": "jano", "name": ["@janooo___0", "@janooo___0", "@janooo___0"]}, {"id": "mari", "name": ["@mari0nette.1nk", "@mari0nette.1nk", "@mari0nette.1nk"]}, {"id": "lola", "name": ["@tattooart.lola", "@tattooart.lola", "@tattooart.lola"]}, {"id": "red", "name": ["@redmark_4", "@redmark_4", "@redmark_4"]}, {"id": "mist", "name": ["@heavymist_", "@heavymist_", "@heavymist_"]}, {"id": "ink", "name": ["@h3avy1nk", "@h3avy1nk", "@h3avy1nk"]}],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, пр. Давида Агмашенебели, 144", "144 Davit Aghmashenebeli Ave, Tbilisi", "თბილისი, დავით აღმაშენებლის გამზ. 144"],
+}

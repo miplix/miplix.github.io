@@ -1,0 +1,23 @@
+// Green Horse Tattoo Studio (tb-218bed82). Источник: Instagram @green_horse_tattoo_ и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "green-horse-tattoo",
+  share: "en",
+  name: "Green Horse Tattoo Studio",
+  word: "Green Horse",
+  theme: {"bg": "#10130f", "ink": "#edf0e8", "mute": "#a2aa99", "accent": "#b9cf9f", "accentTip": "#e0efcd", "paper": "#dfe5d3", "paperInk": "#181c15"},
+  title: ["Green Horse — тату-студия в Тбилиси", "Green Horse — tattoo studio in Tbilisi", "Green Horse — ტატუ სტუდია თბილისში"],
+  whatsapp: "995599712002",
+  phone: "+995 599 71 20 02",
+  instagram: "https://www.instagram.com/green_horse_tattoo_",
+  instagramName: "@green_horse_tattoo_",
+  geo: {"lat": 41.7163125, "lng": 44.7926875},
+  maps: "https://www.google.com/maps/place/Green+Horse+Tattoo+Studio/data=!4m7!3m6!1s0x40440d0041d4756b:0xd1dbb1e26ee97a7!8m2!3d41.7163125!4d44.7926875!16s%2Fg%2F11x0nnb81w!19sChIJa3XUQQANREARp5fuJh67HQ0",
+  headline: [["Своя", "история", "на коже"], ["Your own", "story", "on skin"], ["შენი", "ისტორია", "კანზე"]],
+  lead: ["Индивидуальные эскизы, олдскул и фрихенд. Тбилиси, пр. Давида Агмашенебели, 147.", "Custom designs, old school and freehand. 147 Davit Aghmashenebeli Ave, Tbilisi.", "ინდივიდუალური ესკიზები, Old School და Freehand. თბილისი, დავით აღმაშენებლის გამზ. 147."],
+  looks: [{"img": "h0", "at": "50% 45%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 50%"}, {"img": "h3", "at": "50% 45%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, пр. Давида Агмашенебели, 147", "147 Davit Aghmashenebeli Ave, Tbilisi", "თბილისი, დავით აღმაშენებლის გამზ. 147"],
+}

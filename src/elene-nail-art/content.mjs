@@ -1,0 +1,23 @@
+// Elene Nail Art – Nail Studio in Batumi (bt-77c26736). Источник: Instagram @elene_nail_art и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "elene-nail-art",
+  share: "en",
+  name: "Elene Nail Art",
+  word: "Elene Nail Art",
+  theme: {"bg": "#151011", "ink": "#f5ecee", "mute": "#b3a1a5", "accent": "#f09cb0", "accentTip": "#ffd0da", "paper": "#f1dce1", "paperInk": "#241619"},
+  title: ["Elene Nail Art — маникюр и дизайн в Батуми", "Elene Nail Art — nail studio in Batumi", "Elene Nail Art — მანიკური და დიზაინი ბათუმში"],
+  whatsapp: "995571333716",
+  phone: "+995 571 33 37 16",
+  instagram: "https://www.instagram.com/elene_nail_art",
+  instagramName: "@elene_nail_art",
+  geo: {"lat": 41.6259413, "lng": 41.6112468},
+  maps: "https://www.google.com/maps/place/Elene+Nail+Art+%E2%80%93+Nail+Studio+in+Batumi/data=!4m7!3m6!1s0x40678555d9c7ab5d:0xadd65d6a6341559b!8m2!3d41.6259413!4d41.6112468!16s%2Fg%2F11z95dqrmd!19sChIJXavH2VWFZ0ARm1VBY2pd1q0",
+  headline: [["Френч —", "это всегда", "элегантно"], ["French", "is always", "elegant"], ["ფრენჩი", "ყოველთვის", "ელეგანტურია"]],
+  lead: ["Гелевое наращивание, гель-лак, дизайн и русский маникюр. Мастер Elene Tchilashvili. Батуми, Аэропортовское шоссе, 73.", "Gel extensions, gel polish, nail art and Russian manicure by Elene Tchilashvili. 73 Airport Hwy, Batumi.", "გელით დაგრძელება, შილაკი, დიზაინი და რუსული მანიკური. ოსტატი ელენე ჭილაშვილი. ბათუმი, აეროპორტის გზატკეცილი 73."],
+  looks: [{"img": "h0", "at": "50% 50%"}, {"img": "h1", "at": "50% 45%"}, {"img": "h2", "at": "50% 50%"}, {"img": "h3", "at": "50% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7, 8]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, Аэропортовское шоссе, 73", "73 Airport Hwy, Batumi", "ბათუმი, აეროპორტის გზატკეცილი 73"],
+}

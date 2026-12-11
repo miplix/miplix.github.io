@@ -15,7 +15,7 @@ export function page(s, a) {
   const items = {}
   const masters = s.masters || [], kinds = s.filters || masters // работы делятся по мастерам, а у одного мастера — по услугам
   const names = Object.fromEntries(kinds.map((m) => [m.id, m.name])), artist = !s.filters
-  const vol = s.prices.volume, st = s.studio
+  const prices = s.prices || {}, vol = prices.volume, st = s.studio
   const wa = (cls, x) => `<a class="btn ${cls}" data-wa href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon.wa}${t(x)}</a>`
   const ext = 'target="_blank" rel="noopener"'
 
@@ -27,7 +27,7 @@ export function page(s, a) {
 <main id="top"><section class="hero"><div>
 <h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
 <p class="lead">${t(s.lead)}</p>
-<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#price">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</a>`}</div></div>
+<div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#${prices.groups ? 'price' : 'works'}">${t(prices.groups ? ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'] : ['Смотреть работы', 'See the work', 'ნამუშევრები'])}</a>`}</div></div>
 <div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
 <p class="looks-cap"></p><div class="looks-dots">${s.looks.map((l, i) => `<button ${aria([`Работа ${i + 1}`, `Look ${i + 1}`, `ნამუშევარი ${i + 1}`])}></button>`).join('')}</div></div></section>`
 
@@ -40,15 +40,15 @@ export function page(s, a) {
 <div class="vol-steps" style="--n:${vol.length}">${vol.map((l, i) => `<button class="vol-step" aria-pressed="false"><img src="img/v${i}-s.webp" width="200" height="150" loading="lazy" alt="">${t(l.short)}</button>`).join('')}</div></div></section>`
 
   const share = ['ru', 'en', 'ka'].indexOf(s.share || 'ru') // язык превью ссылки — тот же, что у сообщения
-  const price = `
+  const price = !prices.groups ? '' : `
 <section class="price paper" id="price"><h2 class="rise">${t(['Услуги и цены', 'Services and prices', 'სერვისები და ფასები'])}</h2>
-<div class="groups" style="--n:${Math.min(3, s.prices.groups.length)}">${s.prices.groups.map((g, gi) => `<div class="rise" style="--i:${gi}"><h3>${t(g.name)}</h3><ul>${g.items.map(([gel, from, min, name, full], i) => {
+<div class="groups" style="--n:${Math.min(3, prices.groups.length)}">${prices.groups.map((g, gi) => `<div class="rise" style="--i:${gi}"><h3>${t(g.name)}</h3><ul>${g.items.map(([gel, from, min, name, full], i) => {
     const id = `g${gi}-${i}`; items[id] = { gel, from, name: full || name }
     const p = from ? [`от ${gel} ₾`, `from ${gel} ₾`, `${gel} ₾-დან`] : [`${gel} ₾`, `${gel} ₾`, `${gel} ₾`]
     const h = Math.floor(min / 60), m = min % 60
     const d = [['ч', 'мин'], ['h', 'min'], ['სთ', 'წთ']].map((u) => [h && `${h} ${u[0]}`, m && `${m} ${u[1]}`].filter(Boolean).join(' '))
     return `<li><button class="row" data-item="${id}" aria-pressed="false"><i></i>${t(name)}<b>${t(p)}</b>${min ? `<small>${t(d)}</small>` : ''}</button></li>`
-  }).join('')}</ul></div>`).join('')}</div>${s.prices.refill ? `<p class="refill rise">${t(s.prices.refill)}</p>` : ''}</section>`
+  }).join('')}</ul></div>`).join('')}</div>${prices.refill ? `<p class="refill rise">${t(prices.refill)}</p>` : ''}</section>`
 
   const tiles = []
   const order = Object.entries(s.works), max = Math.max(...order.map(([, w]) => w.length))
@@ -58,8 +58,8 @@ export function page(s, a) {
   const big = (i) => i % 9 === 0 || (odd && i === tiles.length - 1)
   const works = `
 <section class="works" id="works"><div class="head"><h2 class="rise">${t(s.worksTitle || ['Работы мастеров', 'Work by our artists', 'ოსტატების ნამუშევრები'])}</h2>
-<div class="chips"><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${kinds.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
-<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m])}><img src="img/w${n}${big(i) ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
+<div class="chips"${kinds.length < 2 ? ' hidden' : ''}><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${kinds.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
+<div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m] || ['Работа', 'Work', 'ნამუშევარი'])}><img src="img/w${n}${big(i) ? '' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
 <div class="moves"><button class="round" data-move="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" data-move="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></section>
 <dialog class="zoom"><img alt=""><p></p><div><button class="round" data-step="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" ${aria(['Закрыть', 'Close', 'დახურვა'])}>${icon.x}</button><button class="round" data-step="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></dialog>`
 

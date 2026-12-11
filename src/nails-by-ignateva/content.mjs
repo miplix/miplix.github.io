@@ -1,0 +1,23 @@
+// Nails by Ignateva (bt-83d53c2a). Источник: Instagram @nails.by.ignateva и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "nails-by-ignateva",
+  share: "ru",
+  name: "Nails by Ignateva",
+  word: "Nails by Ignateva",
+  theme: {"bg": "#151011", "ink": "#f5ecee", "mute": "#b3a1a5", "accent": "#f09cb0", "accentTip": "#ffd0da", "paper": "#f1dce1", "paperInk": "#241619"},
+  title: ["Nails by Ignateva — маникюр в Батуми", "Nails by Ignateva — manicure in Batumi", "Nails by Ignateva — მანიკური ბათუმში"],
+  whatsapp: "995574026157",
+  phone: "+995 574 02 61 57",
+  instagram: "https://www.instagram.com/nails.by.ignateva",
+  instagramName: "@nails.by.ignateva",
+  geo: {"lat": 41.6329936, "lng": 41.6119247},
+  maps: "https://www.google.com/maps/place/Nails+by+Ignateva/data=!4m7!3m6!1s0x40678735af7c2987:0xac772a33941e4d42!8m2!3d41.6329936!4d41.6119247!16s%2Fg%2F11yrhtsvmf!19sChIJhyl8rzWHZ0ARQk0elDMqd6w",
+  headline: [["Изящно", "в каждой", "линии"], ["Graceful", "in every", "line"], ["სინატიფე", "ყველა", "ხაზში"]],
+  lead: ["Маникюр с покрытием и укреплением — 50 ₾. Мастер Наталья. Батуми, ул. Тбел-Абусеридзе, 73.", "Manicure with gel polish and strengthening: 50 ₾. Your artist is Natalia. 73 Tbel-Abuseridze St, Batumi.", "მანიკური საფარითა და გამაგრებით — 50 ₾. ოსტატი ნატალია. ბათუმი, ტბელ აბუსერიძის ქ. 73."],
+  looks: [{"img": "h0", "at": "50% 55%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 50%"}, {"img": "h3", "at": "50% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Тбел-Абусеридзе, 73", "73 Tbel-Abuseridze St, Batumi", "ბათუმი, ტბელ აბუსერიძის ქ. 73"],
+}

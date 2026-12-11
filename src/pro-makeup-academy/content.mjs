@@ -1,0 +1,23 @@
+// Pro makeup academy/Beauty salon (tb-e790a3df). Источник: Instagram @promakeupacd и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "pro-makeup-academy",
+  share: "en",
+  name: "Pro Makeup Academy",
+  word: "Pro Makeup",
+  theme: {"bg": "#14100b", "ink": "#f4ede2", "mute": "#b0a593", "accent": "#eab04f", "accentTip": "#ffdc9a", "paper": "#efe2c9", "paperInk": "#231b0f"},
+  title: ["Pro Makeup — макияж и причёски в Тбилиси", "Pro Makeup — makeup and hair in Tbilisi", "Pro Makeup — მაკიაჟი და ვარცხნილობა თბილისში"],
+  whatsapp: "995555581818",
+  phone: "+995 555 58 18 18",
+  instagram: "https://www.instagram.com/promakeupacd",
+  instagramName: "@promakeupacd",
+  geo: {"lat": 41.7091598, "lng": 44.7638676},
+  maps: "https://www.google.com/maps/place/Pro+makeup+academy%2FBeauty+salon/data=!4m7!3m6!1s0x4044739bef129f19:0xf62b1b15863e9600!8m2!3d41.7091598!4d44.7638676!16s%2Fg%2F11z0x43_t6!19sChIJGZ8S75tzREARAJY-hhUbK_Y",
+  headline: [["Макияж —", "это ваш", "характер"], ["Makeup", "is your", "identity"], ["მაკიაჟი", "თქვენი", "ხასიათია"]],
+  lead: ["Макияж и причёски, перманентный макияж, массаж лица и тела, курсы. С 2017 года. Тбилиси, ул. Закарии Палиашвили, 43.", "Makeup and hair, permanent makeup, face and body massage, courses. Since 2017. 43 Zakaria Paliashvili St, Tbilisi.", "მაკიაჟი და ვარცხნილობა, პერმანენტული მაკიაჟი, სახისა და სხეულის მასაჟი, კურსები. 2017 წლიდან. თბილისი, ზაქარია ფალიაშვილის ქ. 43."],
+  looks: [{"img": "h0", "at": "50% 35%"}, {"img": "h1", "at": "50% 40%"}, {"img": "h2", "at": "50% 35%"}, {"img": "h3", "at": "50% 30%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Закарии Палиашвили, 43", "43 Zakaria Paliashvili St, Tbilisi", "თბილისი, ზაქარია ფალიაშვილის ქ. 43"],
+}

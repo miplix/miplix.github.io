@@ -1,0 +1,23 @@
+// Ni Nails & Brows Studio (bt-99be6fb3). Источник: Instagram @ninails.batumi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "ni-nails-batumi",
+  share: "ru",
+  name: "Ni Nails & Brows Studio",
+  word: "Ni Nails",
+  theme: {"bg": "#110d13", "ink": "#f0eaf0", "mute": "#aa9fab", "accent": "#d99be8", "accentTip": "#f3d3fb", "paper": "#e8daeb", "paperInk": "#1d101f"},
+  title: ["Ni Nails — маникюр, педикюр и брови в Батуми", "Ni Nails — manicure, pedicure and brows in Batumi", "Ni Nails — მანიკური, პედიკური და წარბები ბათუმში"],
+  whatsapp: "995557659060",
+  phone: "+995 557 65 90 60",
+  instagram: "https://www.instagram.com/ninails.batumi",
+  instagramName: "@ninails.batumi",
+  geo: {"lat": 41.6382494, "lng": 41.6129324},
+  maps: "https://www.google.com/maps/place/Ni+Nails+%26+Brows+Studio/data=!4m7!3m6!1s0x406785cada8fd64f:0x9b27f8683d9c5bf2!8m2!3d41.6382494!4d41.6129324!16s%2Fg%2F11yb7hpft2!19sChIJT9aP2sqFZ0AR8lucPWj4J5s",
+  headline: [["Тот самый", "чёткий", "квадрат"], ["That perfect", "crisp", "square"], ["სწორედ ის", "მკაფიო", "კვადრატი"]],
+  lead: ["Маникюр, педикюр, брови, ламинирование и обучение. Нарисуем френч как из Pinterest. Батуми, ул. Шерифа Химшиашвили, 9а.", "Manicure, pedicure, brows, lamination and training. We’ll draw you a French straight from Pinterest. 9a Sherif Khimshiashvili St, Batumi.", "მანიკური, პედიკური, წარბები, ლამინირება და სწავლება. დაგიხატავთ ფრენჩს, როგორც Pinterest-ზე. ბათუმი, შერიფ ხიმშიაშვილის ქ. 9ა."],
+  looks: [{"img": "h0", "at": "55% 35%"}, {"img": "h1", "at": "50% 60%"}, {"img": "h2", "at": "50% 50%"}, {"img": "h3", "at": "50% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Шерифа Химшиашвили, 9а", "9a Sherif Khimshiashvili St, Batumi", "ბათუმი, შერიფ ხიმშიაშვილის ქ. 9ა"],
+}

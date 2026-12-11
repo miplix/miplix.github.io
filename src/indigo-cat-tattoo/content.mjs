@@ -1,0 +1,23 @@
+// Tattoo Studio "Indigo Cat" (tb-f1755dc7). Источник: Instagram @indigocat_tattoo и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "indigo-cat-tattoo",
+  share: "en",
+  name: "Indigo Cat Tattoo Studio",
+  word: "Indigo Cat",
+  theme: {"bg": "#0d1016", "ink": "#eaeef6", "mute": "#9ba4b5", "accent": "#92b4f2", "accentTip": "#ccdcff", "paper": "#dae2f0", "paperInk": "#121a2a"},
+  title: ["Indigo Cat — тату и пирсинг в Тбилиси", "Indigo Cat — tattoo and piercing in Tbilisi", "Indigo Cat — ტატუ და პირსინგი თბილისში"],
+  whatsapp: "995597963094",
+  phone: "+995 597 96 30 94",
+  instagram: "https://www.instagram.com/indigocat_tattoo",
+  instagramName: "@indigocat_tattoo",
+  geo: {"lat": 41.7089897, "lng": 44.7980176},
+  maps: "https://www.google.com/maps/place/Tattoo+Studio+%22Indigo+Cat%22/data=!4m7!3m6!1s0x40440cdfa1628c21:0x1ab11ff41cdb35fd!8m2!3d41.7089897!4d44.7980176!16s%2Fg%2F11c6zxf4_y!19sChIJIYxiod8MREAR_TXbHPQfsRo",
+  headline: [["Тату", "и пирсинг", "по записи"], ["Tattoos", "& piercing", "by booking"], ["ტატუ", "და პირსინგი", "ჩაწერით"]],
+  lead: ["Тату-студия и приглашённые мастера. Приём только по записи. Тбилиси, пр. Давида Агмашенебели, 83.", "A tattoo studio with guest artists. By appointment only. 83 Davit Aghmashenebeli Ave, Tbilisi.", "ტატუ სტუდია და მოწვეული ოსტატები. მხოლოდ ჩაწერით. თბილისი, დავით აღმაშენებლის გამზ. 83."],
+  looks: [{"img": "h0", "at": "50% 45%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 45%"}, {"img": "h3", "at": "50% 50%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, пр. Давида Агмашенебели, 83", "83 Davit Aghmashenebeli Ave, Tbilisi", "თბილისი, დავით აღმაშენებლის გამზ. 83"],
+}

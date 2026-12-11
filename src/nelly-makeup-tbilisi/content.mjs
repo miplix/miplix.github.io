@@ -1,0 +1,23 @@
+// Make up & Hair style Tbilisi (tb-e56a6848). Источник: Instagram @nelly__mua и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "nelly-makeup-tbilisi",
+  share: "ru",
+  name: "Nelly Lukashuk",
+  word: "Nelly Lukashuk",
+  theme: {"bg": "#171110", "ink": "#f5ece8", "mute": "#b5a39c", "accent": "#f2a58f", "accentTip": "#ffd2c4", "paper": "#f0dcd3", "paperInk": "#241815"},
+  title: ["Nelly Lukashuk — макияж и причёски в Тбилиси", "Nelly Lukashuk — makeup and hair in Tbilisi", "Nelly Lukashuk — მაკიაჟი და ვარცხნილობა თბილისში"],
+  whatsapp: "995551021730",
+  phone: "+995 551 02 17 30",
+  instagram: "https://www.instagram.com/nelly__mua",
+  instagramName: "@nelly__mua",
+  geo: {"lat": 41.6927349, "lng": 44.8006881},
+  maps: "https://www.google.com/maps/place/Make+up+%26+Hair+style+Tbilisi/data=!4m7!3m6!1s0x40440d27b6a51e7f:0x4649f176ff729eca!8m2!3d41.6927349!4d44.8006881!16s%2Fg%2F11t7l07284!19sChIJfx6lticNREARyp5y_3bxSUY",
+  headline: [["Утро", "вашей", "свадьбы"], ["Your", "wedding", "morning"], ["თქვენი", "ქორწილის", "დილა"]],
+  lead: ["Визажист и стилист по волосам. Открыта запись на свадебный сезон 2027. Тбилиси, ул. Георгия Леонидзе, 2.", "Makeup artist and hair stylist. Now booking the 2027 wedding season. 2 Giorgi Leonidze St, Tbilisi.", "ვიზაჟისტი და თმის სტილისტი. ჩაწერა 2027 წლის საქორწილო სეზონზე ღიაა. თბილისი, გიორგი ლეონიძის ქ. 2."],
+  looks: [{"img": "h0", "at": "50% 30%"}, {"img": "h1", "at": "50% 30%"}, {"img": "h2", "at": "50% 25%"}, {"img": "h3", "at": "50% 75%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Георгия Леонидзе, 2", "2 Giorgi Leonidze St, Tbilisi", "თბილისი, გიორგი ლეონიძის ქ. 2"],
+}

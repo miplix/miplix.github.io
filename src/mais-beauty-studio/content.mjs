@@ -1,0 +1,23 @@
+// MAI’S BEAUTY STUDIO (bt-f6e92687). Источник: Instagram @mais_beautystudio и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "mais-beauty-studio",
+  share: "en",
+  name: "Mai’s Beauty Studio",
+  word: "Mai’s Beauty",
+  theme: {"bg": "#0c1211", "ink": "#e9f2ef", "mute": "#98aaa5", "accent": "#7fd6bd", "accentTip": "#c5f3e5", "paper": "#d5e8e2", "paperInk": "#10201c"},
+  title: ["Mai’s Beauty — студия красоты в Батуми", "Mai’s Beauty — beauty studio in Batumi", "Mai’s Beauty — სილამაზის სტუდია ბათუმში"],
+  whatsapp: "995514888821",
+  phone: "+995 514 88 88 21",
+  instagram: "https://www.instagram.com/mais_beautystudio",
+  instagramName: "@mais_beautystudio",
+  geo: {"lat": 41.6418965, "lng": 41.6210602},
+  maps: "https://www.google.com/maps/place/MAI%E2%80%99S+BEAUTY+STUDIO/data=!4m7!3m6!1s0x406787000dc0138b:0x2bc1d9d89cd8298a!8m2!3d41.6418965!4d41.6210602!16s%2Fg%2F11ntn94fbz!19sChIJixPADQCHZ0ARiinYnNjZwSs",
+  headline: [["Красота", "в каждой", "детали"], ["Beauty", "in every", "detail"], ["სილამაზე", "ყველა", "დეტალში"]],
+  lead: ["Маникюр и педикюр, косметология, лазерная эпиляция, перманент и ресницы. Батуми, ул. Вахтанга Горгасали, 162.", "Nails, cosmetology, laser hair removal, permanent makeup and lashes. 162 Vakhtang Gorgasali St, Batumi.", "მანიკური და პედიკური, კოსმეტოლოგია, ლაზერული ეპილაცია, პერმანენტი და წამწამები. ბათუმი, ვახტანგ გორგასლის ქ. 162."],
+  looks: [{"img": "h0", "at": "50% 50%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 55%"}, {"img": "h3", "at": "50% 45%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Батуми, ул. Вахтанга Горгасали, 162", "162 Vakhtang Gorgasali St, Batumi", "ბათუმი, ვახტანგ გორგასლის ქ. 162"],
+}

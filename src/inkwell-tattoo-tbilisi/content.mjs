@@ -1,0 +1,23 @@
+// Inkwell Tattoo Studio Tbilisi (tb-51f48187). Источник: Instagram @mnktatts и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "inkwell-tattoo-tbilisi",
+  share: "en",
+  name: "Inkwell Tattoo Studio",
+  word: "Inkwell",
+  theme: {"bg": "#171110", "ink": "#f5ece8", "mute": "#b5a39c", "accent": "#f2a58f", "accentTip": "#ffd2c4", "paper": "#f0dcd3", "paperInk": "#241815"},
+  title: ["Inkwell — цветные татуировки в Тбилиси", "Inkwell — colour tattoos in Tbilisi", "Inkwell — ფერადი ტატუები თბილისში"],
+  whatsapp: "995595113976",
+  phone: "+995 595 11 39 76",
+  instagram: "https://www.instagram.com/mnktatts",
+  instagramName: "@mnktatts",
+  geo: {"lat": 41.7031768, "lng": 44.8049992},
+  maps: "https://www.google.com/maps/place/Inkwell+Tattoo+Studio+Tbilisi/data=!4m7!3m6!1s0x40440d766226c84b:0x30835c8e3d9c1c69!8m2!3d41.7031768!4d44.8049992!16s%2Fg%2F11s3y0k956!19sChIJS8gmYnYNREARaRycPY5cgzA",
+  headline: [["Яркий", "характер", "на коже"], ["Bold", "colour", "on skin"], ["ფერადი", "ხასიათი", "კანზე"]],
+  lead: ["Тату-мастер Alina MNK: традишнл, неотрадишнл и аниме. Тбилиси, ул. Мосе Гогиберидзе, 6.", "Tattoo artist Alina MNK: traditional, neotraditional and anime. 6 Mose Gogiberidze St, Tbilisi.", "ტატუ ოსტატი Alina MNK: ტრადიციული, ნეოტრადიციული და ანიმე. თბილისი, მოსე გოგიბერიძის ქ. 6."],
+  looks: [{"img": "h0", "at": "50% 40%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 55%"}, {"img": "h3", "at": "50% 45%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4, 5, 6, 7]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Мосе Гогиберидзе, 6", "6 Mose Gogiberidze St, Tbilisi", "თბილისი, მოსე გოგიბერიძის ქ. 6"],
+}

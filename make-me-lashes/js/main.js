@@ -1,8 +1,8 @@
-import { initLang } from './i18n.js?v=bf8bec3f'
-import { initHero } from './hero.js?v=bf8bec3f'
-import { initVolume } from './volume.js?v=bf8bec3f'
-import { createBasket } from './basket.js?v=bf8bec3f'
-import { initReveal, initWorks, initHours } from './ui.js?v=bf8bec3f'
+import { initLang } from './i18n.js?v=0dda918d'
+import { initHero } from './hero.js?v=0dda918d'
+import { initVolume } from './volume.js?v=0dda918d'
+import { createBasket } from './basket.js?v=0dda918d'
+import { initReveal, initWorks, initHours } from './ui.js?v=0dda918d'
 
 const S = window.SITE
 initLang()

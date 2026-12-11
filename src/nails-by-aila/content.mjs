@@ -1,0 +1,23 @@
+// NailsbyAila.tbilisi (tb-430fc649). Источник: Instagram @nailsbyaila.tbilisi и карточка Google Карт, снято 11.12.2026. Нет в источнике — нет на сайте. Тексты: [ru, en, ka].
+export default {
+  slug: "nails-by-aila",
+  share: "ru",
+  name: "Nails by Aila",
+  word: "Nails by Aila",
+  theme: {"bg": "#0d1016", "ink": "#eaeef6", "mute": "#9ba4b5", "accent": "#92b4f2", "accentTip": "#ccdcff", "paper": "#dae2f0", "paperInk": "#121a2a"},
+  title: ["Nails by Aila — маникюр, ресницы и брови в Тбилиси", "Nails by Aila — nails, lashes and brows in Tbilisi", "Nails by Aila — მანიკური, წამწამები და წარბები თბილისში"],
+  whatsapp: "995555973463",
+  phone: "+995 555 97 34 63",
+  instagram: "https://www.instagram.com/nailsbyaila.tbilisi",
+  instagramName: "@nailsbyaila.tbilisi",
+  geo: {"lat": 41.7254098, "lng": 44.7680381},
+  maps: "https://www.google.com/maps/place/NailsbyAila.tbilisi/data=!4m7!3m6!1s0x404473ae09a7adab:0xae02c1a19f6aa5c7!8m2!3d41.7254098!4d44.7680381!16s%2Fg%2F11z94nh7rf!19sChIJq62nCa5zREARx6Vqn6HBAq4",
+  headline: [["Не нужно", "переживать", "о маникюре"], ["Nails", "without", "worries"], ["მანიკური", "ზედმეტი", "ფიქრის გარეშე"]],
+  lead: ["Маникюр за 60 ₾, педикюр, ламинирование ресниц и бровей. Сабуртало, рядом с метро «Медицинский университет». Тбилиси, ул. Давида Гамрекели, 20.", "Manicure for 60 ₾, pedicure, lash and brow lamination. Saburtalo, near the Medical University metro. 20 Davit Gamrekeli St, Tbilisi.", "მანიკური 60 ₾, პედიკური, წამწამებისა და წარბების ლამინირება. საბურთალო, მეტრო „სამედიცინო უნივერსიტეტთან“ ახლოს. თბილისი, დავით გამრეკელის ქ. 20."],
+  looks: [{"img": "h0", "at": "55% 55%"}, {"img": "h1", "at": "50% 50%"}, {"img": "h2", "at": "50% 45%"}],
+  worksTitle: ["Работы", "Work", "ნამუშევრები"],
+  works: {"all": [0, 1, 2, 3, 4]},
+  filters: [],
+  sources: ["Это пример, а не официальный сайт. Тексты и фото взяты из открытого профиля в Instagram, адрес и телефон — из Google Карт.", "This is a sample, not an official website. Texts and photos come from the public Instagram profile, the address and phone from Google Maps.", "ეს ნიმუშია და არა ოფიციალური საიტი. ტექსტები და ფოტოები აღებულია საჯარო Instagram-პროფილიდან, მისამართი და ტელეფონი — Google Maps-იდან."],
+  address: ["Тбилиси, ул. Давида Гамрекели, 20", "20 Davit Gamrekeli St, Tbilisi", "თბილისი, დავით გამრეკელის ქ. 20"],
+}

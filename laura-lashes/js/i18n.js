@@ -11,7 +11,7 @@ export const price = (gel, from) =>
   from ? t([`от ${gel} ₾`, `from ${gel} ₾`, `${gel} ₾-დან`]) : `${gel} ₾`
 
 // подпись к работе: у студии — мастер, у одного мастера — услуга
-export const byline = ({ masters, artist }, id) => (id ? (artist ? t(['Мастер', 'Artist', 'ოსტატი']) + ': ' : '') + t(masters[id]) : '')
+export const byline = ({ masters, artist }, id) => (masters[id] ? (artist ? t(['Мастер', 'Artist', 'ოსტატი']) + ': ' : '') + t(masters[id]) : '')
 
 export function time(min) {
   const h = Math.floor(min / 60), m = min % 60
