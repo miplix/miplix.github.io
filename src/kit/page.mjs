@@ -9,9 +9,10 @@ const icon = {
 
 export function page(s, a) {
   const T = []
+  const L = Math.max(0, ['ru', 'en', 'ka'].indexOf(s.share || 'ru')) // HTML сразу на языке сообщения — без мигания русского
   const add = (x) => { const k = JSON.stringify(x); let i = T.findIndex((y) => JSON.stringify(y) === k); if (i < 0) i = T.push(x) - 1; return i }
-  const t = (x) => `<span data-t="${add(x)}">${esc(x[0])}</span>`
-  const aria = (x) => `data-ta="${add(x)}" aria-label="${esc(x[0])}"`
+  const t = (x) => `<span data-t="${add(x)}">${esc(x[L])}</span>`
+  const aria = (x) => `data-ta="${add(x)}" aria-label="${esc(x[L])}"`
   const items = {}
   const masters = s.masters || [], kinds = s.filters || masters // работы делятся по мастерам, а у одного мастера — по услугам
   const names = Object.fromEntries(kinds.map((m) => [m.id, m.name])), artist = !s.filters
@@ -23,9 +24,9 @@ export function page(s, a) {
 
   const hero = `
 <header class="top"><a href="#top">${s.word ? `<b class="word">${esc(s.word)}</b>` : `<img src="img/logo.webp" width="676" height="305" alt="${esc(s.name)}">`}</a>
-<div class="langs" role="group" aria-label="Language">${[['ru', 'RU'], ['en', 'EN'], ['ka', 'ქართ']].map(([c, n]) => `<button data-lang="${c}" lang="${c}" aria-pressed="false">${n}</button>`).join('')}</div></header>
+<div class="langs" role="group" aria-label="Language">${[['ru', 'RU'], ['en', 'EN'], ['ka', 'ქართ']].map(([c, n]) => `<button data-lang="${c}" lang="${c}" aria-pressed="${c === (s.share || 'ru')}">${n}</button>`).join('')}</div></header>
 <main id="top"><section class="hero"><div>
-<h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[0][i]}</b></span> `).join('')}</h1>
+<h1>${[0, 1, 2].map((i) => `<span><b class="${i === 1 ? 'fire' : ''}" style="--i:${i}" data-t="${add(s.headline.map((h) => h[i]))}">${s.headline[L][i]}</b></span> `).join('')}</h1>
 <p class="lead">${t(s.lead)}</p>
 <div class="acts">${wa('btn-main', ['Написать в WhatsApp', 'Message on WhatsApp', 'მოგვწერეთ WhatsApp-ში'])}${book || `<a class="btn btn-line" href="#${prices.groups ? 'price' : 'works'}">${t(prices.groups ? (prices.title || ['Услуги и цены', 'Services and prices', 'სერვისები და ფასები']) : (s.worksBtn || ['Смотреть работы', 'See the work', 'ნამუშევრები']))}</a>`}</div></div>
 <div class="looks">${s.looks.map((l, i) => `<div class="shot${i ? '' : ' on first'}"><img src="img/${l.img}.webp" alt="" style="object-position:${l.at}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join('')}
@@ -101,7 +102,7 @@ ${!s.instagram ? '' : `<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext
   const c = s.theme
   return `<!doctype html>
 <html lang="${s.share || 'ru'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(s.title[0])}</title><meta name="description" content="${esc(s.lead[0])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
+<title>${esc(s.title[L])}</title><meta name="description" content="${esc(s.lead[L])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
 <meta property="og:title" content="${esc(s.title[share])}"><meta property="og:description" content="${esc(s.lead[share])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
 <style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
