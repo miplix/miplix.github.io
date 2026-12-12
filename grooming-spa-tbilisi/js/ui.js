@@ -1,5 +1,5 @@
 // Появление блоков, фильтр работ, просмотр фото, часы работы.
-import { t, byline, onLang } from './i18n.js?v=752dbda7'
+import { t, byline, onLang } from './i18n.js?v=aff0ddaa'
 
 export function initReveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -32,8 +32,21 @@ export function initWorks(site) {
   }
   chips.forEach((c) => c.addEventListener('click', () => filter(c.dataset.by)))
   document.querySelectorAll('[data-works]').forEach((a) => a.addEventListener('click', () => filter(a.dataset.works)))
-  document.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () =>
-    strip.scrollBy({ left: +b.dataset.move * strip.clientWidth * 0.7, behavior: 'smooth' })))
+  // мышью ленту тянут, как пальцем; после протяжки клик по фото не открывает просмотр
+  let drag = null, moved = false
+  strip.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button) return
+    drag = { x: e.clientX, left: strip.scrollLeft }; moved = false
+  })
+  addEventListener('pointermove', (e) => {
+    if (!drag) return
+    const dx = e.clientX - drag.x
+    if (!moved && Math.abs(dx) > 6) { moved = true; strip.classList.add('drag', 'free') }
+    if (moved) strip.scrollLeft = drag.left - dx
+  })
+  addEventListener('pointerup', () => { drag = null; strip.classList.remove('drag') })
+  strip.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false } }, true)
+  strip.addEventListener('dragstart', (e) => e.preventDefault())
 
   const show = (i) => {
     const s = shown(); at = (i + s.length) % s.length

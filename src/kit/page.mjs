@@ -61,7 +61,7 @@ export function page(s, a) {
 <section class="works" id="works"><div class="head"><h2 class="rise">${t(s.worksTitle || ['Работы мастеров', 'Work by our artists', 'ოსტატების ნამუშევრები'])}</h2>
 <div class="chips"${kinds.length < 2 ? ' hidden' : ''}><button class="chip" data-by="all" aria-pressed="true">${t(['Все', 'All', 'ყველა'])}</button>${kinds.map((m) => `<button class="chip" data-by="${m.id}" aria-pressed="false">${t(m.name)}</button>`).join('')}</div></div>
 <div class="strip">${tiles.map(([m, n], i) => `<button class="tile lid${big(i) ? ' big' : ''}" data-m="${m}" data-img="w${n}" style="--i:${i % 6}" ${aria(names[m] || ['Работа', 'Work', 'ნამუშევარი'])}><img src="img/w${n}${big(i) ? '-b' : '-s'}.webp" loading="lazy" alt=""></button>`).join('')}</div>
-<div class="moves"><button class="round" data-move="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" data-move="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></section>
+</section>
 <dialog class="zoom"><img alt=""><p></p><div><button class="round" data-step="-1" ${aria(['Назад', 'Back', 'უკან'])}>${icon.left}</button><button class="round" ${aria(['Закрыть', 'Close', 'დახურვა'])}>${icon.x}</button><button class="round" data-step="1" ${aria(['Вперёд', 'Next', 'წინ'])}>${icon.right}</button></div></dialog>`
 
   const team = !masters.length ? '' : `
