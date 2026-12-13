@@ -104,7 +104,7 @@ ${!s.instagram ? '' : `<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext
 <html lang="${s.share || 'ru'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(s.title[L])}</title><meta name="description" content="${esc(s.lead[L])}"><meta name="robots" content="noindex"><meta name="theme-color" content="${c.bg}">
 <meta property="og:title" content="${esc(s.title[share])}"><meta property="og:description" content="${esc(s.lead[share])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
-<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
+<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css" onerror="var n=+(this.dataset.n||0),l=this.cloneNode();if(n<3){l.dataset.n=n+1;l.href=this.href.split('?')[0]+'?again='+Date.now();setTimeout(function(t){t.after(l)},1500*(n+1),this)}"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
 <style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
 <script>document.documentElement.classList.add('js')
 function bare(){try{if(!sessionStorage.again){sessionStorage.again=1;return location.reload()}}catch(e){}document.documentElement.classList.remove('js');document.querySelectorAll('iframe[data-src]').forEach(function(f){f.src=f.dataset.src})}</script></head><body>${hero}${volume}${price}${works}${about}${team}${voices}${studio}${contact}${foot}
