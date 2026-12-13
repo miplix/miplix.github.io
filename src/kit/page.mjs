@@ -106,7 +106,8 @@ ${!s.instagram ? '' : `<div><dt>Instagram</dt><dd><a href="${s.instagram}" ${ext
 <meta property="og:title" content="${esc(s.title[share])}"><meta property="og:description" content="${esc(s.lead[share])}"><meta property="og:image" content="${a.page}${s.slug}/img/og.jpg">
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="img/${s.looks[0].img}.webp">
 <style>:root{--bg:${c.bg};--ink:${c.ink};--mute:${c.mute};--accent:${c.accent};--tip:${c.accentTip};--paper:${c.paper};--paper-ink:${c.paperInk}}</style>
-<script>document.documentElement.classList.add('js')</script></head><body>${hero}${volume}${price}${works}${about}${team}${voices}${studio}${contact}${foot}
+<script>document.documentElement.classList.add('js')
+function bare(){try{if(!sessionStorage.again){sessionStorage.again=1;return location.reload()}}catch(e){}document.documentElement.classList.remove('js');document.querySelectorAll('iframe[data-src]').forEach(function(f){f.src=f.dataset.src})}</script></head><body>${hero}${volume}${price}${works}${about}${team}${voices}${studio}${contact}${foot}
 <script>window.LANG0=${JSON.stringify(s.share || 'ru')};window.TITLE=${JSON.stringify(s.title)};window.T=${JSON.stringify(T)};window.SITE=${JSON.stringify(data)}</script>
-<script type="module" src="js/main.js"></script></body></html>`
+<script type="module" src="js/main.js" onerror="bare()"></script></body></html>`
 }

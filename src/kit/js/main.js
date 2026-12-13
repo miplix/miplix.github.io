@@ -5,6 +5,7 @@ import { createBasket } from './basket.js'
 import { initReveal, initWorks, initHours, initMap } from './ui.js'
 
 const S = window.SITE
+try { sessionStorage.removeItem('again') } catch (e) {} // скрипты пришли — счётчик перезагрузки (bare() в page.mjs) обнуляем
 // Фото не пришло (сбой сети, GitHub «занят») — три повтора с паузой; не вышло — убираем его, а не показываем «?»
 document.querySelectorAll('.shot img, .tile img').forEach((m) => {
   const drop = () => { m.closest('.tile')?.classList.add('gone'); m.dispatchEvent(new Event('gone')) }

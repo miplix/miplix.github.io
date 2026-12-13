@@ -1,7 +1,7 @@
 // Главный экран: настоящие работы студии перетекают одна в другую. Нажали на фото — следующая, точки — любая, сами — раз в 5 с.
 // Нет WebGL или просили без движения — те же фото меняются обычной шторкой.
-import { byline, onLang } from './i18n.js?v=91afaa42'
-import { program, texture } from './gl.js?v=91afaa42'
+import { byline, onLang } from './i18n.js?v=a4c0b5a7'
+import { program, texture } from './gl.js?v=a4c0b5a7'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const PAUSE = 5200, FLOW = 1.5, TAP = 0.85

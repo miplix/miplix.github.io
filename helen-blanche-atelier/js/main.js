@@ -1,10 +1,11 @@
-import { initLang } from './i18n.js?v=91afaa42'
-import { initHero } from './hero.js?v=91afaa42'
-import { initVolume } from './volume.js?v=91afaa42'
-import { createBasket } from './basket.js?v=91afaa42'
-import { initReveal, initWorks, initHours, initMap } from './ui.js?v=91afaa42'
+import { initLang } from './i18n.js?v=a4c0b5a7'
+import { initHero } from './hero.js?v=a4c0b5a7'
+import { initVolume } from './volume.js?v=a4c0b5a7'
+import { createBasket } from './basket.js?v=a4c0b5a7'
+import { initReveal, initWorks, initHours, initMap } from './ui.js?v=a4c0b5a7'
 
 const S = window.SITE
+try { sessionStorage.removeItem('again') } catch (e) {} // скрипты пришли — счётчик перезагрузки (bare() в page.mjs) обнуляем
 // Фото не пришло (сбой сети, GitHub «занят») — три повтора с паузой; не вышло — убираем его, а не показываем «?»
 document.querySelectorAll('.shot img, .tile img').forEach((m) => {
   const drop = () => { m.closest('.tile')?.classList.add('gone'); m.dispatchEvent(new Event('gone')) }
