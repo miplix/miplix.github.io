@@ -1,5 +1,5 @@
 // Появление блоков, фильтр работ, просмотр фото, часы работы.
-import { t, byline, onLang } from './i18n.js?v=aff0ddaa'
+import { t, byline, onLang } from './i18n.js?v=91afaa42'
 
 export function initReveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -19,7 +19,7 @@ export function initWorks(site) {
   const chips = [...document.querySelectorAll('[data-by]')], box = document.querySelector('.zoom')
   const pic = box.querySelector('img'), who = box.querySelector('p')
   let at = 0
-  const shown = () => tiles.filter((x) => !x.hidden)
+  const shown = () => tiles.filter((x) => !x.hidden && !x.classList.contains('gone'))
 
   const filter = (by) => {
     const run = () => {

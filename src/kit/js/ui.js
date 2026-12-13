@@ -19,7 +19,7 @@ export function initWorks(site) {
   const chips = [...document.querySelectorAll('[data-by]')], box = document.querySelector('.zoom')
   const pic = box.querySelector('img'), who = box.querySelector('p')
   let at = 0
-  const shown = () => tiles.filter((x) => !x.hidden)
+  const shown = () => tiles.filter((x) => !x.hidden && !x.classList.contains('gone'))
 
   const filter = (by) => {
     const run = () => {

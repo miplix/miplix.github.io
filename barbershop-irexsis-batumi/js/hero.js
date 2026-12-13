@@ -1,7 +1,7 @@
 // Главный экран: настоящие работы студии перетекают одна в другую. Нажали на фото — следующая, точки — любая, сами — раз в 5 с.
 // Нет WebGL или просили без движения — те же фото меняются обычной шторкой.
-import { byline, onLang } from './i18n.js?v=aff0ddaa'
-import { program, texture } from './gl.js?v=aff0ddaa'
+import { byline, onLang } from './i18n.js?v=91afaa42'
+import { program, texture } from './gl.js?v=91afaa42'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const PAUSE = 5200, FLOW = 1.5, TAP = 0.85
@@ -36,6 +36,12 @@ export function initHero(site) {
     shots.forEach((s, k) => { s.classList.remove('first'); s.classList.toggle('under', k === cur); s.classList.toggle('on', k === i) })
     cur = i; caption(); ready((cur + 1) % N)
   }
+  // фото не пришло и со второй попытки — убираем его из показа вместе с точкой, показываем следующее
+  const gone = (i) => shots[i].classList.contains('gone'), wake = () => { if (typeof glass === 'function') glass() }
+  shots.forEach((s, i) => {
+    pic(i).addEventListener('gone', () => { s.classList.add('gone'); dots[i].classList.add('gone'); if (i === cur) { const j = after(cur); if (j !== cur) show(j) } rest(); wake() })
+    pic(i).addEventListener('load', () => { if (gone(cur)) show(i); wake() })
+  })
 
   if (!still) { try { glass = liquid() } catch (e) { console.warn(e) } }
   if (!glass) {
@@ -96,10 +102,12 @@ export function initHero(site) {
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; check() }).observe(box)
       document.addEventListener('visibilitychange', check); check()
     }
-    ready(0) ? begin() : pic(0).addEventListener('load', begin, { once: true })
+    let began = false
+    const start = () => { if (!began && ready(cur)) { began = true; begin() } } // первое фото могло не прийти — начнём с того, что пришло
     dots.forEach((d, i) => d.addEventListener('click', () => jump(i)))
     onTap(() => { if (go) settle(); const j = after(cur); jump(j === cur ? (cur + 1) % N : j) })
     cv.addEventListener('webglcontextlost', () => { on = false; cancelAnimationFrame(raf); cv.remove(); box.classList.remove('liquid') })
-    return true
+    start()
+    return start
   }
 }

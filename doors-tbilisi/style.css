@@ -161,6 +161,7 @@ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:1.75rem;padding:0 0 2.75rem}
 .looks{order:-1;height:50svh;min-height:320px;clip-path:polygon(0 0,100% 0,100% 96.69%,97.5% 97.32%,95% 97.93%,92.5% 98.49%,90% 98.96%,87.5% 99.32%,85% 99.54%,82.5% 99.6%,80% 99.52%,77.5% 99.3%,75% 98.97%,72.5% 98.56%,70% 98.1%,67.5% 97.63%,65% 97.19%,62.5% 96.79%,60% 96.48%,57.5% 96.24%,55% 96.08%,52.5% 96%,50% 95.97%,47.5% 95.98%,45% 95.98%,42.5% 95.96%,40% 95.9%,37.5% 95.78%,35% 95.59%,32.5% 95.34%,30% 95.05%,27.5% 94.73%,25% 94.41%,22.5% 94.14%,20% 93.93%,17.5% 93.83%,15% 93.85%,12.5% 94%,10% 94.29%,7.5% 94.72%,5% 95.24%,2.5% 95.85%,0% 96.5%)}.looks.liquid{clip-path:none}.hero>div:first-child{padding-inline:var(--pad)}.hero{height:auto}
 .hero h1{font-size:clamp(2.9rem,15vw,5rem)}.lead{margin-top:1rem}.acts{margin-top:1.4rem}.acts .btn{flex:1 1 auto}}
+.shot.gone,.looks-dots button.gone{display:none}
 
 .head{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:end;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}.chips[hidden]{display:none}
@@ -200,6 +201,7 @@ margin-top:2.25rem;padding-inline:var(--pad);overflow-x:auto;scrollbar-width:non
 .about figure{overflow:hidden;border-radius:.4rem;aspect-ratio:4/5}.about figure img{width:100%;height:100%;object-fit:cover}
 .about p{margin-top:1.1rem;max-width:44ch;font-size:1.2rem;color:var(--mute)}.about h2+p{margin-top:1.75rem;color:var(--ink)}.about .exp{color:var(--ink);font-size:1.0625rem}
 @media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.tile.gone{display:none}
 
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .rooms figure{overflow:hidden;border-radius:.4rem;aspect-ratio:1/.92}
