@@ -71,7 +71,7 @@ export function face(p, { shag = 0, look = 0, seed = 11 } = {}) {
   if (cat) s += both(`<path d="M80 122l-28-5M80 127l-27 4" stroke="${DARK}" opacity=".35" stroke-width="1.600" stroke-linecap="round"/>`)
   if (shag > .02) for (let i = 0; i < 13; i++) { // чёлка падает на глаза, пока не подстригли
     const x = 58 + i * 7, y0 = 102 - 52 * Math.sqrt(1 - ((x - 100) / 50) ** 2), L = shag * (44 + rnd() * 26), lean = (i - 6) * 1.7 * shag + (rnd() - .5) * 5, h = 5.6
-    s += pth(`M${xy(x - h, y0 + 6)}C${xy(x - h + lean * .3, y0 + L * .5)} ${xy(x - h * .7 + lean, y0 + L * .8)} ${xy(x + lean, y0 + L + 6)}C${xy(x + h + lean, y0 + L * .8)} ${xy(x + h + lean * .3, y0 + L * .5)} ${xy(x + h, y0 + 6)}Z`, i % 2 ? c : ec)
+    s += pth(`M${xy(x - h, y0 + 6)}C${xy(x - h + lean * .3, y0 + L * .5)} ${xy(x - h * .7 + lean, y0 + L * .8)} ${xy(x + lean, y0 + L + 6)}C${xy(x + h + lean, y0 + L * .8)} ${xy(x + h + lean * .3, y0 + L * .5)} ${xy(x + h, y0 + 6)}Q${xy(x, y0 - 7)} ${xy(x - h, y0 + 6)}Z`, i % 2 ? c : ec)
   }
   if (bow) s += `<g transform="translate(100 47)">${pth('M0 0C-8-12-22-12-22 0S-8 12 0 0C8-12 22-12 22 0S8 12 0 0Z', bow)}<circle r="5" fill="#fff" opacity=".85"/></g>`
   return `<svg viewBox="8 2 184 176" aria-hidden="true">${s}</svg>`
