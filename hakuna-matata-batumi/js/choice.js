@@ -1,5 +1,5 @@
 // Выбор посетителя, общий для страницы и окна записи: салон и кофе
-import { SALON } from './config.js?v=14'
+import { SALON } from './config.js?v=15'
 
 const subs = []
 export const choice = { branch: SALON.branches[0].id, coffee: false }

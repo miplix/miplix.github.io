@@ -1,10 +1,10 @@
-import { initLang } from './i18n.js?v=14'
-import { initHero } from './hero.js?v=14'
-import { initCatalog } from './catalog.js?v=14'
-import { initCoffee } from './coffee.js?v=14'
-import { initSalons } from './salons.js?v=14'
-import { initBar } from './bar.js?v=14'
-import { initReveal, initWorks, initHours } from './ui.js?v=14'
+import { initLang } from './i18n.js?v=15'
+import { initHero } from './hero.js?v=15'
+import { initCatalog } from './catalog.js?v=15'
+import { initCoffee } from './coffee.js?v=15'
+import { initSalons } from './salons.js?v=15'
+import { initBar } from './bar.js?v=15'
+import { initReveal, initWorks, initHours } from './ui.js?v=15'
 
 const S = window.SITE
 try { sessionStorage.removeItem('again') } catch (e) {} // скрипты пришли — счётчик перезагрузки (bare() в page.mjs) обнуляем

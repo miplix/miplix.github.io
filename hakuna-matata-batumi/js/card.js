@@ -1,9 +1,9 @@
 // Окно записи: услуги → когда и кофе → питомец и оплата → WhatsApp. Кнопка «Назад» телефона листает шаги
-import { SALON } from './config.js?v=14'
-import { X } from './texts.js?v=14'
-import { t, onLang } from './i18n.js?v=14'
-import { choice, choose } from './choice.js?v=14'
-import { STEPS, message, day } from './steps.js?v=14'
+import { SALON } from './config.js?v=15'
+import { X } from './texts.js?v=15'
+import { t, onLang } from './i18n.js?v=15'
+import { choice, choose } from './choice.js?v=15'
+import { STEPS, message, day } from './steps.js?v=15'
 
 const x = (k) => t(X[k])
 const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'
@@ -19,7 +19,7 @@ export function initCard() {
   const wa = () => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(message(S))}`
 
   const shell = () => {
-    box.innerHTML = `<div class="card-top"><button class="round" id="prev">${BACK}</button><div class="card-name"><h2 id="ch"></h2><p></p></div><img src="img/pets/${S.pet[0]}.webp?v=14" alt="" width="176" height="160"><ol class="track"><li></li><li></li><li></li></ol></div><div class="card-body"></div><div class="card-foot"><span></span><a class="btn" id="send" target="_blank" rel="noopener"></a><button class="btn" id="next"></button></div>`
+    box.innerHTML = `<div class="card-top"><button class="round" id="prev">${BACK}</button><div class="card-name"><h2 id="ch" tabindex="-1" autofocus></h2><p></p></div><img src="img/pets/${S.pet[0]}.webp?v=15" alt="" width="176" height="160"><ol class="track"><li></li><li></li><li></li></ol></div><div class="card-body"></div><div class="card-foot"><span></span><a class="btn" id="send" target="_blank" rel="noopener"></a><button class="btn" id="next"></button></div>`
   }
   const foot = () => {
     const f = $('.card-foot'), sum = f.firstChild, next = $('#next'), send = $('#send')

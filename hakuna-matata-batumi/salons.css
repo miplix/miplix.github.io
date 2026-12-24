@@ -54,11 +54,12 @@ html:has(.card[open]){overflow:hidden}
 .opt span{transition:background .25s,color .25s,transform .25s var(--out)}.opt:active span{transform:scale(.95)}
 .opt small{display:block}.card-foot span{min-width:0}.card-foot [hidden]{display:none}
 .item details p,.extra .items{animation:open .4s var(--out)}@keyframes open{from{opacity:0;transform:translateY(-10px)}}
-.done{position:relative;width:11rem;margin:1.5rem auto 0}.done img{width:11rem;height:10rem;object-fit:contain;object-position:50% 100%;-webkit-mask-image:var(--soft);mask-image:var(--soft);animation:peek .8s cubic-bezier(.3,1.5,.5,1) backwards .1s}.done{overflow:clip;overflow-clip-margin:1.5rem}
-.done svg{position:absolute;right:-.6rem;bottom:.2rem;width:3.4rem;border-radius:50%;background:#121a2a;color:#fff;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards .55s}
+.done{position:relative;width:13rem;padding:0 1rem;margin:1.5rem auto 0}.done img{width:11rem;height:10rem;object-fit:contain;object-position:50% 100%;-webkit-mask-image:var(--soft);mask-image:var(--soft);animation:peek .8s cubic-bezier(.3,1.5,.5,1) backwards .1s}.done{overflow:hidden}
+.done svg{position:absolute;right:.3rem;bottom:.2rem;width:3.4rem;border-radius:50%;background:#121a2a;color:#fff;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards .55s}
 .done circle{stroke:none}.done path{stroke-dasharray:32;animation:tick .5s var(--out) backwards .85s}@keyframes pop{from{transform:scale(0)}}@keyframes tick{from{stroke-dashoffset:32}}
 .done~.lead,.done~.acts{text-align:center;margin-inline:auto;justify-content:center}.done~.acts .btn-main{background:#121a2a;color:#fff}
 
 @media(min-width:760px){.card-top>.track{margin-inline:-2rem}}
 @media(max-width:860px){.places{grid-template-columns:minmax(0,1fr)}.coffee{grid-template-columns:minmax(0,1fr)}.coffee-cup{width:min(70%,17rem)}.place-acts .btn{flex:1 1 auto}.sheet{width:1290px}}
 .seg button{display:flex;align-items:center;justify-content:center;gap:.55rem}.seg svg{width:1.55rem;flex:none}
+.card h2:focus{outline:0}

@@ -1,7 +1,7 @@
 // Чашка кофе: рисунок и раздел на странице
-import { X } from './texts.js?v=14'
-import { t, onLang } from './i18n.js?v=14'
-import { choice, choose, onChoice } from './choice.js?v=14'
+import { X } from './texts.js?v=15'
+import { t, onLang } from './i18n.js?v=15'
+import { choice, choose, onChoice } from './choice.js?v=15'
 
 let n = 0
 // Кофе поднимается в чашке, на пенке появляется лапка, идёт пар. Пустая чашка — без класса full

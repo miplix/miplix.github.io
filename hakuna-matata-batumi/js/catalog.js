@@ -1,8 +1,8 @@
 // Каталог: собаки или кошки, поиск, список пород
-import { DOGS, CATS } from './breeds.js?v=14'
-import { X } from './texts.js?v=14'
-import { t, onLang } from './i18n.js?v=14'
-import { initCard } from './card.js?v=14'
+import { DOGS, CATS } from './breeds.js?v=15'
+import { X } from './texts.js?v=15'
+import { t, onLang } from './i18n.js?v=15'
+import { initCard } from './card.js?v=15'
 
 const $ = (s) => document.querySelector(s), SHORT = 12
 const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -14,7 +14,7 @@ export function initCatalog() {
     const q = norm(view.q), src = view.kind === 'dogs' ? DOGS : CATS
     const found = src.filter((b) => !q || b[3].some((n) => norm(n).includes(q)))
     const cut = !view.all && !q && found.length > SHORT, shown = cut ? found.slice(0, SHORT) : found
-    list.innerHTML = shown.map((b, i) => `<li${i >= from ? ` class="peek" style="--i:${Math.min(i - from, 14)}"` : ''}><button data-pet="${b[0]}"><img src="img/pets/${b[0]}.webp?v=14" alt="" width="176" height="160" ${i > 11 ? 'loading="lazy"' : ''} decoding="async"><span>${t(b[3])}</span></button></li>`).join('')
+    list.innerHTML = shown.map((b, i) => `<li${i >= from ? ` class="peek" style="--i:${Math.min(i - from, 14)}"` : ''}><button data-pet="${b[0]}"><img src="img/pets/${b[0]}.webp?v=15" alt="" width="176" height="160" ${i > 11 ? 'loading="lazy"' : ''} decoding="async"><span>${t(b[3])}</span></button></li>`).join('')
     $('#more').hidden = !cut; $('#none').hidden = found.length > 0
     $('.seg').classList.toggle('cats', view.kind === 'cats')
     document.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === view.kind))

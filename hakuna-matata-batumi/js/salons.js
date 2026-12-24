@@ -1,8 +1,8 @@
 // Два салона: карточки с контактами и общая карта. Выбор салона двигает карту и попадает в запись
-import { SALON } from './config.js?v=14'
-import { X } from './texts.js?v=14'
-import { t, onLang } from './i18n.js?v=14'
-import { choice, choose, onChoice } from './choice.js?v=14'
+import { SALON } from './config.js?v=15'
+import { X } from './texts.js?v=15'
+import { t, onLang } from './i18n.js?v=15'
+import { choice, choose, onChoice } from './choice.js?v=15'
 
 const PIN = '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C8 35 2 28 2 19a18 18 0 0 1 36 0c0 9-6 16-18 32z" fill="currentColor"/><g class="pin-paw"><ellipse cx="20" cy="24" rx="6" ry="4.800"/><circle cx="11.500" cy="19.500" r="2.500"/><circle cx="16.500" cy="14" r="2.700"/><circle cx="23.500" cy="14" r="2.700"/><circle cx="28.500" cy="19.500" r="2.500"/></g></svg>'
 const min = (h) => { const [a, b] = h.split(':'); return +a * 60 + +b }
