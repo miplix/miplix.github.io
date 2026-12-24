@@ -1,90 +1,97 @@
-// Карточка породы: услуги → когда → питомец и оплата → WhatsApp. Кнопка «Назад» телефона листает шаги
-import { MAIN, EXTRA } from './services.js?v=12'
-import { SALON } from './config.js?v=12'
-import { X } from './texts.js?v=12'
-import { t, lang, onLang } from './i18n.js?v=12'
+// Окно записи: услуги → когда и кофе → питомец и оплата → WhatsApp. Кнопка «Назад» телефона листает шаги
+import { SALON } from './config.js?v=14'
+import { X } from './texts.js?v=14'
+import { t, onLang } from './i18n.js?v=14'
+import { choice, choose } from './choice.js?v=14'
+import { STEPS, message, day } from './steps.js?v=14'
 
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const x = (k) => t(X[k])
 const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'
-const ALL = [...MAIN, ...EXTRA]
-// Грузинского календаря в части браузеров нет, поэтому дни и месяцы пишем сами
-const KA = { d: ['კვი', 'ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ'], m: ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ'] }
-const dayOf = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d }
-const loc = () => (lang() === 'ru' ? 'ru-RU' : 'en-GB')
-const dayName = (n) => (n === 0 ? x('today') : n === 1 ? x('tomorrow') : lang() === 'ka' ? KA.d[dayOf(n).getDay()] : dayOf(n).toLocaleDateString(loc(), { weekday: 'short' }))
-const dayNum = (n) => (lang() === 'ka' ? `${dayOf(n).getDate()} ${KA.m[dayOf(n).getMonth()]}` : dayOf(n).toLocaleDateString(loc(), { day: 'numeric', month: 'short' }).replace(/\.$/, ''))
+const calm = matchMedia('(prefers-reduced-motion:reduce)')
+const EASE = 'cubic-bezier(.2,.8,.2,1)'
+const move = (el, frames, o) => { if (el && !calm.matches) el.animate(frames, { easing: EASE, fill: 'backwards', ...o }) }
 
 export function initCard() {
-  const box = document.querySelector('#card')
-  const S = { pet: null, step: 0, pick: new Set(), branch: SALON.branches[0].id, day: 0, time: '', name: '', w: -1, co: -1, pay: '', more: false }
-  const past = (h) => S.day === 0 && +h.slice(0, 2) <= new Date().getHours()
-  const message = () => {
-    const pet = [t(S.pet[3]), S.name.trim(), S.w >= 0 && x('w')[S.w], S.co >= 0 && x('co')[S.co]].filter(Boolean).join(', ')
-    return [t(window.SITE.hello), '', `${x('mPet')}: ${pet}`, `${x('mSvc')}: ${ALL.filter((s) => S.pick.has(s.id)).map((s) => t(s.name)).join(', ')}`,
-      `${x('salon')}: ${t(SALON.branches.find((b) => b.id === S.branch).street)}`, `${x('mWhen')}: ${dayNum(S.day)}, ${S.time}`, '', x('mPrice'), ...(S.pay === 'pre' ? [x('mPre')] : [])].join('\n')
-  }
-  const wa = () => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(message())}`
-  const opt = (name, val, on, html, off = '') => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${on ? 'checked' : ''} ${off}><span>${html}</span></label>`
-  const item = (s) => `<li class="item"><label><input type="checkbox" value="${s.id}" ${S.pick.has(s.id) ? 'checked' : ''}><i></i><b>${t(s.name)}</b></label>${s.text ? `<details><summary>${x('inside')}</summary><p>${t(s.text)}</p></details>` : ''}</li>`
+  const box = document.querySelector('#card'), $ = (s) => box.querySelector(s)
+  const S = { pet: null, step: 0, pick: new Set(), day: 0, time: '', name: '', w: -1, co: -1, pay: '', more: false }
+  let leaving = false, downOn = null
+  S.past = (h) => S.day === 0 && +h.slice(0, 2) <= new Date().getHours()
+  const wa = () => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(message(S))}`
 
-  const STEP = [
-    () => `<ul class="items">${MAIN.filter((s) => s.for.includes(S.pet[2])).map(item).join('')}</ul>
-      <details class="extra" ${S.more ? 'open' : ''}><summary>${x('extra')}</summary><ul class="items">${EXTRA.map(item).join('')}</ul></details>`,
-    () => `<h3>${x('salon')}</h3><div class="opts two">${SALON.branches.map((b) => opt('branch', b.id, b.id === S.branch, t(b.street))).join('')}</div>
-      <h3>${x('day')}</h3><div class="opts days">${Array.from({ length: 14 }, (_, n) => opt('day', n, n === S.day, `<small>${dayName(n)}</small>${dayNum(n)}`)).join('')}</div>
-      <h3>${x('time')}</h3><div class="opts times">${SALON.times.map((h) => opt('time', h, h === S.time, h, past(h) ? 'disabled' : '')).join('')}</div><p class="note">${x('timeNote')}</p>`,
-    () => `<h3><label for="petname">${x('name')}</label></h3><input id="petname" maxlength="40" autocomplete="off" value="${esc(S.name)}">
-      ${S.pet[2] === 'cat' ? '' : `<h3>${x('weight')}</h3><div class="opts two">${x('w').map((v, n) => opt('w', n, n === S.w, v)).join('')}</div>`}
-      <h3>${x('coat')}</h3><div class="opts">${x('co').map((v, n) => opt('co', n, n === S.co, v)).join('')}</div>
-      <h3>${x('pay')}</h3><div class="opts two">${opt('pay', 'pre', S.pay === 'pre', x('pre'))}${opt('pay', 'later', S.pay === 'later', x('later'))}</div><p class="note">${x('preNote')}</p>`,
-    () => `<p class="lead">${x('okP')}</p><div class="acts"><a class="btn btn-main" href="${wa()}" target="_blank" rel="noopener">${x('again')}</a>${SALON.payUrl && S.pay === 'pre' ? `<a class="btn btn-line" href="${SALON.payUrl}" target="_blank" rel="noopener">${x('payNow')}</a>` : ''}</div>`,
-  ]
+  const shell = () => {
+    box.innerHTML = `<div class="card-top"><button class="round" id="prev">${BACK}</button><div class="card-name"><h2 id="ch"></h2><p></p></div><img src="img/pets/${S.pet[0]}.webp?v=14" alt="" width="176" height="160"><ol class="track"><li></li><li></li><li></li></ol></div><div class="card-body"></div><div class="card-foot"><span></span><a class="btn" id="send" target="_blank" rel="noopener"></a><button class="btn" id="next"></button></div>`
+  }
   const foot = () => {
-    const f = box.querySelector('.card-foot'), ok = [S.pick.size > 0, !!S.time, true][S.step]
-    f.hidden = S.step > 2
-    if (f.hidden) return
-    f.innerHTML = `<span>${S.step === 0 ? `${x('chosen')}: ${S.pick.size}` : S.step === 1 && S.time ? `${dayNum(S.day)}, ${S.time}` : ''}</span>` +
-      (S.step === 2 ? `<a class="btn btn-main" id="send" href="${wa()}" target="_blank" rel="noopener">${x('send')}</a>` : `<button class="btn btn-main" id="next" ${ok ? '' : 'disabled'}>${x(S.step ? 'next' : 'book')}</button>`)
+    const f = $('.card-foot'), sum = f.firstChild, next = $('#next'), send = $('#send')
+    f.hidden = S.step > 2; next.hidden = S.step === 2; send.hidden = S.step !== 2
+    next.disabled = ![S.pick.size > 0, !!S.time, true, true][S.step]
+    next.textContent = x(S.step ? 'next' : 'book'); send.textContent = x('send'); send.href = wa()
+    const text = S.step === 0 ? `${x('chosen')}: ${S.pick.size}` : S.step === 1 && S.time ? `${day.num(S.day)}, ${S.time}` : ''
+    if (sum.textContent !== text) { sum.textContent = text; move(sum, [{ transform: 'translateY(40%)', opacity: 0 }, {}], { duration: 260 }) }
   }
-  const draw = () => {
-    if (!S.pet) return
-    const title = [t(S.pet[3]), x('when'), x('about'), x('okH')][S.step], sub = S.step === 0 ? x('pick') : t(S.pet[3])
-    box.innerHTML = `<div class="card-top"><button class="round" id="prev" aria-label="${x('back')}">${BACK}</button><div><h2 id="ch">${title}</h2><p>${sub}</p></div><img src="img/pets/${S.pet[0]}.webp" alt="" width="176" height="160"></div><div class="card-body" data-step="${S.step}">${STEP[S.step]()}</div><div class="card-foot"></div>`
-    foot()
+  // dir: 1 — вперёд, -1 — назад, 0 — просто перерисовать
+  const paint = (dir) => {
+    $('h2').textContent = [t(S.pet[3]), x('when'), x('about'), x('okH')][S.step]
+    $('.card-name p').textContent = S.step ? t(S.pet[3]) : x('pick')
+    $('#prev').setAttribute('aria-label', x('back'))
+    box.querySelectorAll('.track li').forEach((e, i) => e.classList.toggle('on', i <= S.step))
+    const body = $('.card-body'); body.innerHTML = STEPS[S.step](S, wa); body.scrollTop = 0; box.scrollTop = 0; foot()
+    if (!dir) return
+    move($('.card-name'), [{ transform: `translateX(${dir * 24}px)`, opacity: 0 }, {}], { duration: 420 })
+    const rows = body.querySelectorAll(':scope > *, :scope > .items:first-child > li')
+    rows.forEach((e, i) => move(e, [{ transform: `translate(${S.step ? dir * 36 : 0}px,${S.step ? 0 : 26}px)`, opacity: 0 }, {}], { duration: 480, delay: 90 + Math.min(i, 9) * 45 }))
   }
-  const go = (n) => { S.step = n; history.pushState({ step: n }, ''); draw() }
+  const go = (n) => { S.step = n; history.pushState({ step: n }, ''); paint(1) }
+  // шаг назад — один за раз: двойное нажатие не должно увести со страницы
+  const leave = (n) => { if (leaving) return; leaving = true; history.go(n); setTimeout(() => { leaving = false }, 600) }
 
   addEventListener('popstate', (e) => {
+    leaving = false
     const n = e.state?.step
-    if (n == null || !S.pet) return box.close()
-    S.step = n; draw(); if (!box.open) box.showModal()
+    if (n == null || !S.pet) { if (box.open) box.close(); return }
+    const dir = n < S.step ? -1 : 1
+    S.step = n; if (!box.open) { shell(); box.showModal() }
+    paint(dir)
   })
   if (history.state?.step != null) history.replaceState(null, '')
-  box.addEventListener('cancel', (e) => { e.preventDefault(); history.back() })
+  box.addEventListener('cancel', (e) => { e.preventDefault(); leave(-S.step - 1) })
+  box.addEventListener('scroll', () => { box.scrollTop = 0; box.scrollLeft = 0 })
+  box.addEventListener('pointerdown', (e) => { downOn = e.target })
   box.addEventListener('click', (e) => {
-    if (e.target === box) return history.go(-S.step - 1)
+    // закрываем только нажатием мимо окна, а не отпусканием пальца на пустом месте внутри него
+    if (e.target === box && downOn === box) {
+      const r = box.getBoundingClientRect(), out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+      return out && leave(-S.step - 1)
+    }
     const b = e.target.closest('button,a'); if (!b) return
-    if (b.id === 'prev') S.step === 3 ? history.go(-4) : history.back()
+    if (b.id === 'prev') leave(S.step === 3 ? -4 : -1)
     if (b.id === 'next') go(S.step + 1)
-    if (b.id === 'send') setTimeout(() => go(3), 350)
+    if (b.id === 'send') setTimeout(() => S.step === 2 && go(3), 350)
   })
   box.addEventListener('toggle', (e) => { if (e.target.classList?.contains('extra')) S.more = e.target.open }, true)
   box.addEventListener('input', (e) => {
     const { name, value, type, id, checked } = e.target
     if (id === 'petname') S.name = value
+    else if (name === 'coffee') { choose({ coffee: checked }); $('.sip').classList.toggle('full', checked) }
+    else if (name === 'branch') choose({ branch: value })
     else if (type === 'checkbox') S.pick[checked ? 'add' : 'delete'](value)
     else if (name === 'w' || name === 'co') S[name] = +value
     else if (name === 'day') {
-      S.day = +value; if (S.time && past(S.time)) S.time = ''
-      box.querySelectorAll('[name=time]').forEach((r) => { r.disabled = past(r.value); r.checked = r.value === S.time })
+      S.day = +value; if (S.time && S.past(S.time)) S.time = ''
+      box.querySelectorAll('[name=time]').forEach((r) => { r.disabled = S.past(r.value); r.checked = r.value === S.time })
     } else S[name] = value
     foot()
   })
-  onLang(() => { if (box.open) draw() })
-  return (pet) => {
+  onLang(() => { if (box.open) paint(0) })
+
+  return (pet, from) => {
+    if (box.open) return
     if (S.pet !== pet) S.pick.clear()
-    Object.assign(S, { pet, step: 0, more: false }); if (S.time && past(S.time)) S.time = ''
-    history.pushState({ step: 0 }, ''); draw(); box.showModal()
+    Object.assign(S, { pet, step: 0, more: false }); if (S.time && S.past(S.time)) S.time = ''
+    const a = from.getBoundingClientRect()
+    history.pushState({ step: 0 }, ''); shell(); box.showModal(); paint(1)
+    // питомец перелетает из списка в шапку окна
+    const img = $('.card-top img'), b = img.getBoundingClientRect(), k = a.width / b.width
+    move(img, [{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${k})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 620 })
   }
 }

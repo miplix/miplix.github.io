@@ -1,5 +1,5 @@
 // Плавающая кнопка «Записаться» и ссылки WhatsApp
-import { t, onLang } from './i18n.js?v=12'
+import { t, onLang } from './i18n.js?v=14'
 
 export function initBar() {
   const S = window.SITE, bar = document.querySelector('.bar'), seen = new Map()

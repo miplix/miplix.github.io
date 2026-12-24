@@ -16,4 +16,9 @@ export const X = {
   again: ['Открыть WhatsApp ещё раз', 'Open WhatsApp again', 'WhatsApp-ის ხელახლა გახსნა'], payNow: ['Перейти к оплате', 'Go to payment', 'გადახდაზე გადასვლა'],
   mPet: ['Питомец', 'Pet', 'ცხოველი'], mSvc: ['Услуги', 'Services', 'სერვისები'], mWhen: ['Когда', 'When', 'როდის'],
   mPrice: ['Подскажите, пожалуйста, стоимость.', 'Could you tell me the price, please?', 'გთხოვთ, მითხარით ფასი.'], mPre: ['Хочу внести предоплату, пришлите, пожалуйста, ссылку.', 'I would like to pay a deposit, please send me a link.', 'მსურს წინასწარ გადახდა, გთხოვთ, გამომიგზავნოთ ბმული.'],
+  open: ['Открыто до ', 'Open until ', 'ღიაა, იკეტება: '], closed: ['Сейчас закрыто, откроется в ', 'Closed now, opens at ', 'ახლა დაკეტილია, გაიღება: '],
+  hours: ['Часы работы', 'Hours', 'სამუშაო საათები'], phone: ['Телефон и WhatsApp', 'Phone and WhatsApp', 'ტელეფონი და WhatsApp'], here: ['Записаться сюда', 'Book here', 'აქ ჩაწერა'], route: ['Маршрут', 'Directions', 'მარშრუტი'],
+  salons: ['Два салона в Батуми', 'Two salons in Batumi', 'ორი სალონი ბათუმში'], map: ['Карта: OpenStreetMap', 'Map: OpenStreetMap', 'რუკა: OpenStreetMap'],
+  coffeeT: ['Кофе, пока ждёте', 'Coffee while you wait', 'ყავა, სანამ ელოდებით'], coffeeL: ['Пока мастер занят питомцем, можно выпить ароматный кофе. Он добавится к вашей записи.', 'While your pet is being groomed, there is fragrant coffee for you. It goes with your booking.', 'სანამ ოსტატი თქვენს ცხოველზე ზრუნავს, შეგიძლიათ არომატული ყავა დალიოთ. ის თქვენს ჩაწერას დაემატება.'],
+  coffeeAdd: ['Добавить кофе', 'Add coffee', 'ყავის დამატება'], coffeeOn: ['Кофе добавлен', 'Coffee added', 'ყავა დამატებულია'], coffeeH: ['Ароматный кофе', 'Fragrant coffee', 'არომატული ყავა'], coffeeP: ['Можно добавить к визиту', 'You can add it to your visit', 'შეგიძლიათ ვიზიტს დაუმატოთ'], mCoffee: ['И чашку кофе, пожалуйста', 'And a cup of coffee, please', 'და ერთი ფინჯანი ყავა, გთხოვთ'],
 }
