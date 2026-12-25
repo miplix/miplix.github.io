@@ -35,8 +35,13 @@
 /* каталог: питомцы выглядывают из строк, переключатель едет */
 .seg{position:relative}.seg::before{content:'';position:absolute;inset:.25rem auto .25rem .25rem;width:calc(50% - .25rem);border-radius:99px;background:var(--ink);transition:transform .5s var(--out)}.seg.cats::before{transform:translateX(100%)}
 .seg button{position:relative}.seg [aria-pressed=true]{background:none}
-.list button{overflow:hidden}.list img{transition:transform .45s var(--out);transform-origin:50% 100%}
-@media(hover:hover){.list button:hover img{transform:scale(1.1)}}.list button:active img{transform:scale(.94)}
+/* снизу и с боков питомца держит кнопка, сверху открыто: при наведении он вырастает ушами за край, поверх соседей */
+.list li{position:relative;transition:z-index 0s .45s}.list button{clip-path:inset(-3rem 0 0 round 1.25rem);outline-offset:-3px}
+.list img{pointer-events:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:45% 100%}.list span{transition:transform .45s var(--out)}
+.list li:has(:active,:focus-visible){z-index:2;transition-delay:0s}.list button:is(:active,:focus-visible) img{transform:scale(var(--pop,1.34))}.list button:is(:active,:focus-visible) span{transform:translateX(.5rem)}
+/* на этих фото над головой есть запас, поэтому рост больше */
+[data-pet=beagle]{--pop:1.65}[data-pet=sharpei]{--pop:1.5}:is([data-pet=doberman],[data-pet=toypoodle],[data-pet=shiba],[data-pet=schipperke],[data-pet=dalmatian],[data-pet=pug]){--pop:1.42}
+@media(hover:hover){.list li:hover{z-index:2;transition-delay:0s}.list button:hover img{transform:scale(var(--pop,1.34))}.list button:hover span{transform:translateX(.5rem)}}
 .peek button{animation:row .5s var(--out) backwards;animation-delay:calc(var(--i)*45ms)}.peek img{animation:peek .75s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(.14s + var(--i)*45ms)}
 @keyframes row{from{opacity:0;transform:translateY(18px)}}@keyframes peek{from{transform:translateY(105%)}}
 
