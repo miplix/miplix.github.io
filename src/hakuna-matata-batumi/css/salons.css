@@ -68,3 +68,6 @@ html:has(.card[open]){overflow:hidden}
 @media(max-width:860px){.places{grid-template-columns:minmax(0,1fr)}.coffee{grid-template-columns:minmax(0,1fr)}.coffee-cup{width:min(70%,17rem)}.place-acts .btn{flex:1 1 auto}.sheet{width:1290px}}
 .seg button{display:flex;align-items:center;justify-content:center;gap:.55rem}.seg svg{width:1.55rem;flex:none}
 .card h2:focus{outline:0}
+
+/* браузеры без <dialog> (js/dialog.js) */
+dialog:not([open]){display:none}.nodialog dialog{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99}

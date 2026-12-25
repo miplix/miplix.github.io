@@ -1,3 +1,4 @@
+import { initDialogs } from './dialog.js'
 import { initLang } from './i18n.js'
 import { initHero } from './hero.js'
 import { initCatalog } from './catalog.js'
@@ -26,6 +27,7 @@ document.querySelectorAll('.shot img, .tile img').forEach((m) => {
   m.addEventListener('error', bad)
   if (m.complete && !m.naturalWidth && m.getAttribute('src')) bad()
 })
+initDialogs()
 initLang()
 initBar()
 initCatalog()
