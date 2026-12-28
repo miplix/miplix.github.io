@@ -5,8 +5,8 @@ export const SALON = {
   // Ссылка банка на предоплату. Пусто — ссылку присылает салон в WhatsApp
   payUrl: '',
   branches: [
-    { id: 'shartava', street: ['ул. Шартава, 10', '10 Shartava St', 'შარტავას ქ. 10'], way: ['Внутренний дворик. Вход в треугольное здание, напротив Lumerit', 'Inner courtyard. Entrance to the triangular building, opposite Lumerit', 'შიდა ეზო. შესასვლელი სამკუთხა შენობაში, Lumerit-ის მოპირდაპირედ'], hours: DAILY, phone: '+995 599 82 03 03', whatsapp: '995599570457', point: '41.639592920927974,41.6173170965464' },
-    { id: 'abuseridze', street: ['ул. Тбел Абусеридзе, 3', '3 Tbel Abuseridze St', 'ტბელ აბუსერიძის ქ. 3'], way: ['Вход с торца здания, со стороны поля', 'Entrance at the end of the building, on the field side', 'შესასვლელი შენობის გვერდიდან, მოედნის მხრიდან'], hours: DAILY, phone: '+995 599 57 04 57', whatsapp: '995599570457', point: '41.64068051280528,41.62314262755958' },
+    { id: 'shartava', street: ['ул. Шартава, 10', '10 Shartava St', 'შარტავას ქ. 10'], way: ['Напротив Lumerit', 'Opposite Lumerit', 'Lumerit-ის მოპირდაპირედ'], hours: DAILY, phone: '+995 599 82 03 03', whatsapp: '995599570457', point: '41.639592920927974,41.6173170965464' },
+    { id: 'abuseridze', street: ['ул. Тбел Абусеридзе, 3', '3 Tbel Abuseridze St', 'ტბელ აბუსერიძის ქ. 3'], way: ['С торца здания', 'At the end of the building', 'შენობის გვერდიდან'], hours: DAILY, phone: '+995 599 57 04 57', whatsapp: '995599570457', point: '41.64068051280528,41.62314262755958' },
   ],
   times: ['10:30', '11:30', '12:30', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'],
 }
