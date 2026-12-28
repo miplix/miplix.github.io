@@ -20,6 +20,7 @@ export const DOGS = [
   ['labradoodle', 'l', 'cut', ["Лабрадудель", "Labradoodle", "ლაბრადუდელი"]],
   ['royalpoodle', 'l', 'cut', ["Королевский пудель (до 60 см)", "Standard Poodle", "სამეფო პუდელი"]],
   ['westie', 's', 'wire', ["Вест-хайленд-уайт-терьер", "West Highland White Terrier", "ვესტ ჰაილენდ უაით ტერიერი"]],
+  ['scottie', 's', 'wire', ["Скотч-терьер", "Scottish Terrier", "შოტლანდიური ტერიერი"]],
   ['minischnauzer', 's', 'wire', ["Цвергшнауцер", "Miniature Schnauzer", "ცვერგშნაუცერი"]],
   ['giantschnauzer', 'l', 'wire', ["Ризеншнауцер", "Giant Schnauzer", "რიზენშნაუცერი"]],
   ['jrt', 's', 'wire', ["Джек-рассел-терьер", "Jack Russell Terrier", "ჯეკ რასელ ტერიერი"]],
@@ -63,7 +64,8 @@ export const DOGS = [
   ['bernese', 'l', 'shed', ["Бернский зенненхунд", "Bernese Mountain Dog", "ბერნული ზენენჰუნდი"]],
 ]
 export const CATS = [
+  ['mainecoon', '', 'cat', ["Мейн-кун", "Maine Coon", "მეინ-კუნი"]],
   ['catshort', '', 'cat', ["Короткая шерсть", "Short coat", "მოკლე ბეწვი"]],
-  ['cathalf', '', 'cat', ["Полудлинная шерсть", "Medium coat", "საშუალო ბეწვი"]],
+  ['cathalf', '', 'cat', ["Средняя шерсть", "Medium coat", "საშუალო ბეწვი"]],
   ['catlong', '', 'cat', ["Длинная шерсть", "Long coat", "გრძელი ბეწვი"]],
 ]

@@ -31,9 +31,9 @@ export function initSalons() {
   const draw = () => {
     places.innerHTML = SALON.branches.map((b) => {
       const open = openNow(b.hours)
-      return `<article class="place" data-branch="${b.id}"><button class="place-pick"><i></i><b>${t(b.street)}</b></button>
+      return `<article class="place" data-branch="${b.id}"><button class="place-pick"><i></i><b>${t(b.street)}${b.way ? `<small>${t(b.way)}</small>` : ''}</b></button>
 <p class="now ${open ? 'open' : ''}">${t(X[open ? 'open' : 'closed'])}${open ? b.hours.to : b.hours.from}</p>
-<dl><div><dt>${t(X.hours)}</dt><dd>${t(b.hours.text)}</dd></div><div><dt>${t(X.phone)}</dt><dd><a href="tel:${b.phone.replace(/ /g, '')}">${b.phone}</a></dd></div></dl>
+<dl><div><dt>${t(X.hours)}</dt><dd>${t(b.hours.text)}</dd></div><div><dt>${t(b.phone.replace(/\D/g, '') === b.whatsapp ? X.phone : X.tel)}</dt><dd><a href="tel:${b.phone.replace(/ /g, '')}">${b.phone}</a></dd></div></dl>
 <div class="place-acts"><button class="btn btn-main" data-here>${t(X.here)}</button><a class="btn btn-line" href="https://wa.me/${b.whatsapp}?text=${encodeURIComponent(hello(b))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=${b.point}" target="_blank" rel="noopener">${t(X.route)}</a></div></article>`
     }).join('')
     sheet.querySelectorAll('.pin').forEach((e) => e.remove())

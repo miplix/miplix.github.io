@@ -18,7 +18,7 @@
 .place{padding:clamp(1.1rem,2.4vw,2rem);border-radius:1.25rem;background:#161b26;cursor:pointer;transition:background .4s}
 .place.on{background:var(--paper);--ink:#121a2a;--mute:#47506a;--bg:#dae2f0;color:var(--ink)}
 .place-pick{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.9rem;align-items:center;width:100%;text-align:left}
-.place-pick b{font:300 clamp(1.6rem,3vw,2.5rem)/1.12 var(--serif);overflow-wrap:anywhere}
+.place-pick b{font:300 clamp(1.6rem,3vw,2.5rem)/1.12 var(--serif);overflow-wrap:anywhere}.place-pick small{display:block;margin-top:.35rem;font:400 1rem/1.4 var(--sans);color:var(--mute)}
 .place .now{margin:.8rem 0 0;color:var(--mute)}.place.on .now.open::before{background:#2f8a41}
 .contact .place dl{margin:1.2rem 0 1.5rem;gap:.9rem}.place-acts{display:flex;flex-wrap:wrap;gap:.6rem}.place-acts .btn{padding-inline:1.25rem}
 .place.on .btn-main{background:#121a2a;color:#fff}.place.on .btn-main:hover{background:#26324b}
@@ -38,10 +38,10 @@
 /* снизу и с боков питомца держит кнопка, сверху открыто: при наведении он вырастает ушами за край, поверх соседей */
 .list li{position:relative;transition:z-index 0s .45s}.list button{clip-path:inset(-3rem 0 0 round 1.25rem);outline-offset:-3px}
 .list img{pointer-events:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:45% 100%}.list span{transition:transform .45s var(--out)}
-.list li:has(:active,:focus-visible){z-index:2;transition-delay:0s}.list button:is(:active,:focus-visible) img{transform:scale(var(--pop,1.34))}.list button:is(:active,:focus-visible) span{transform:translateX(.5rem)}
+.list li:has(:active,:focus-visible){z-index:2;transition-delay:0s}.list button:is(:active,:focus-visible) img{transform:scale(var(--pop,1.34))}.list button:is(:active,:focus-visible) span{transform:translateX(var(--push,.5rem))}
 /* на этих фото над головой есть запас, поэтому рост больше */
-[data-pet=beagle]{--pop:1.65}[data-pet=sharpei]{--pop:1.5}:is([data-pet=doberman],[data-pet=toypoodle],[data-pet=shiba],[data-pet=schipperke],[data-pet=dalmatian],[data-pet=pug]){--pop:1.42}
-@media(hover:hover){.list li:hover{z-index:2;transition-delay:0s}.list button:hover img{transform:scale(var(--pop,1.34))}.list button:hover span{transform:translateX(.5rem)}}
+[data-pet=golden]{--pop:1.7;--push:.85rem}[data-pet=staff]{--pop:1.76;--push:1.1rem}:is([data-pet=belgriff],[data-pet=chihuahualong],[data-pet=keeshond]){--pop:1.57}:is([data-pet=dalmatian],[data-pet=sharpei],[data-pet=minischnauzer],[data-pet=westie]){--pop:1.46}
+@media(hover:hover){.list li:hover{z-index:2;transition-delay:0s}.list button:hover img{transform:scale(var(--pop,1.34))}.list button:hover span{transform:translateX(var(--push,.5rem))}}
 .peek button{animation:row .5s var(--out) backwards;animation-delay:calc(var(--i)*45ms)}.peek img{animation:peek .75s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(.14s + var(--i)*45ms)}
 @keyframes row{from{opacity:0;transform:translateY(18px)}}@keyframes peek{from{transform:translateY(105%)}}
 
@@ -59,7 +59,7 @@ html:has(.card[open]){overflow:hidden}
 .opt span{transition:background .25s,color .25s,transform .25s var(--out)}.opt:active span{transform:scale(.95)}
 .opt small{display:block}.card-foot span{min-width:0}.card-foot [hidden]{display:none}
 .extra .items{animation:open .4s var(--out)}@keyframes open{from{opacity:0;transform:translateY(-10px)}}
-.done{position:relative;width:13rem;padding:0 1rem;margin:1.5rem auto 0}.done img{width:11rem;height:10rem;object-fit:contain;object-position:50% 100%;-webkit-mask-image:var(--soft);mask-image:var(--soft);animation:peek .8s cubic-bezier(.3,1.5,.5,1) backwards .1s}.done{overflow:hidden}
+.done{position:relative;width:13rem;padding:0 1rem;margin:1.5rem auto 0}.done img{width:11rem;height:10rem;object-fit:contain;object-position:50% 100%;animation:peek .8s cubic-bezier(.3,1.5,.5,1) backwards .1s}.done{overflow:hidden}
 .done svg{position:absolute;right:.3rem;bottom:.2rem;width:3.4rem;border-radius:50%;background:#121a2a;color:#fff;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards .55s}
 .done circle{stroke:none}.done path{stroke-dasharray:32;animation:tick .5s var(--out) backwards .85s}@keyframes pop{from{transform:scale(0)}}@keyframes tick{from{stroke-dashoffset:32}}
 .done~.lead,.done~.acts{text-align:center;margin-inline:auto;justify-content:center}.done~.acts .btn-main{background:#121a2a;color:#fff}

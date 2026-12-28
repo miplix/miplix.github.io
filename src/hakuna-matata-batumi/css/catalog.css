@@ -1,5 +1,4 @@
 /* Каталог и карточка породы: цвета и шрифты лендинга */
-:root{--soft:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .tools{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,26rem);gap:.75rem 1rem;margin:clamp(1.5rem,3vw,2.5rem) 0 1rem}
 .seg{display:flex;padding:.25rem;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .seg button{flex:1;min-height:2.75rem;min-width:8rem;border-radius:99px;font-weight:500;color:var(--mute);transition:background .3s,color .3s}
@@ -8,7 +7,7 @@
 .find svg{width:1.3rem;flex:none}.find input{flex:1;min-width:0;height:3.25rem;border:0;background:none;outline:0}.find input::placeholder{color:var(--mute);opacity:1}.find:focus-within{outline:2px solid var(--ink)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.5rem}
 .list button{width:100%;height:5.25rem;display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.9rem;align-items:center;text-align:left;padding:0 1rem 0 .9rem;border-radius:1.25rem;background:color-mix(in srgb,#fff 55%,transparent);font-weight:500;font-size:1.06rem;line-height:1.25;transition:background .3s}
-.list img{align-self:end;width:5.5rem;height:5rem;object-fit:contain;object-position:50% 100%;-webkit-mask-image:var(--soft);mask-image:var(--soft)}
+.list img{align-self:end;width:5.5rem;height:5rem;object-fit:contain;object-position:50% 100%}
 .list button:active{background:#fff}@media(hover:hover){.list button:hover{background:#fff}}
 .none{padding:1.5rem 0;color:var(--mute)}.more{display:flex;margin:1.5rem auto 0}.more[hidden]{display:none}
 .demo a[data-x]{color:var(--ink)}
@@ -18,7 +17,7 @@
 @keyframes rise{from{transform:translateY(48px);opacity:0}}
 .card-top{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:end;padding:max(1rem,env(safe-area-inset-top)) 1.25rem 0;background:#0d1016;color:#eaeef6}
 .card-top .round{grid-column:1}.card-top>div{grid-column:1;padding-bottom:1.1rem}.card-top h2{font-size:clamp(1.65rem,7.200vw,3rem);line-height:1.08;hyphens:auto;overflow-wrap:anywhere}.card-top p{margin-top:.35rem;color:#9ba4b5}
-.card-top img{grid-column:2;grid-row:1/3;width:8.250rem;height:7.500rem;object-fit:contain;object-position:50% 100%;-webkit-mask-image:var(--soft);mask-image:var(--soft)}
+.card-top img{grid-column:2;grid-row:1/3;width:8.250rem;height:7.500rem;object-fit:contain;object-position:50% 100%}
 .card-top .round:hover{background:#eaeef6;color:#0d1016}
 .card-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .page{padding:.5rem 1.25rem 2rem;overflow:hidden;overflow:clip}
