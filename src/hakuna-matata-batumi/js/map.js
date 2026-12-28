@@ -127,6 +127,10 @@ export function createMap(box, onView) {
   box.addEventListener('dblclick', (e) => { if (data && !e.target.closest('button,a')) zoom(2, ...spot(e), 350) })
   box.addEventListener('pointerleave', () => { if (!F.size) hot = false })
   box.addEventListener('wheel', (e) => { if (!data || !(hot || e.ctrlKey || e.metaKey)) return; e.preventDefault(); stop(); touched = true; zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? .012 : .004)), ...spot(e)) }, { passive: false })
+  // щипок на тачпаде в Safari на Mac (пальцы на экране уже посчитаны выше)
+  let was = 1
+  box.addEventListener('gesturestart', (e) => { e.preventDefault(); was = 1; stop() })
+  box.addEventListener('gesturechange', (e) => { e.preventDefault(); if (data && !F.size) { touched = true; zoom(e.scale / was, ...spot(e)); was = e.scale } })
 
   const size = () => { const w = box.clientWidth, h = box.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (w === W && h === H && r === R) return false; W = w; H = h; R = r; cv.width = Math.round(W * R); cv.height = Math.round(H * R); return true }
   // показать точки целиком: сверху место под метку
