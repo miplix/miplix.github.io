@@ -142,7 +142,7 @@ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem)}
 .js .hero h1 b{animation:up .7s var(--out) both;animation-delay:calc(var(--i)*70ms)}
 .js .hero .lead,.js .hero .acts{animation:fade .5s var(--out) both;animation-delay:.16s}.js .hero .acts{animation-delay:.24s}
 @keyframes up{from{transform:translateY(110%)}}@keyframes fade{from{opacity:0;transform:translateY(16px)}}
-.lead{max-width:34ch;margin-top:1.5rem;color:var(--mute);font-size:clamp(1.05rem,1.3vw,1.25rem)}
+.lead{max-width:21.1em;margin-top:1.5rem;color:var(--mute);font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .looks{cursor:pointer;position:relative;align-self:stretch;overflow:hidden;background:#1a1512}
 /* край фото до WebGL — тот же, что рисует шейдер в первый кадр: подмена на волну незаметна */

@@ -16,7 +16,7 @@ const move = (el, frames, o) => { if (el && !calm.matches) el.animate(frames, { 
 
 export function initCard() {
   const box = document.querySelector('#card'), $ = (s) => box.querySelector(s)
-  const S = { pet: null, step: 0, pick: new Set(), base: '', day: 0, time: '', name: '', w: -1, co: -1, pay: '', more: false }
+  const S = { pet: null, step: 0, pick: new Set(), base: '', day: 0, time: '', name: '', w: -1, fear: '', pay: '', more: false }
   let leaving = false, downOn = null
   S.past = (h) => S.day === 0 && +h.slice(0, 2) <= new Date().getHours()
   const wa = () => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(message(S))}`
@@ -82,11 +82,19 @@ export function initCard() {
   box.addEventListener('toggle', (e) => { if (e.target.classList?.contains('extra')) S.more = e.target.open }, true)
   box.addEventListener('input', (e) => {
     const { name, value, id, checked } = e.target
-    if (!S.step && pickInput(e.target, S)) syncPick(box, S)
+    if (!S.step && pickInput(e.target, S)) {
+      syncPick(box, S)
+      if (value === 'calm' && checked) setTimeout(() => { // поле раскрылось — показать его, а с мышью сразу и печатать
+        const f = $('#fear'); if (!f || !S.pick.has('calm')) return
+        f.closest('.item').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' })
+        if (matchMedia('(hover:hover)').matches) f.focus({ preventScroll: true })
+      }, 430)
+    }
     else if (id === 'petname') S.name = value
+    else if (id === 'fear') S.fear = value
     else if (name === 'coffee') { choose({ coffee: checked }); $('.sip').classList.toggle('full', checked) }
     else if (name === 'branch') choose({ branch: value })
-    else if (name === 'w' || name === 'co') S[name] = +value
+    else if (name === 'w') S.w = +value
     else if (name === 'day') {
       S.day = +value; if (S.time && S.past(S.time)) S.time = ''
       box.querySelectorAll('[name=time]').forEach((r) => { r.disabled = S.past(r.value); r.checked = r.value === S.time })
@@ -97,7 +105,7 @@ export function initCard() {
 
   return (pet, from) => {
     if (box.open) return
-    if (S.pet !== pet) { S.pick.clear(); S.base = '' }
+    if (S.pet !== pet) { S.pick.clear(); S.base = S.fear = '' }
     Object.assign(S, { pet, step: 0, more: false }); if (S.time && S.past(S.time)) S.time = ''
     const a = from.getBoundingClientRect(), big = new Image()
     history.pushState({ step: 0 }, ''); shell(); box.showModal(); paint(1)

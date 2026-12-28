@@ -4,14 +4,16 @@ import { fits, bases, base, cover, inside, toggle, byId } from './rules.js'
 import { X } from './texts.js'
 import { t } from './i18n.js'
 
+export const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
 const x = (k) => t(X[k])
 const SHIELD = '<svg class="shield" viewBox="0 0 64 72" aria-hidden="true"><path class="plate" d="M32 3 58 12v22c0 17-11 28-26 35C17 62 6 51 6 34V12z"/><g class="mark"><ellipse cx="32" cy="42" rx="10" ry="8"/><ellipse cx="18.500" cy="33" rx="4" ry="5"/><ellipse cx="27" cy="25.500" rx="4" ry="5.200"/><ellipse cx="37" cy="25.500" rx="4" ry="5.200"/><ellipse cx="45.500" cy="33" rx="4" ry="5"/></g></svg>'
 
-const row = (s) => `<li class="item" data-svc="${s.id}"><div class="line"><label><input type="checkbox" name="svc" value="${s.id}"><i></i><span><b>${t(s.name)}</b>${s.hint ? `<small>${t(s.hint)}</small>` : ''}<small class="why"></small></span></label>${s.text ? `<button class="ask" aria-expanded="false" aria-controls="in-${s.id}">${x('inside')}</button>` : ''}</div>${s.text ? `<div class="fold" id="in-${s.id}" inert><p>${t(s.text)}</p></div>` : ''}${s.id === 'spa' ? '<div class="fold spa" inert><div></div></div>' : ''}</li>`
+const row = (S) => (s) => `<li class="item" data-svc="${s.id}"><div class="line"><label><input type="checkbox" name="svc" value="${s.id}"><i></i><span><b>${t(s.name)}</b>${s.hint ? `<small>${t(s.hint)}</small>` : ''}<small class="why"></small></span></label>${s.text ? `<button class="ask" aria-expanded="false" aria-controls="in-${s.id}">${x('inside')}</button>` : ''}</div>${s.text ? `<div class="fold" id="in-${s.id}" inert><p>${t(s.text)}</p></div>` : ''}${s.id === 'spa' ? '<div class="fold spa" inert><div></div></div>' : ''}${s.id === 'calm' ? `<div class="fold fear" inert><div><input id="fear" class="field" maxlength="120" autocomplete="off" aria-label="${t(s.hint)}" placeholder="${x('fearEx')}" value="${esc(S.fear)}"></div></div>` : ''}</li>`
 
-export const pickHtml = (S) => `<ul class="items">${fits(S, MAIN).map(row).join('')}</ul>
+export const pickHtml = (S) => `<ul class="items">${fits(S, MAIN).map(row(S)).join('')}</ul>
 <label class="guard" data-svc="bugs"><input type="checkbox" name="svc" value="bugs">${SHIELD}<span><b>${t(GUARD.name)}</b><small>${t(GUARD.text)}</small><small class="hint">${x('guard')}</small></span><i></i></label>
-<details class="extra" ${S.more ? 'open' : ''}><summary><span>${x('extra')}<small></small></span></summary><ul class="items">${fits(S, EXTRA).map(row).join('')}</ul></details>`
+<details class="extra" ${S.more ? 'open' : ''}><summary><span>${x('extra')}<small></small></span></summary><ul class="items">${fits(S, EXTRA).map(row(S)).join('')}</ul></details>`
 
 const spaHtml = (S) => {
   const b = bases(S), now = base(S)
@@ -40,6 +42,7 @@ export function syncPick(box, S) {
     if (on && !spa.classList.contains('open')) spa.firstChild.innerHTML = spaHtml(S)
     fold(spa, on); spa.closest('.item').classList.toggle('lead-in', on)
   }
+  fold(box.querySelector('.fear'), S.pick.has('calm'))
   put(box.querySelector('.extra summary small'), covered ? x('spaCount') + covered : '')
 }
 

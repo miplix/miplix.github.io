@@ -13,7 +13,8 @@ export const base = (S) => { const b = bases(S); return b.find((s) => s.id === S
 // Какая из отмеченных услуг уже включает эту. SPA первым: в его строке виден весь состав
 export const cover = (S, id) => ['spa', ...S.pick].filter((p) => S.pick.has(p) && p !== id).map(byId).find((p) => p.inc?.includes(id))
 // В заявку идёт без повторов. Отметки при этом не стираем: сняли SPA — прежний выбор на месте
-export const chosen = (S) => fits(S, ALL).filter((s) => S.pick.has(s.id) && !cover(S, s.id))
+// «Питомец волнуется» — не услуга, а сведения о питомце
+export const chosen = (S) => fits(S, ALL).filter((s) => s.id !== 'calm' && S.pick.has(s.id) && !cover(S, s.id))
 // Состав SPA-дня, кроме основы
 export const inside = () => byId('spa').inc.filter((id) => !BASE.includes(id)).map(byId)
 

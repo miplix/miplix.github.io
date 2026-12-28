@@ -2,7 +2,7 @@
 import { DOGS, CATS } from './breeds.js'
 import { X } from './texts.js'
 import { t, lang, onLang } from './i18n.js'
-import { rows, SHORT } from './rows.js'
+import { rows, small, SHORT } from './rows.js'
 import { initCard } from './card.js'
 
 const $ = (s) => document.querySelector(s)
@@ -34,6 +34,9 @@ export function initCatalog() {
     $('#q').placeholder = t(X.search); $('#q').setAttribute('aria-label', t(X.search)); $('#none').textContent = t(X.none)
     draw()
   })
+  // остальные породы и кошки — в память сразу после загрузки страницы: по кнопке они открываются уже с фото
+  const kept = [], ahead = () => { for (const [id] of [...DOGS.slice(SHORT), ...CATS]) { const m = new Image(); m.src = small(id); m.decode().catch(() => {}); kept.push(m) } }
+  document.readyState === 'complete' ? ahead() : addEventListener('load', ahead, { once: true })
   // питомцы выглядывают, когда до каталога докрутили; если он на экране с самого начала — стоят на местах
   let first = true
   new IntersectionObserver(([e], o) => {
