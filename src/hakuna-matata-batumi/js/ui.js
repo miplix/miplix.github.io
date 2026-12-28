@@ -7,7 +7,7 @@ export function initReveal() {
   }), { rootMargin: '0px 0px -8%', threshold: 0.08 })
   document.querySelectorAll('.rise, .lid').forEach((e) => {
     const r = e.getBoundingClientRect() // уже на экране (страницу обновили посередине) — показываем сразу, без выезда
-    if (r.bottom > 0 && r.top < innerHeight) e.classList.add('in', 'now')
+    if (r.bottom > 0 && r.top < innerHeight) e.classList.add('in', 'at-once')
     else io.observe(e)
   })
 }
