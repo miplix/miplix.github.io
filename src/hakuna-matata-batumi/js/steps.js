@@ -27,7 +27,9 @@ const order = (S) => {
     [x('mBook'), [line('salon', t(branch().street)), line('mWhen', `${day.num(S.day)}, ${S.time}`), S.pay && line('pay', x('payV')[S.pay === 'pre' ? 0 : 1]), choice.coffee && line('mCup', x('mCoffee'))]],
   ].map(([h, l]) => [h, l.filter(Boolean)])
 }
-export const message = (S) => [t(window.SITE.hello), ...order(S).map(([h, l]) => [`*${h}*`, ...l.map((v) => `• ${v}`)].join('\n')), [x('mPrice'), ...(S.pay === 'pre' ? [x('mPre')] : [])].join('\n')].join('\n\n')
+// Заголовки прописными: страница-переходник WhatsApp склеивает строки. В грузинском прописных нет
+const big = (h) => (/[ა-ჰ]/.test(h) ? `${h}:` : h.toUpperCase())
+export const message = (S) => [t(window.SITE.hello), ...order(S).map(([h, l]) => [big(h), ...l.map((v) => `• ${v}`)].join('\n')), [x('mPrice'), ...(S.pay === 'pre' ? [x('mPre')] : [])].join('\n')].join('\n\n')
 
 const opt = (name, val, on, html, off = '') => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${on ? 'checked' : ''} ${off}><span>${html}</span></label>`
 
