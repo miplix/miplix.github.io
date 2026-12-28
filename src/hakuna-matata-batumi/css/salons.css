@@ -32,18 +32,12 @@
 @keyframes drop{from{opacity:0;transform:translateY(-90px)}60%{transform:none}78%{transform:scale(1.12,.86)}}
 .city-by{position:absolute;right:.6rem;bottom:.6rem;padding:.15rem .6rem;border-radius:99px;background:#0d1016;color:#c4ccdc;font-size:.85rem;text-decoration:none}
 
-/* каталог: питомцы выглядывают из строк, переключатель едет */
+/* каталог: переключатель едет */
 .seg{position:relative}.seg::before{content:'';position:absolute;inset:.25rem auto .25rem .25rem;width:calc(50% - .25rem);border-radius:99px;background:var(--ink);transition:transform .5s var(--out)}.seg.cats::before{transform:translateX(100%)}
 .seg button{position:relative}.seg [aria-pressed=true]{background:none}
-/* снизу и с боков питомца держит кнопка, сверху открыто: при наведении он вырастает ушами за край, поверх соседей */
-.list li{position:relative;transition:z-index 0s .45s}.list button{clip-path:inset(-3rem 0 0 round 1.25rem);outline-offset:-3px}
-.list img{pointer-events:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:45% 100%}.list span{transition:transform .45s var(--out)}
-.list li:has(:active,:focus-visible){z-index:2;transition-delay:0s}.list button:is(:active,:focus-visible) img{transform:scale(var(--pop,1.34))}.list button:is(:active,:focus-visible) span{transform:translateX(var(--push,.5rem))}
-/* на этих фото над головой есть запас, поэтому рост больше */
-[data-pet=golden]{--pop:1.7;--push:.85rem}[data-pet=staff]{--pop:1.76;--push:1.1rem}:is([data-pet=belgriff],[data-pet=chihuahualong],[data-pet=keeshond]){--pop:1.57}:is([data-pet=dalmatian],[data-pet=sharpei],[data-pet=minischnauzer],[data-pet=westie]){--pop:1.46}
-@media(hover:hover){.list li:hover{z-index:2;transition-delay:0s}.list button:hover img{transform:scale(var(--pop,1.34))}.list button:hover span{transform:translateX(var(--push,.5rem))}}
-.peek button{animation:row .5s var(--out) backwards;animation-delay:calc(var(--i)*45ms)}.peek img{animation:peek .75s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(.14s + var(--i)*45ms)}
-@keyframes row{from{opacity:0;transform:translateY(18px)}}@keyframes peek{from{transform:translateY(105%)}}
+.list button{outline-offset:-3px}.list img{pointer-events:none}
+.peek button{animation:row .5s var(--out) backwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes row{from{opacity:0;transform:translateY(18px)}}
 
 /* окно записи: ничего внутри не может сдвинуть само окно */
 html:has(.card[open]){overflow:hidden}
@@ -59,7 +53,7 @@ html:has(.card[open]){overflow:hidden}
 .opt span{transition:background .25s,color .25s,transform .25s var(--out)}.opt:active span{transform:scale(.95)}
 .opt small{display:block}.card-foot span{min-width:0}.card-foot [hidden]{display:none}
 .extra .items{animation:open .4s var(--out)}@keyframes open{from{opacity:0;transform:translateY(-10px)}}
-.done{position:relative;width:13rem;padding:0 1rem;margin:1.5rem auto 0}.done img{width:11rem;height:10rem;object-fit:contain;object-position:50% 100%;animation:peek .8s cubic-bezier(.3,1.5,.5,1) backwards .1s}.done{overflow:hidden}
+.done{position:relative;width:11rem;margin:1.5rem auto 0}.done img{width:11rem;height:11rem;animation:fade .5s var(--out) backwards}
 .done svg{position:absolute;right:.3rem;bottom:.2rem;width:3.4rem;border-radius:50%;background:#121a2a;color:#fff;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards .55s}
 .done circle{stroke:none}.done path{stroke-dasharray:32;animation:tick .5s var(--out) backwards .85s}@keyframes pop{from{transform:scale(0)}}@keyframes tick{from{stroke-dashoffset:32}}
 .done~.lead,.done~.acts{text-align:center;margin-inline:auto;justify-content:center}.done~.acts .btn-main{background:#121a2a;color:#fff}

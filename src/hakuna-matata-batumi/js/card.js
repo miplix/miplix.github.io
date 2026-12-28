@@ -22,7 +22,7 @@ export function initCard() {
   const wa = () => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(message(S))}`
 
   const shell = () => {
-    box.innerHTML = `<div class="card-top"><button class="round" id="prev">${BACK}</button><div class="card-name"><h2 id="ch" tabindex="-1" autofocus></h2><p></p></div><img src="${small(S.pet[0])}" alt="" width="220" height="200"><ol class="track"><li></li><li></li><li></li></ol></div><div class="card-body"></div><div class="card-foot"><span></span><a class="btn" id="send" target="_blank" rel="noopener"></a><button class="btn" id="next"></button></div>`
+    box.innerHTML = `<div class="card-top"><button class="round" id="prev">${BACK}</button><div class="card-name"><h2 id="ch" tabindex="-1" autofocus></h2><p></p></div><img src="${small(S.pet[0])}" alt="" width="216" height="216"><ol class="track"><li></li><li></li><li></li></ol></div><div class="card-body"></div><div class="card-foot"><span></span><a class="btn" id="send" target="_blank" rel="noopener"></a><button class="btn" id="next"></button></div>`
   }
   const foot = () => {
     const f = $('.card-foot'), sum = f.firstChild, next = $('#next'), send = $('#send')

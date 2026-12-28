@@ -36,6 +36,6 @@ export const STEPS = [
     ${S.pet[2] === 'cat' ? '' : `<h3>${x('weight')}</h3><div class="opts two">${x('w').map((v, n) => opt('w', n, n === S.w, v)).join('')}</div>`}
     <h3>${x('coat')}</h3><div class="opts">${x('co').map((v, n) => opt('co', n, n === S.co, v)).join('')}</div>
     <h3>${x('pay')}</h3><div class="opts two">${opt('pay', 'pre', S.pay === 'pre', x('pre'))}${opt('pay', 'later', S.pay === 'later', x('later'))}</div><p class="note">${x('preNote')}</p>`,
-  (S, wa) => `<div class="done"><img src="img/pets/${S.pet[0]}.webp?v=${V}" alt="" width="176" height="160"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 14-15"/></svg></div>
+  (S, wa) => `<div class="done"><img src="img/pets/${S.pet[0]}.webp?v=${V}" alt="" width="176" height="176"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 14-15"/></svg></div>
     <p class="lead">${x('okP')}</p><div class="acts"><a class="btn btn-main" href="${wa()}" target="_blank" rel="noopener">${x('again')}</a>${SALON.payUrl && S.pay === 'pre' ? `<a class="btn btn-line" href="${SALON.payUrl}" target="_blank" rel="noopener">${x('payNow')}</a>` : ''}</div>`,
 ]
