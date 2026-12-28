@@ -23,8 +23,7 @@
 .contact .place dl{margin:1.2rem 0 1.5rem;gap:.9rem}.place-acts{display:flex;flex-wrap:wrap;gap:.6rem}.place-acts .btn{padding-inline:1.25rem}
 .place.on .btn-main{background:#121a2a;color:#fff}.place.on .btn-main:hover{background:#26324b}
 .city{position:relative;height:clamp(24rem,46vw,36rem);max-height:max(16rem,75vh);margin-top:1rem;border-radius:1.25rem;overflow:hidden;background:#171d2a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;isolation:isolate}.city.drag,.city.drag .pin{cursor:grabbing}
-.city canvas,.map-way{position:absolute;inset:0;width:100%;height:100%}.map-way{pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .4s}.map-way.on{opacity:1}
-.way-bg{stroke:#0d1016;stroke-width:10;opacity:.75}.way-line{stroke:#ffd08a;stroke-width:5;stroke-dasharray:1 11;animation:walk 1.1s linear infinite}.way-tip{stroke:#ffd08a;stroke-width:5.5}@keyframes walk{to{stroke-dashoffset:-24}}
+.city canvas{position:absolute;inset:0;width:100%;height:100%}
 .zoom-map{position:absolute;left:.75rem;bottom:.75rem;display:flex;gap:.4rem;z-index:2}.zoom-map button{width:2.75rem;height:2.75rem;display:grid;place-content:center;border-radius:50%;background:#0d1016;color:#eaeef6;transition:background .3s,color .3s}.zoom-map svg{width:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.zoom-map button:hover{background:#eaeef6;color:#0d1016}}
 .pin{position:absolute;display:grid;justify-items:center;width:3.4rem;margin:-4.2rem 0 0 -1.7rem;color:#eaeef6;transform-origin:50% 100%;transition:color .4s,transform .5s var(--out)}
 .pin svg{width:2.6rem;transition:transform .5s var(--out);transform-origin:50% 100%}.pin-paw{fill:#121a2a}

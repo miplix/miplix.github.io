@@ -21,6 +21,10 @@ function shape(list, close) {
   return s
 }
 
+// след лапы, пальцы вперёд по ходу; центр в нуле, ширина 22
+const PAW = () => { const s = new Path2D(); for (const [x, y, a, b] of [[0, 5, 6.6, 5.2], [-8.5, .5, 2.7, 3], [-3.5, -5, 2.9, 3.3], [3.5, -5, 2.9, 3.3], [8.5, .5, 2.7, 3]]) { s.moveTo(x + a, y); s.ellipse(x, y, a, b, 0, 0, 7) } return s }
+const soft = (p) => [p[0], ...p.slice(1).flatMap((q, i) => [[p[i][0] * .75 + q[0] * .25, p[i][1] * .75 + q[1] * .25], [p[i][0] * .25 + q[0] * .75, p[i][1] * .25 + q[1] * .75]]), p[p.length - 1]] // скруглить углы
+
 export function createMap(box, onView) {
   const cv = box.querySelector('canvas'), g = cv.getContext('2d'), MAX = 1.1
   let data = null, W = 0, H = 0, R = 1, x = 0, y = 0, s = .1, raf = 0, fly = 0, marked = null, touched = false
@@ -43,7 +47,27 @@ export function createMap(box, onView) {
     for (const [k, w, c] of ROAD) if (k !== 'foot' || s > .07) { g.strokeStyle = c; g.lineWidth = Math.max(w, 1.6 / s); g.stroke(data.sh[k]) }
     g.fillStyle = C.house; g.fill(data.sh.house); if (s > .12) { g.strokeStyle = '#3b4863'; g.lineWidth = 1 / s; g.stroke(data.sh.house) }
     for (const m of data.marks) { const on = m.id === marked; g.fillStyle = on ? '#4d6fb5' : '#3a4f7e'; g.fill(m.sh); g.strokeStyle = on ? '#b9cdfb' : '#6f8cc9'; g.lineWidth = (on ? 2 : 1.4) / s; g.stroke(m.sh) }
-    onView({ at, s, W }); labels()
+    onView({ at, s, W }); data.marks.forEach(trail); labels()
+  }
+
+  // дорожка из лапок от улицы к двери: шаг ровный при любом масштабе, у двери стрелка
+  function trail(m) {
+    m.path = []; if (s < .06) return
+    const p = m.way.map(at).reverse(), size = Math.min(19, 9 + s * 18), step = size * 1.02, [ex, ey] = p[0]
+    let left = size * 1.85, side = 1
+    for (let i = 1; i < p.length; i++) {
+      const [ax, ay] = p[i - 1], [bx, by] = p[i], len = Math.hypot(bx - ax, by - ay), r = Math.atan2(ay - by, ax - bx)
+      for (; left <= len; left += step, side = -side) {
+        const k = left / len, a = ax + (bx - ax) * k - Math.sin(r) * side * size * .36, b = ay + (by - ay) * k + Math.cos(r) * side * size * .36
+        g.setTransform(R, 0, 0, R, R * a, R * b); g.rotate(r + Math.PI / 2); g.scale(size / 22, size / 22)
+        g.lineWidth = 5.5; g.strokeStyle = '#0d1016'; g.stroke(data.paw); g.fillStyle = '#ffd08a'; g.fill(data.paw); m.path.push([a, b, size, size])
+      }
+      left -= len
+    }
+    const [qx, qy] = p.find((q) => Math.hypot(q[0] - ex, q[1] - ey) > 8) || p[1], w = Math.atan2(ey - qy, ex - qx), h = (q) => [ex - size * .75 * Math.cos(w + q), ey - size * .75 * Math.sin(w + q)]
+    g.setTransform(R, 0, 0, R, 0, 0); g.beginPath(); g.moveTo(...h(.65)); g.lineTo(ex, ey); g.lineTo(...h(-.65))
+    for (const [l, c] of [[size * .5, '#0d1016'], [size * .28, '#ffd08a']]) { g.lineWidth = l; g.strokeStyle = c; g.stroke() }
+    m.path.push([ex, ey, 26, 26])
   }
 
   function labels() {
@@ -147,7 +171,7 @@ export function createMap(box, onView) {
       const j = await (await fetch(url)).json(), sh = {}
       for (const k in j.d) sh[k] = shape(j.d[k], !/foot|small|mid|main|path/.test(k))
       j.s = j.s.map(([n, l]) => [n, l.map(unpack)])
-      data = { ...j, sh, marks: j.m.map((m) => ({ ...m, door: world(doors[m.id]), way: unpack(m.way), wall: unpack(m.house), sh: shape([m.house], true) })) }; size()
+      data = { ...j, sh, paw: PAW(), marks: j.m.map((m) => ({ ...m, door: world(doors[m.id]), way: soft(soft(unpack(m.way))), wall: unpack(m.house), sh: shape([m.house], true) })) }; size()
     },
   }
 }

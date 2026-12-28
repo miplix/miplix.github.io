@@ -21,25 +21,18 @@ export function initSalons() {
   const map = createMap(city, view)
   let near = '' // к какому салону подвели карту
 
-  // метки и стрелка к двери стоят на карте при любом масштабе
-  function view({ at, s, W }) {
-    const all = map.marks(), m = all.find((x) => x.id === choice.branch), on = s > .17
+  // метки стоят на карте при любом масштабе
+  function view({ at, W }) {
+    const all = map.marks()
     city.querySelectorAll('.pin').forEach((e) => {
       const n = all.find((x) => x.id === e.dataset.branch), [a, b] = at(n.door), l = e.lastChild
       n.w = l.offsetWidth; n.dx = a < 0 || a > W ? 0 : Math.max(8 + n.w / 2 - a, Math.min(0, W - 8 - n.w / 2 - a)) // подпись не уходит за край
       e.style.left = a + 'px'; e.style.top = b + 'px'; l.style.transform = `translateX(${n.dx}px)`
     })
-    all.forEach((x) => { x.path = null }); $('.map-way').classList.toggle('on', on); if (!on) return
-    const p = m.way.map(at), n = p.length - 1, r = 16
-    m.path = p.slice(1).flatMap((q, i) => [0, .2, .4, .6, .8, 1].map((k) => [p[i][0] + (q[0] - p[i][0]) * k, p[i][1] + (q[1] - p[i][1]) * k, 16, 16]))
-    let d = `M${p[0]}`; for (let i = 1; i < n; i++) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]], cut = (u) => { const l = Math.hypot(u[0] - b[0], u[1] - b[1]), k = Math.min(r, l / 2) / (l || 1); return [b[0] + (u[0] - b[0]) * k, b[1] + (u[1] - b[1]) * k] }; d += `L${cut(a)}Q${b} ${cut(c)}` }
-    d += `L${p[n]}`; $('.way-bg').setAttribute('d', d); $('.way-line').setAttribute('d', d)
-    const w = Math.atan2(p[n][1] - p[n - 1][1], p[n][0] - p[n - 1][0]), h = (q) => [p[n][0] - 15 * Math.cos(w + q), p[n][1] - 15 * Math.sin(w + q)]
-    $('.way-tip').setAttribute('d', `M${h(.6)}L${p[n]}L${h(-.6)}`)
   }
   const tip = (m) => Object.assign([...m.door], { tip: true })
   const both = (ms) => { near = ''; map.fit(map.marks().map((m) => tip(m)), .3, city.clientWidth < 600 ? 64 : 190, ms) }
-  const come = (ms) => { const m = map.marks().find((x) => x.id === choice.branch); small = city.clientWidth < 600; near = m.id; map.fit([...m.way.slice(small ? 1 : 0), tip(m), ...m.wall, ...m.see], small ? .5 : .6, small ? 34 : 110, ms) }
+  const come = (ms) => { const m = map.marks().find((x) => x.id === choice.branch), small = city.clientWidth < 600; near = m.id; map.fit([...m.way.slice(small ? 1 : 0), tip(m), ...m.wall, ...m.see], small ? .5 : .6, small ? 34 : 110, ms) }
   const mark = () => {
     document.querySelectorAll('.place, .pin').forEach((e) => e.classList.toggle('on', e.dataset.branch === choice.branch))
     document.querySelectorAll('.place-pick, .pin').forEach((e) => e.setAttribute('aria-pressed', e.closest('[data-branch]').dataset.branch === choice.branch))
