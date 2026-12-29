@@ -17,19 +17,18 @@ export const day = {
   num: (n) => (lang() === 'ka' ? `${dayOf(n).getDate()} ${KA.m[dayOf(n).getMonth()]}` : dayOf(n).toLocaleDateString(loc(), { day: 'numeric', month: 'short' }).replace(/\.$/, '')),
 }
 
-// Заявка блоками: [заголовок, строки]. Одни и те же данные — в WhatsApp и на последнем экране
+// Заявка — обычный текст абзацами: питомец, услуги, когда и где. Он же на последнем экране
+const low = (v) => (/^(\S\p{Lu}|\S+ \p{Lu})/u.test(v) ? v : v[0].toLowerCase() + v.slice(1))
 const order = (S) => {
-  const fear = S.fear.trim(), name = S.name.trim(), line = (k, v) => `${x(k)}: ${v}`
+  const cat = S.pet[2] === 'cat', name = S.name.trim(), fear = S.fear.trim().replace(/\.+$/, '')
+  const pet = [cat && x('mCat'), cat ? low(t(S.pet[3])) : t(S.pet[3]), name && `${x('mName')} ${name}`, S.w >= 0 && !cat && x('w')[S.w]].filter(Boolean).join(', ')
   return [
-    [x('mPet'), [line(S.pet[2] === 'cat' ? 'mCat' : 'mDog', t(S.pet[3])), name && line('mName', name), S.w >= 0 && S.pet[2] !== 'cat' && line('weight', x('w')[S.w]),
-      S.pick.has('calm') && (fear ? line('mFear', fear) : t(byId('calm').name))]],
-    [x('mSvc'), chosen(S).map((s) => title(S, s))],
-    [x('mBook'), [line('salon', t(branch().street)), line('mWhen', `${day.num(S.day)}, ${S.time}`), S.pay && line('pay', x('payV')[S.pay === 'pre' ? 0 : 1]), choice.coffee && line('mCup', x('mCoffee'))]],
-  ].map(([h, l]) => [h, l.filter(Boolean)])
+    [`${pet}.`, S.pick.has('calm') && `${fear ? `${x('mFear')} ${low(fear)}` : t(byId('calm').name)}.`],
+    [`${chosen(S).map((s, n) => (n ? low(title(S, s)) : title(S, s))).join(', ')}.`],
+    [x('mWhen').replace('{d}', day.num(S.day)).replace('{t}', S.time).replace('{s}', t(branch().street)), choice.coffee && x('mCoffee')],
+  ].map((l) => l.filter(Boolean))
 }
-// Заголовки прописными: страница-переходник WhatsApp склеивает строки. В грузинском прописных нет
-const big = (h) => (/[ა-ჰ]/.test(h) ? `${h}:` : h.toUpperCase())
-export const message = (S) => [t(window.SITE.hello), ...order(S).map(([h, l]) => [big(h), ...l.map((v) => `• ${v}`)].join('\n')), [x('mPrice'), ...(S.pay === 'pre' ? [x('mPre')] : [])].join('\n')].join('\n\n')
+export const message = (S) => [[t(window.SITE.hello)], ...order(S), [x('mPrice'), S.pay === 'pre' ? x('mPre') : S.pay && x('mLater')].filter(Boolean)].map((l) => l.join('\n')).join('\n\n')
 
 const opt = (name, val, on, html, off = '') => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${on ? 'checked' : ''} ${off}><span>${html}</span></label>`
 
@@ -43,5 +42,5 @@ export const STEPS = [
     ${S.pet[2] === 'cat' ? '' : `<h3>${x('weight')}</h3><div class="opts two">${x('w').map((v, n) => opt('w', n, n === S.w, v)).join('')}</div>`}
     <h3>${x('pay')}</h3><div class="opts two">${opt('pay', 'pre', S.pay === 'pre', x('pre'))}${opt('pay', 'later', S.pay === 'later', x('later'))}</div><p class="note">${x('preNote')}</p>`,
   (S, wa) => `<div class="done"><img src="img/pets/${S.pet[0]}.webp?v=${V}" alt="" width="176" height="176"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 14-15"/></svg></div>
-    <p class="lead">${x('okP')}</p><div class="acts"><a class="btn btn-main" href="${wa()}" target="_blank" rel="noopener">${x('again')}</a>${SALON.payUrl && S.pay === 'pre' ? `<a class="btn btn-line" href="${SALON.payUrl}" target="_blank" rel="noopener">${x('payNow')}</a>` : ''}</div><div class="slip">${order(S).map(([h, l]) => `<section><h3>${h}</h3><ul>${l.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></section>`).join('')}</div>`,
+    <p class="lead">${x('okP')}</p><div class="acts"><a class="btn btn-main" href="${wa()}" target="_blank" rel="noopener">${x('again')}</a>${SALON.payUrl && S.pay === 'pre' ? `<a class="btn btn-line" href="${SALON.payUrl}" target="_blank" rel="noopener">${x('payNow')}</a>` : ''}</div><div class="slip">${order(S).map((l) => `<p>${l.map(esc).join('<br>').replace(/(до|ул\.|на|в) /g, '$1\u00a0')}</p>`).join('')}</div>`,
 ]

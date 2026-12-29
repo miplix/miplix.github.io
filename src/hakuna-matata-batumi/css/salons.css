@@ -57,7 +57,7 @@ html:has(.card[open]){overflow:hidden}
 .done{position:relative;width:7.5rem;margin:1rem auto 0}.done img{width:7.5rem;height:7.5rem;animation:fade .5s var(--out) backwards}
 .done svg{position:absolute;right:.3rem;bottom:.2rem;width:2.5rem;border-radius:50%;background:#121a2a;color:#fff;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards .55s}
 .done circle{stroke:none}.done path{stroke-dasharray:32;animation:tick .5s var(--out) backwards .85s}@keyframes pop{from{transform:scale(0)}}@keyframes tick{from{stroke-dashoffset:32}}
-.done+.lead{margin-top:.9rem}.slip{max-width:30rem;margin:1.5rem auto 0;padding:.4rem 1.25rem;border-radius:1.25rem;background:color-mix(in srgb,#fff 60%,transparent)}.slip section{padding:.9rem 0}.slip section+section{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.card .slip h3{margin:0 0 .3rem}.slip li{line-height:1.5;overflow-wrap:anywhere}
+.done+.lead{margin-top:.9rem}.slip{max-width:30rem;margin:1.5rem auto 0;padding:.4rem 1.25rem;border-radius:1.25rem;background:color-mix(in srgb,#fff 60%,transparent)}.slip p{padding:.9rem 0;line-height:1.5;overflow-wrap:anywhere}.slip p+p{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.slip p:first-child{font-weight:500}
 .done~.lead,.done~.acts{text-align:center;margin-inline:auto;justify-content:center}.done~.acts .btn-main{background:#121a2a;color:#fff}
 
 @media(min-width:760px){.card-top>.track{margin-inline:-2rem}}
