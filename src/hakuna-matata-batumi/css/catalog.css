@@ -11,7 +11,7 @@
 .list img,.card-top img,.done img{border-radius:50%}.list img{width:4.5rem;height:4.5rem}
 .list button:active{background:#fff}@media(hover:hover){.list button:hover{background:#fff}}
 .none{padding:1.5rem 0;color:var(--mute)}.more{display:flex;margin:1.5rem auto 0}.more[hidden]{display:none}
-.demo a[data-x]{color:var(--ink)}
+
 
 .card{--bg:#dae2f0;--ink:#121a2a;--mute:#47506a;border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
 .card[open]{display:flex;flex-direction:column;animation:rise .45s var(--out)}.card::backdrop{background:rgb(8 10 15/.7)}
